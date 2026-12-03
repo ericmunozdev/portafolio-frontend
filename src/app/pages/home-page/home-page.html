@@ -11,7 +11,7 @@
         <app-contact [contact]="cv()!.contact"></app-contact>
       }
 
-      @if (cv()?.categorySkill?.length) {
+      @if (cv()?.categorySkill?.length && hasVisibleCategorySkills(cv()!.categorySkill)) {
         <app-skill [skill]="cv()!.categorySkill"></app-skill>
       }
 

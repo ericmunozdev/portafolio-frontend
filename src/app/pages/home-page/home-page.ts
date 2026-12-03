@@ -11,6 +11,7 @@ import { Other } from '../../features/cv/components/other/other';
 import { Profile } from '../../features/cv/components/profile/profile';
 import { ProjectSkill } from '../../features/cv/components/project-skill/project-skill';
 import { Skill } from '../../features/cv/components/skill/skill';
+import { hasVisibleCategorySkills } from '../../features/cv/utils/skill.utils';
 
 @Component({
   selector: 'app-home-page',
@@ -25,6 +26,8 @@ export class HomePage {
   cv = this.cvService.cv;
   isLoading = this.cvService.isLoading;
   error = this.cvService.error;
+
+  protected readonly hasVisibleCategorySkills = hasVisibleCategorySkills;
 
   constructor() {
     effect(() => {

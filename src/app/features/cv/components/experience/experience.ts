@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 import { iExperience } from '../../../../core/domain/cv.model';
-import { formatSkills } from '../../utils/skill.utils';
+import { formatSkills, getVisibleSkills } from '../../utils/skill.utils';
 
 @Component({
   selector: 'app-experience',
@@ -12,4 +12,5 @@ export class Experience {
   experience = input.required<iExperience[]>();
 
   protected readonly formatSkills = formatSkills;
+  protected readonly getVisibleSkills = getVisibleSkills;
 }

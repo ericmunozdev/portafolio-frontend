@@ -7,7 +7,7 @@
     </h3>
     <p class="section-text mt-2">{{ job.responsibility }}</p>
 
-    @if (job.skills.length) {
+    @if (getVisibleSkills(job.skills).length) {
       <p class="section-textsoft mt-2">
         <span class="underline decoration-solid">Tecnologías:</span> {{ formatSkills(job.skills) }}.
       </p>

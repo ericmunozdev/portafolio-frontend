@@ -23,6 +23,7 @@ export interface iEducation {
 export interface iSkill {
   icon: string | null;
   name: string;
+  isVisible?: boolean;
   children: iSkill[];
 }
 

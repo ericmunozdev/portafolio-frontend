@@ -1,11 +1,31 @@
 import { iCategorySkill, iSkill } from '../../../core/domain/cv.model';
 
+function isSkillVisible(skill: iSkill): boolean {
+  return skill.isVisible !== false;
+}
+
+export function getVisibleSkills(skills: iSkill[]): iSkill[] {
+  return skills.filter(isSkillVisible).map((skill) => ({
+    ...skill,
+    children: getVisibleSkills(skill.children ?? []),
+  }));
+}
+
+export function hasVisibleCategorySkills(categories: iCategorySkill[]): boolean {
+  return categories.some((category) => getVisibleSkills(category.skills).length > 0);
+}
+
 /**
- * Ordena alfabéticamente las categorías y sus habilidades por nombre.
+ * Filtra habilidades visibles, luego ordena alfabéticamente las categorías y sus habilidades por nombre.
  * No muta el listado recibido.
  */
 export function sortCategorySkills(categories: iCategorySkill[]): iCategorySkill[] {
   return [...categories]
+    .map((category) => ({
+      ...category,
+      skills: getVisibleSkills(category.skills),
+    }))
+    .filter((category) => category.skills.length > 0)
     .sort((a, b) => a.category.localeCompare(b.category, 'es'))
     .map((category) => ({
       ...category,
@@ -18,16 +38,18 @@ export function sortCategorySkills(categories: iCategorySkill[]): iCategorySkill
  * Ej: { name: 'C#', children: [{ name: '.NET 6' }, { name: '.NET 8', children: [{ name: 'ASP.NET Core' }, { name: 'EF Core' }] }] } -> 'C# (.NET 6 | .NET 8 (ASP.NET Core | EF Core))'
  */
 export function formatSkill(skill: iSkill): string {
-  if (!skill.children?.length) {
+  const visibleChildren = getVisibleSkills(skill.children ?? []);
+
+  if (!visibleChildren.length) {
     return skill.name;
   }
 
-  return `${skill.name} (${skill.children.map(formatSkill).join(' | ')})`;
+  return `${skill.name} (${visibleChildren.map(formatSkill).join(' | ')})`;
 }
 
 /**
- * Formatea un listado de habilidades separándolas por coma.
+ * Formatea un listado de habilidades visibles separándolas por coma.
  */
 export function formatSkills(skills: iSkill[]): string {
-  return skills.map(formatSkill).join(', ');
+  return getVisibleSkills(skills).map(formatSkill).join(', ');
 }

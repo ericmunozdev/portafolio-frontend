@@ -4,7 +4,7 @@
       <li class="section-text">
         {{ project.project }}
 
-        @if (project.skills.length) {
+        @if (getVisibleSkills(project.skills).length) {
           <p class="section-textsoft">
             <span class="underline decoration-solid">Tecnologías:</span>
             {{ formatSkills(project.skills) }}.
