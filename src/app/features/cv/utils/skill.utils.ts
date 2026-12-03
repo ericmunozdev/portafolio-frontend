@@ -39,12 +39,14 @@ export function sortCategorySkills(categories: iCategorySkill[]): iCategorySkill
  */
 export function formatSkill(skill: iSkill): string {
   const visibleChildren = getVisibleSkills(skill.children ?? []);
+  const shortName = skill.shortName?.trim();
+  const name = shortName ? `${skill.name} (${shortName})` : skill.name;
 
   if (!visibleChildren.length) {
-    return skill.name;
+    return name;
   }
 
-  return `${skill.name} (${visibleChildren.map(formatSkill).join(' | ')})`;
+  return `${name} (${visibleChildren.map(formatSkill).join(' | ')})`;
 }
 
 /**

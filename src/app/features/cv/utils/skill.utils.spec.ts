@@ -95,4 +95,25 @@ describe('skill.utils', () => {
     ]);
     expect(formatSkills(skills)).toBe('C# (.NET 8)');
   });
+
+  it('agrega el shortName como sufijo al nombre de la skill', () => {
+    const skills = [
+      {
+        icon: null,
+        name: 'Domain Driven Design',
+        shortName: 'DDD',
+        isVisible: true,
+        children: [],
+      },
+      {
+        icon: null,
+        name: 'C#',
+        shortName: '   ',
+        isVisible: true,
+        children: [],
+      },
+    ];
+
+    expect(formatSkills(skills)).toBe('Domain Driven Design (DDD), C#');
+  });
 });
