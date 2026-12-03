@@ -1,4 +1,17 @@
-import { iSkill } from '../../../core/domain/cv.model';
+import { iCategorySkill, iSkill } from '../../../core/domain/cv.model';
+
+/**
+ * Ordena alfabéticamente las categorías y sus habilidades por nombre.
+ * No muta el listado recibido.
+ */
+export function sortCategorySkills(categories: iCategorySkill[]): iCategorySkill[] {
+  return [...categories]
+    .sort((a, b) => a.category.localeCompare(b.category, 'es'))
+    .map((category) => ({
+      ...category,
+      skills: [...category.skills].sort((a, b) => a.name.localeCompare(b.name, 'es')),
+    }));
+}
 
 /**
  * Formatea una habilidad y sus dependencias.

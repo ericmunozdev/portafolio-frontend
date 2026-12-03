@@ -1,7 +1,7 @@
 <h2 class="section-title">Competencias Técnicas</h2>
 
 <ul class="section-listnone">
-  @for (category of skill(); track category.category) {
+  @for (category of sortedSkill(); track category.category) {
     <li class="section-text">
       <strong>{{ category.category }}:</strong> {{ formatSkills(category.skills) }}.
     </li>
