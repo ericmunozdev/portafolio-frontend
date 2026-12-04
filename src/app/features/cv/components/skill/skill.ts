@@ -1,6 +1,10 @@
 import { Component, computed, input } from '@angular/core';
 import { iCategorySkill } from '../../../../core/domain/cv.model';
-import { formatSkills, sortCategorySkills } from '../../utils/skill.utils';
+import {
+  SkillNameMode,
+  formatSkills,
+  sortCategorySkills,
+} from '../../utils/skill.utils';
 
 @Component({
   selector: 'app-skill',
@@ -10,6 +14,7 @@ import { formatSkills, sortCategorySkills } from '../../utils/skill.utils';
 })
 export class Skill {
   skill = input.required<iCategorySkill[]>();
+  nameMode = input<SkillNameMode>('both');
 
   sortedSkill = computed(() => sortCategorySkills(this.skill()));
 

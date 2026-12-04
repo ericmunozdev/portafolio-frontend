@@ -12,7 +12,7 @@
       }
 
       @if (cv()?.categorySkill?.length && hasVisibleCategorySkills(cv()!.categorySkill)) {
-        <app-skill [skill]="cv()!.categorySkill"></app-skill>
+        <app-skill [skill]="cv()!.categorySkill" nameMode="short"></app-skill>
       }
 
       @if (cv()?.education?.length) {
@@ -20,7 +20,7 @@
       }
 
       @if (cv()?.experience?.length) {
-        <app-experience [experience]="cv()!.experience"></app-experience>
+        <app-experience [experience]="cv()!.experience" nameMode="both"></app-experience>
       }
 
       @if (cv()?.projectSkill?.length || cv()?.additionalSkill?.length || cv()?.other?.length) {

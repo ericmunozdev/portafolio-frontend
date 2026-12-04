@@ -1,5 +1,10 @@
 import type { iCategorySkill } from '../../../core/domain/cv.model';
-import { formatSkills, getVisibleSkills, sortCategorySkills } from './skill.utils';
+import {
+  formatAllSkills,
+  formatSkills,
+  getVisibleSkills,
+  sortCategorySkills,
+} from './skill.utils';
 
 describe('skill.utils', () => {
   it('ordena categorías por posición y habilidades alfabéticamente por nombre', () => {
@@ -110,7 +115,77 @@ describe('skill.utils', () => {
     expect(formatSkills(skills)).toBe('C# (.NET 8)');
   });
 
-  it('agrega el shortName como sufijo al nombre de la skill', () => {
+  it('formatea todas las skills incluyendo las no visibles', () => {
+    const skills = [
+      {
+        icon: null,
+        name: 'C#',
+        isVisible: true,
+        children: [
+          { icon: null, name: '.NET 6', isVisible: false, children: [] },
+          {
+            icon: null,
+            name: '.NET 8',
+            isVisible: true,
+            children: [
+              { icon: null, name: 'ASP.NET Core', isVisible: false, children: [] },
+            ],
+          },
+        ],
+      },
+      { icon: null, name: 'Java', isVisible: false, children: [] },
+    ];
+
+    expect(formatAllSkills(skills)).toBe(
+      'C# (.NET 6 | .NET 8 (ASP.NET Core)), Java',
+    );
+  });
+
+  it('permite elegir entre mostrar el name, el short o ambos', () => {
+    const skills = [
+      {
+        icon: null,
+        name: 'Domain Driven Design',
+        shortName: 'DDD',
+        isVisible: true,
+        children: [],
+      },
+      {
+        icon: null,
+        name: 'C#',
+        isVisible: true,
+        children: [],
+      },
+    ];
+
+    expect(formatSkills(skills, 'name')).toBe('Domain Driven Design, C#');
+    expect(formatSkills(skills, 'short')).toBe('DDD, C#');
+    expect(formatSkills(skills, 'both')).toBe('Domain Driven Design (DDD), C#');
+  });
+
+  it('aplica el modo de nombre también a las skills no visibles y sus children', () => {
+    const skills = [
+      {
+        icon: null,
+        name: 'C#',
+        shortName: 'CSharp',
+        isVisible: false,
+        children: [
+          {
+            icon: null,
+            name: 'ASP.NET Core',
+            shortName: 'ASP.NET',
+            isVisible: false,
+            children: [],
+          },
+        ],
+      },
+    ];
+
+    expect(formatAllSkills(skills, 'short')).toBe('CSharp (ASP.NET)');
+  });
+
+  it('agrega el nombre corto (shortName) como sufijo al nombre de la skill', () => {
     const skills = [
       {
         icon: null,

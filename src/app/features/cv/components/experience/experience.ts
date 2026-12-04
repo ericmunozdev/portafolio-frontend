@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 import { iExperience } from '../../../../core/domain/cv.model';
-import { formatSkills, getVisibleSkills } from '../../utils/skill.utils';
+import { SkillNameMode, formatAllSkills } from '../../utils/skill.utils';
 
 @Component({
   selector: 'app-experience',
@@ -10,7 +10,7 @@ import { formatSkills, getVisibleSkills } from '../../utils/skill.utils';
 })
 export class Experience {
   experience = input.required<iExperience[]>();
+  nameMode = input<SkillNameMode>('both');
 
-  protected readonly formatSkills = formatSkills;
-  protected readonly getVisibleSkills = getVisibleSkills;
+  protected readonly formatAllSkills = formatAllSkills;
 }
