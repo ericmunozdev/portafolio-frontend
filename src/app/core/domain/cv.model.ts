@@ -4,6 +4,7 @@ export interface iProfile {
   fullName: string;
   workPosition: string;
   presentation: string;
+  shortBio: string;
 }
 
 export interface iContact {

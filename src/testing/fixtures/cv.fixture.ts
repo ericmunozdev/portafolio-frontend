@@ -8,6 +8,7 @@ export const CV_FIXTURE: iCV = {
     fullName: 'Usuario Demo',
     workPosition: 'Desarrollador',
     presentation: 'Datos anonimizados para pruebas unitarias.',
+    shortBio: '',
   },
   contact: [
     {

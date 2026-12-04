@@ -12,6 +12,10 @@
   </div>
 </div>
 
+@if (profile().shortBio) {
+  <p class="section-textsoft mt-3">{{ profile().shortBio }}</p>
+}
+
 <hr class="my-6" />
 
 <p class="section-text mt-2">{{ profile().presentation }}</p>
