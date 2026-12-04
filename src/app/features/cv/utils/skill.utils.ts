@@ -16,7 +16,8 @@ export function hasVisibleCategorySkills(categories: iCategorySkill[]): boolean 
 }
 
 /**
- * Filtra habilidades visibles, luego ordena alfabéticamente las categorías y sus habilidades por nombre.
+ * Filtra habilidades visibles, ordena las categorías por posición (con el nombre como
+ * desempate) y sus habilidades alfabéticamente por nombre.
  * No muta el listado recibido.
  */
 export function sortCategorySkills(categories: iCategorySkill[]): iCategorySkill[] {
@@ -26,7 +27,10 @@ export function sortCategorySkills(categories: iCategorySkill[]): iCategorySkill
       skills: getVisibleSkills(category.skills),
     }))
     .filter((category) => category.skills.length > 0)
-    .sort((a, b) => a.category.localeCompare(b.category, 'es'))
+    .sort(
+      (a, b) =>
+        a.position - b.position || a.category.localeCompare(b.category, 'es'),
+    )
     .map((category) => ({
       ...category,
       skills: [...category.skills].sort((a, b) => a.name.localeCompare(b.name, 'es')),

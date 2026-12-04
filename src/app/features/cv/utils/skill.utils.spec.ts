@@ -2,9 +2,10 @@ import type { iCategorySkill } from '../../../core/domain/cv.model';
 import { formatSkills, getVisibleSkills, sortCategorySkills } from './skill.utils';
 
 describe('skill.utils', () => {
-  it('ordena categorías y habilidades alfabéticamente por nombre', () => {
+  it('ordena categorías por posición y habilidades alfabéticamente por nombre', () => {
     const input: iCategorySkill[] = [
       {
+        position: 1,
         category: 'Frontend',
         skills: [
           { icon: null, name: 'TypeScript', isVisible: true, children: [] },
@@ -13,10 +14,12 @@ describe('skill.utils', () => {
         ],
       },
       {
+        position: 3,
         category: 'Backend',
         skills: [{ icon: null, name: 'C#', isVisible: true, children: [] }],
       },
       {
+        position: 2,
         category: 'DevOps y Cloud',
         skills: [{ icon: null, name: 'AWS', isVisible: true, children: [] }],
       },
@@ -25,11 +28,11 @@ describe('skill.utils', () => {
     const result = sortCategorySkills(input);
 
     expect(result.map((category) => category.category)).toEqual([
-      'Backend',
-      'DevOps y Cloud',
       'Frontend',
+      'DevOps y Cloud',
+      'Backend',
     ]);
-    expect(result[2].skills.map((skill) => skill.name)).toEqual([
+    expect(result[0].skills.map((skill) => skill.name)).toEqual([
       'JavaScript',
       'React',
       'TypeScript',
@@ -38,8 +41,16 @@ describe('skill.utils', () => {
 
   it('no muta el listado original', () => {
     const input: iCategorySkill[] = [
-      { category: 'Frontend', skills: [{ icon: null, name: 'React', isVisible: true, children: [] }] },
-      { category: 'Backend', skills: [{ icon: null, name: 'C#', isVisible: true, children: [] }] },
+      {
+        position: 1,
+        category: 'Frontend',
+        skills: [{ icon: null, name: 'React', isVisible: true, children: [] }],
+      },
+      {
+        position: 2,
+        category: 'Backend',
+        skills: [{ icon: null, name: 'C#', isVisible: true, children: [] }],
+      },
     ];
 
     sortCategorySkills(input);
@@ -50,6 +61,7 @@ describe('skill.utils', () => {
   it('filtra skills no visibles en competencias técnicas', () => {
     const input: iCategorySkill[] = [
       {
+        position: 1,
         category: 'Backend',
         skills: [
           { icon: null, name: 'C#', isVisible: true, children: [] },
@@ -57,6 +69,7 @@ describe('skill.utils', () => {
         ],
       },
       {
+        position: 2,
         category: 'Oculta',
         skills: [{ icon: null, name: 'Cobol', isVisible: false, children: [] }],
       },
@@ -66,6 +79,7 @@ describe('skill.utils', () => {
 
     expect(result).toEqual([
       {
+        position: 1,
         category: 'Backend',
         skills: [{ icon: null, name: 'C#', isVisible: true, children: [] }],
       },

@@ -29,6 +29,7 @@ export interface iSkill {
 }
 
 export interface iCategorySkill {
+  position: number;
   category: string;
   skills: iSkill[];
 }
@@ -39,7 +40,7 @@ export interface iExperience {
   startDate: string;
   endDate: string;
   responsibility: string;
-  collapse: boolean;
+  isCollapse: boolean;
   skills: iSkill[];
 }
 

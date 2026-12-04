@@ -23,6 +23,7 @@ export const CV_FIXTURE: iCV = {
   ],
   categorySkill: [
     {
+      position: 1,
       category: 'Backend',
       skills: [
         {
@@ -40,7 +41,7 @@ export const CV_FIXTURE: iCV = {
       startDate: '2020-01',
       endDate: '2022-01',
       responsibility: 'Tareas de ejemplo',
-      collapse: false,
+      isCollapse: false,
       skills: [],
     },
   ],
