@@ -205,4 +205,49 @@ describe('skill.utils', () => {
 
     expect(formatSkills(skills)).toBe('Domain Driven Design (DDD), C#');
   });
+
+  it('ordena skills segun el orden de categorias al formatear', () => {
+    const categories: iCategorySkill[] = [
+      {
+        position: 0,
+        category: 'IA',
+        skills: [{ icon: null, name: 'OpenCode', isVisible: true, children: [] }],
+      },
+      {
+        position: 1,
+        category: 'Backend',
+        skills: [
+          {
+            icon: null,
+            name: 'C#',
+            isVisible: true,
+            children: [
+              { icon: null, name: '.NET 8', isVisible: true, children: [] },
+              { icon: null, name: '.NET 6', isVisible: true, children: [] },
+            ],
+          },
+        ],
+      },
+      {
+        position: 2,
+        category: 'Frontend',
+        skills: [{ icon: null, name: 'React', isVisible: true, children: [] }],
+      },
+    ];
+
+    const skills = [
+      { icon: null, name: 'React', isVisible: true, children: [] },
+      { icon: null, name: '.NET 8', isVisible: true, children: [] },
+      { icon: null, name: 'OpenCode', isVisible: true, children: [] },
+      { icon: null, name: 'C#', isVisible: true, children: [] },
+      { icon: null, name: 'Desconocida', isVisible: true, children: [] },
+    ];
+
+    expect(formatSkills(skills, 'name', categories)).toBe(
+      'OpenCode, C#, .NET 8, React, Desconocida',
+    );
+    expect(formatAllSkills(skills, 'name', categories)).toBe(
+      'OpenCode, C#, .NET 8, React, Desconocida',
+    );
+  });
 });

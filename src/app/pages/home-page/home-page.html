@@ -20,7 +20,11 @@
       }
 
       @if (cv()?.experience?.length) {
-        <app-experience [experience]="cv()!.experience" nameMode="both"></app-experience>
+        <app-experience
+          [experience]="cv()!.experience"
+          [categories]="cv()!.categorySkill"
+          nameMode="both"
+        ></app-experience>
       }
 
       @if (cv()?.projectSkill?.length || cv()?.additionalSkill?.length || cv()?.other?.length) {
