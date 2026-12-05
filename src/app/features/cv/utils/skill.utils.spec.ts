@@ -1,8 +1,10 @@
 import type { iCategorySkill } from '../../../core/domain/cv.model';
 import {
   formatAllSkills,
+  formatAllSkillsByCategory,
   formatSkills,
   getVisibleSkills,
+  groupSkillsByCategory,
   sortCategorySkills,
 } from './skill.utils';
 
@@ -248,6 +250,51 @@ describe('skill.utils', () => {
     );
     expect(formatAllSkills(skills, 'name', categories)).toBe(
       'OpenCode, C#, .NET 8, React, Desconocida',
+    );
+  });
+
+  it('agrupa y formatea tecnologias por categoria para experiencias', () => {
+    const categories: iCategorySkill[] = [
+      {
+        position: 0,
+        category: 'IA',
+        skills: [{ icon: null, name: 'OpenCode', isVisible: true, children: [] }],
+      },
+      {
+        position: 1,
+        category: 'Backend',
+        skills: [
+          {
+            icon: null,
+            name: 'C#',
+            isVisible: true,
+            children: [{ icon: null, name: '.NET 8', isVisible: true, children: [] }],
+          },
+        ],
+      },
+      {
+        position: 2,
+        category: 'Frontend',
+        skills: [{ icon: null, name: 'React', isVisible: true, children: [] }],
+      },
+    ];
+
+    const skills = [
+      { icon: null, name: 'React', isVisible: true, children: [] },
+      { icon: null, name: '.NET 8', isVisible: true, children: [] },
+      { icon: null, name: 'OpenCode', isVisible: true, children: [] },
+      { icon: null, name: 'Desconocida', isVisible: true, children: [] },
+    ];
+
+    expect(groupSkillsByCategory(skills, categories)).toEqual([
+      { category: 'IA', skills: [{ icon: null, name: 'OpenCode', isVisible: true, children: [] }] },
+      { category: 'Backend', skills: [{ icon: null, name: '.NET 8', isVisible: true, children: [] }] },
+      { category: 'Frontend', skills: [{ icon: null, name: 'React', isVisible: true, children: [] }] },
+      { category: 'Otras', skills: [{ icon: null, name: 'Desconocida', isVisible: true, children: [] }] },
+    ]);
+
+    expect(formatAllSkillsByCategory(skills, 'name', categories)).toBe(
+      'IA: OpenCode; Backend: .NET 8; Frontend: React; Otras: Desconocida',
     );
   });
 });

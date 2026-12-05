@@ -150,6 +150,89 @@ export function formatSkill(
   return `${name} (${visibleChildren.map((child) => formatSkill(child, mode)).join(' | ')})`;
 }
 
+export interface iSkillGroup {
+  category: string;
+  skills: iSkill[];
+}
+
+/**
+ * Agrupa habilidades por categoría según el catálogo del CV.
+ * Respeta el orden de categorías y el orden de skills dentro de cada categoría.
+ * Las habilidades no encontradas en el catálogo se agrupan al final como "Otras".
+ */
+export function groupSkillsByCategory(
+  skills: iSkill[],
+  categories: iCategorySkill[],
+): iSkillGroup[] {
+  const index = buildSkillCategoryIndex(categories);
+  const groups = new Map<string, { position: number; category: string; skills: iSkill[] }>();
+  const unknown: iSkill[] = [];
+
+  for (const skill of sortSkillsByCategory(skills, categories)) {
+    const key = skill.name.trim().toLocaleLowerCase('es');
+    const info = index.get(key);
+    if (!info) {
+      unknown.push(skill);
+      continue;
+    }
+
+    const groupKey = `${info.categoryPosition}::${info.categoryName}`;
+    const existing = groups.get(groupKey);
+    if (existing) {
+      existing.skills.push(skill);
+    } else {
+      groups.set(groupKey, {
+        position: info.categoryPosition,
+        category: info.categoryName,
+        skills: [skill],
+      });
+    }
+  }
+
+  const result: iSkillGroup[] = [...groups.values()]
+    .sort(
+      (a, b) =>
+        a.position - b.position || a.category.localeCompare(b.category, 'es'),
+    )
+    .map(({ category, skills }) => ({ category, skills }));
+
+  if (unknown.length) {
+    result.push({ category: 'Otras', skills: unknown });
+  }
+
+  return result;
+}
+
+/**
+ * Formatea todas las habilidades (incluidas las no visibles) agrupadas por categoría.
+ * Ej: "Backend: C# (.NET 8); Frontend: React".
+ * Si no se entregan categorías, delega al formateo plano.
+ */
+export function formatAllSkillsByCategory(
+  skills: iSkill[],
+  mode: SkillNameMode = DEFAULT_SKILL_NAME_MODE,
+  categories: iCategorySkill[] = [],
+): string {
+  if (!categories.length) {
+    return formatAllSkills(skills, mode);
+  }
+
+  const groups = groupSkillsByCategory(skills, categories);
+  if (!groups.length) {
+    return '';
+  }
+
+  const hasKnownCategory = groups.some((group) => group.category !== 'Otras');
+  return groups
+    .map((group) => {
+      const formatted = group.skills
+        .map((skill) => formatAllSkill(skill, mode))
+        .join(', ');
+      return hasKnownCategory ? `${group.category}: ${formatted}` : formatted;
+    })
+    .join('; ');
+}
+
 /**
  * Formatea un listado de habilidades visibles separándolas por coma.
  */
@@ -167,8 +250,8 @@ export function formatSkills(
 }
 
 /**
- * Formatea un listado de habilidades incluyendo tambi?n las no visibles.
- * ?til para contextos donde se deben mostrar todas las tecnolog?as asociadas.
+ * Formatea un listado de habilidades incluyendo también las no visibles.
+ * Útil para contextos donde se deben mostrar todas las tecnologías asociadas.
  */
 export function formatAllSkills(
   skills: iSkill[],

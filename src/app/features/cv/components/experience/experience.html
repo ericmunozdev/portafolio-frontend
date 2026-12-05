@@ -9,8 +9,17 @@
 
     @if (job.skills.length) {
       <p class="section-textsoft mt-2">
-        <span class="underline decoration-solid">Tecnologías:</span>
-        {{ formatAllSkills(job.skills, nameMode(), categories()) }}.
+        <span class="underline decoration-solid">Tecnologías:</span>&nbsp;
+        @if (categories().length) {
+          @let groups = groupSkillsByCategory(job.skills, categories());
+          @let showCategory = hasKnownCategory(groups);
+          @for (group of groups; track group.category; let last = $last) {
+            @if (showCategory) {<span class="font-semibold">{{ group.category }}</span>: }
+            {{ formatAllSkills(group.skills, nameMode()) }}@if (!last) {<span> - </span>}
+          }.
+        } @else {
+          {{ formatAllSkills(job.skills, nameMode()) }}.
+        }
       </p>
     }
   </div>

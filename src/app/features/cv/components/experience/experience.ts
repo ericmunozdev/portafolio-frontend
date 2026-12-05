@@ -1,6 +1,10 @@
 import { Component, input } from '@angular/core';
 import { iCategorySkill, iExperience } from '../../../../core/domain/cv.model';
-import { SkillNameMode, formatAllSkills } from '../../utils/skill.utils';
+import {
+  SkillNameMode,
+  formatAllSkills,
+  groupSkillsByCategory,
+} from '../../utils/skill.utils';
 
 @Component({
   selector: 'app-experience',
@@ -13,5 +17,10 @@ export class Experience {
   categories = input<iCategorySkill[]>([]);
   nameMode = input<SkillNameMode>('both');
 
+  protected readonly groupSkillsByCategory = groupSkillsByCategory;
   protected readonly formatAllSkills = formatAllSkills;
+
+  protected hasKnownCategory(groups: { category: string }[]): boolean {
+    return groups.some((group) => group.category !== 'Otras');
+  }
 }
