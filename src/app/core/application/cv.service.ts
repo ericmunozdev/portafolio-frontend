@@ -1,6 +1,6 @@
 import { Injectable, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { catchError, map, of, startWith } from 'rxjs';
+import { catchError, map, of, startWith, tap } from 'rxjs';
 import type { iCV } from '../domain/cv.model';
 import { CVRepository } from '../ports/cv.repository';
 
@@ -19,8 +19,16 @@ export class CVService {
   private readonly state = toSignal(
     this.repository.getCV().pipe(
       map((cv): CVState => ({ cv, error: null, isLoading: false })),
+      tap({
+        error: (error: unknown) =>
+          console.error('[CV] Error al obtener la información del currículum', error),
+      }),
       catchError(() =>
-        of<CVState>({ cv: null, error: 'No se pudo cargar el CV', isLoading: false }),
+        of<CVState>({
+          cv: null,
+          error: 'Ha ocurrido un error al obtener la información.',
+          isLoading: false,
+        }),
       ),
       startWith(INITIAL_STATE),
     ),

@@ -7,7 +7,10 @@ import { CV_FIXTURE } from '../../../testing/fixtures/cv.fixture';
 import { CVService } from './cv.service';
 
 describe('CVService', () => {
-  afterEach(() => TestBed.resetTestingModule());
+  afterEach(() => {
+    vi.restoreAllMocks();
+    TestBed.resetTestingModule();
+  });
 
   it('expone el CV del repositorio en memoria sin HttpClient', () => {
     TestBed.configureTestingModule({
@@ -43,7 +46,9 @@ describe('CVService', () => {
     expect(service.error()).toBeNull();
   });
 
-  it('registra el error y termina la carga si el repositorio falla', () => {
+  it('registra el error, termina la carga y expone un mensaje genérico', () => {
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+
     TestBed.configureTestingModule({
       providers: [
         CVService,
@@ -55,6 +60,10 @@ describe('CVService', () => {
 
     expect(service.cv()).toBeNull();
     expect(service.isLoading()).toBe(false);
-    expect(service.error()).toBe('No se pudo cargar el CV');
+    expect(service.error()).toBe('Ha ocurrido un error al obtener la información.');
+    expect(errorSpy).toHaveBeenCalledWith(
+      '[CV] Error al obtener la información del currículum',
+      expect.any(Error),
+    );
   });
 });

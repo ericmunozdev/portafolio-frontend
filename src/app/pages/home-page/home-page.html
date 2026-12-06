@@ -3,6 +3,12 @@
 >
   <div class="grow space-y-12">
     <div class="max-w-3xl mx-auto px-10 py-10 bg-white shadow-sm">
+      @if (isLoading()) {
+        <p class="section-text" role="status">Cargando información...</p>
+      } @else if (error()) {
+        <p class="section-text text-red-600" role="alert">{{ error() }}</p>
+      }
+
       @if (cv()?.profile) {
         <app-profile [profile]="cv()!.profile"></app-profile>
       }

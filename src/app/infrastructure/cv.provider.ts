@@ -1,8 +1,8 @@
 import { Provider, inject, isDevMode } from '@angular/core';
+import { Observable, throwError } from 'rxjs';
 import { CVRepository } from '../core/ports/cv.repository';
 import { CV_API_URL } from './cv-api-url.token';
 import { CVApiRepository } from './cv-api.repository';
-import { CVFallbackRepository } from './cv-fallback.repository';
 import { CVJsonRepository } from './cv-json.repository';
 import { RuntimeConfig } from './runtime-config';
 
@@ -11,22 +11,17 @@ export function provideCVRepository(): Provider[] {
     { provide: CV_API_URL, useFactory: () => inject(RuntimeConfig).value.apiUrl },
     CVApiRepository,
     CVJsonRepository,
-    CVFallbackRepository,
     {
       provide: CVRepository,
       useFactory: () => {
-        let repository: CVRepository;
+        const config = inject(RuntimeConfig);
 
-        switch (inject(RuntimeConfig).value.dataSource) {
-          case 'api':
-            repository = inject(CVApiRepository);
-            break;
-          case 'fallback':
-            repository = inject(CVFallbackRepository);
-            break;
-          default:
-            repository = inject(CVJsonRepository);
+        if (config.error !== null) {
+          return new CVConfigErrorRepository(config.error);
         }
+
+        const repository =
+          config.value.dataSource === 'api' ? inject(CVApiRepository) : inject(CVJsonRepository);
 
         if (isDevMode()) {
           console.info('[CV] Adaptador seleccionado:', repository.constructor.name);
@@ -36,4 +31,17 @@ export function provideCVRepository(): Provider[] {
       },
     },
   ];
+}
+
+/**
+ * Adaptador que solo propaga el error de configuración para que la vista pueda mostrarlo.
+ */
+class CVConfigErrorRepository extends CVRepository {
+  constructor(private readonly error: unknown) {
+    super();
+  }
+
+  override getCV(): Observable<never> {
+    return throwError(() => this.error);
+  }
 }

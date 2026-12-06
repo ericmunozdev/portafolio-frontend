@@ -6,7 +6,7 @@
 ![Vitest](badges/vitest.svg)
 ![Node.js](badges/nodejs.svg)
 
-Aplicación SPA desarrollada con **Angular 22** que presenta un currículum profesional de forma dinámica. Usa **componentes standalone**, **signals** y **Tailwind CSS**, y sigue una **arquitectura hexagonal ligera**: el dominio no sabe si los datos vienen de un JSON local, de una API REST o de una combinación con fallback, porque el adaptador se elige en tiempo de ejecución desde `public/config.json`.
+Aplicación SPA desarrollada con **Angular 22** que presenta un currículum profesional de forma dinámica. Usa **componentes standalone**, **signals** y **Tailwind CSS**, y sigue una **arquitectura hexagonal ligera**: el dominio no sabe si los datos vienen de un JSON local o de una API REST, porque el adaptador se elige en tiempo de ejecución desde `public/config.json`.
 
 El objetivo del proyecto es servir como frontend del portafolio personal y, al mismo tiempo, aplicar buenas prácticas de Angular moderno: separación de contenido y presentación, componentes reutilizables, estado reactivo y un contrato de datos fuertemente tipado.
 
@@ -15,9 +15,9 @@ El objetivo del proyecto es servir como frontend del portafolio personal y, al m
 ## Características
 
 - Renderizado dinámico de todas las secciones del currículum desde un modelo tipado.
-- Arquitectura hexagonal: puerto `CVRepository`, adaptadores API/JSON/fallback y servicio de aplicación.
-- Fuente de datos seleccionable en runtime sin recompilar (`json`, `api` o `fallback`).
-- Fallback automático: intenta la API y cae al JSON si falla o no responde.
+- Arquitectura hexagonal: puerto `CVRepository`, adaptadores API y JSON, y servicio de aplicación.
+- Fuente de datos seleccionable en runtime sin recompilar (`json` o `api`).
+- Sin respaldo automático: cada modo es exclusivo; si falla, la vista muestra el error y el detalle queda en la consola.
 - Estado reactivo con `signal`: `cv`, `isLoading` y `error`.
 - Componentes standalone independientes por sección, sin `NgModules`.
 - Habilidades organizadas por categoría y con jerarquía padre/hijo ilimitada.
@@ -38,7 +38,7 @@ El objetivo del proyecto es servir como frontend del portafolio personal y, al m
 | Tailwind CSS 4     | Estilos utilitarios y diseño responsive                    |
 | Angular HttpClient | Implementación de los adaptadores JSON y API               |
 | Angular Signals    | Estado reactivo de la aplicación                           |
-| RxJS               | Composición del adaptador de fallback                      |
+| RxJS               | Manejo de errores y carga reactiva del CV                  |
 | Vitest             | Runner de pruebas configurado mediante `ng test`           |
 | Prettier           | Formato consistente del código                             |
 
@@ -53,9 +53,6 @@ flowchart LR
     Provider --> Port[CVRepository]
     Port --> Json[CVJsonRepository]
     Port --> Api[CVApiRepository]
-    Port --> Fallback[CVFallbackRepository]
-    Fallback --> Api
-    Fallback --> Json
     Port --> Service[CVService]
     Service --> Home[HomePage]
     Home --> Profile
@@ -75,12 +72,11 @@ config.json → RuntimeConfig (provideAppInitializer, antes del bootstrap)
        │
        ▼
 provideCVRepository (useFactory) elige el adaptador:
-   json     → CVJsonRepository
-   api      → CVApiRepository
-   fallback → CVFallbackRepository (API → JSON)
+   json → CVJsonRepository
+   api  → CVApiRepository
        │
        ▼
-CVService (signals: cv / isLoading / error)
+CVService (signals: cv / isLoading / error; log detallado en consola)
        │
        ▼
 HomePage (effect para el título)
@@ -113,7 +109,6 @@ portafolio-frontend/
 │   │   │   ├── cv-api-url.token.ts
 │   │   │   ├── cv-api.repository.ts
 │   │   │   ├── cv-json.repository.ts
-│   │   │   ├── cv-fallback.repository.ts
 │   │   │   ├── runtime-config.ts
 │   │   │   └── cv.provider.ts
 │   │   ├── features/cv/
@@ -146,24 +141,25 @@ portafolio-frontend/
 }
 ```
 
-| `dataSource` | Adaptador seleccionado | Comportamiento |
-| ------------ | ---------------------- | -------------- |
-| `json`       | `CVJsonRepository`     | Lee `assets/data/cv.json` (valor por defecto). |
-| `api`        | `CVApiRepository`      | GET a `apiUrl` (URL completa del endpoint); falla si la API no responde. |
-| `fallback`   | `CVFallbackRepository` | Prueba esa misma URL con timeout de 5 s y cae al JSON. |
+| `dataSource` | Adaptador seleccionado | ¿Llama a la API? | Comportamiento |
+| ------------ | ---------------------- | ---------------- | -------------- |
+| `json`       | `CVJsonRepository`     | No               | Lee `assets/data/cv.json` (valor por defecto). |
+| `api`        | `CVApiRepository`      | Sí               | GET a `apiUrl` (URL completa del endpoint); falla si la API no responde o devuelve un formato inesperado. |
 
-`apiUrl` es la URL **completa** del recurso, no solo la base: el adaptador no añade sufijos. Está configurada con el endpoint de desarrollo:
+`apiUrl` es la URL **completa** del recurso, no solo la base: el adaptador no añade sufijos. Para desarrollo local:
 
 ```json
 {
-  "dataSource": "fallback",
+  "dataSource": "api",
   "apiUrl": "https://localhost:7184/api/v1/Curriculum/53aae2aa-acfc-4c70-b579-49059c4a441b"
 }
 ```
 
-Cambia `dataSource` a `api` si quieres que un fallo de la API se refleje como error en lugar de usar el JSON local. Si `config.json` no existe o no es válido, se aplica la configuración por defecto (`json`). La cabecera `Cache-Control: no-cache` evita que el navegador conserve una configuración antigua.
+Los modos son exclusivos: `api` no usa el JSON como respaldo y `json` no intenta la API. Si el origen falla, la vista principal muestra `Ha ocurrido un error al obtener la información.` y el detalle se registra con `console.error` para revisión interna.
 
-Para que `https://localhost:7184` funcione desde el navegador hay que cumplir dos requisitos del backend: confiar el certificado de desarrollo (`dotnet dev-certs https --trust`) y permitir CORS desde `http://localhost:4200`. Mientras tanto, `fallback` mantiene la página visible con el JSON local.
+Si `config.json` no existe, no se puede leer o contiene un `dataSource` inválido (o `apiUrl` vacía en modo `api`), la aplicación también muestra el error en la vista en lugar de elegir un origen silenciosamente. La cabecera `Cache-Control: no-cache` evita que el navegador conserve una configuración antigua.
+
+Para que `https://localhost:7184` funcione desde el navegador hay que cumplir dos requisitos del backend: confiar el certificado de desarrollo (`dotnet dev-certs https --trust`) y permitir CORS desde `http://localhost:4200`.
 
 ---
 
@@ -192,14 +188,15 @@ El JSON local replica el contrato de la API REST del repositorio `portafolio-bac
 - **Dominio puro:** `core/domain` contiene solo interfaces, sin dependencias de Angular ni de HTTP.
 - **Inversión de dependencias:** `app.config.ts` decide qué adaptador se inyecta; `CVService` solo conoce `CVRepository`.
 - **Configuración en runtime:** `provideAppInitializer` lee `config.json` y un `useFactory` resuelve el puerto después, sin recompilar.
-- **Fallback compuesto:** el adaptador de fallback reutiliza los otros dos; el `timeout` evita esperar indefinidamente a una API caída.
+- **Sin fallback implícito:** el modo elegido es exclusivo; si falla, el error se muestra y se registra, en lugar de cambiar de origen silenciosamente.
+- **Configuración validada:** `config.json` se valida antes de bootstrap; una fuente desconocida o una `apiUrl` faltante se reportan como error.
 - **Contrato tipado:** las interfaces reflejan el JSON y el contrato de la API, lo que detecta errores en tiempo de compilación.
 - **Utilidades puras:** el formateo de habilidades está aislado en funciones reutilizables y fáciles de probar.
 - **Testabilidad:** `CVInMemoryRepository` permite probar el servicio de aplicación sin `HttpClient`.
 - **Signals:** el estado (`cv`, `isLoading`, `error`) se expone como señales de solo lectura.
 - **Privacidad por defecto:** `cv.json` y `profile.png` no se versionan por contener datos personales; los tests usan un fixture anonimizado.
 - **Seguridad:** cabeceras de seguridad en `public/_headers` y controles de seguridad en el repositorio (CodeQL, Dependabot, auditoría de dependencias y protección ante exposición de secretos).
-- **Evolución:** `rxResource`/`httpResource` están disponibles en Angular 22. `rxResource` puede sustituir la suscripción manual manteniendo el puerto; `httpResource` conviene usarlo solo dentro de los adaptadores para no acoplar la capa de aplicación a HTTP.
+- **Evolución:** `rxResource`/`httpResource` están disponibles en Angular 22. `rxResource` puede sustituir a `toSignal` manteniendo el puerto; `httpResource` conviene usarlo solo dentro de los adaptadores para no acoplar la capa de aplicación a HTTP.
 
 ---
 
@@ -225,7 +222,7 @@ public/assets/data/cv.json
 public/assets/images/profile.png
 ```
 
-El JSON debe respetar `iCV` en `src/app/core/domain/cv.model.ts`. `public/config.json` ya está incluido y por defecto usa el JSON local.
+El JSON debe respetar `iCV` en `src/app/core/domain/cv.model.ts`. Ajusta `public/config.json` con `dataSource` en `json` o `api` según el origen que quieras usar.
 
 ### 3. Ejecutar el servidor de desarrollo
 
@@ -255,9 +252,9 @@ npm test -- --watch=false
 
 | Archivo | Qué cubre |
 | ------- | --------- |
-| `cv.service.spec.ts` | Estado `cv` / `isLoading` / `error` con `CVInMemoryRepository`, sin `HttpClient`. |
-| `cv-fallback.repository.spec.ts` | Caída al JSON cuando la API falla y uso de la API cuando responde. |
-| `cv.provider.spec.ts` | Selección del adaptador según `dataSource`. |
+| `cv.service.spec.ts` | Estado `cv` / `isLoading` / `error`, mensaje genérico y log ante fallos. |
+| `cv.provider.spec.ts` | Selección del adaptador y propagación de errores de configuración. |
+| `runtime-config.spec.ts` | Validación de `config.json` y de `apiUrl` en modo `api`. |
 
 ---
 
@@ -293,7 +290,7 @@ Consideraciones:
 - [x] Renderizado dinámico del currículum desde JSON tipado.
 - [x] Arquitectura hexagonal (puerto + adaptadores + servicio de aplicación).
 - [x] Selección de fuente en runtime mediante `config.json`.
-- [x] Fallback automático API → JSON.
+- [x] Errores de carga visibles con log detallado en consola.
 - [x] Componentes standalone con signals.
 - [x] Habilidades jerárquicas con formato recursivo.
 - [x] Contactos con enlaces según su tipo.

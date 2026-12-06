@@ -1,4 +1,4 @@
 {
-  "dataSource": "fallback",
-  "apiUrl": "https://localhost:7184/api/v1/"
+  "dataSource": "api",
+  "apiUrl": "https://localhost:7184/api/v1/Curriculum/"
 }
