@@ -4,7 +4,7 @@
   @for (category of sortedSkill(); track category.category) {
     <li class="section-text">
       <strong>{{ category.category }}:</strong>
-      {{ formatSkills(category.skills, nameMode()) }}.
+      {{ formatSkills(category.skills, shortNameSkill()) }}.
     </li>
   }
 </ul>

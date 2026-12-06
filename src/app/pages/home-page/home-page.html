@@ -12,7 +12,7 @@
       }
 
       @if (cv()?.categorySkill?.length && hasVisibleCategorySkills(cv()!.categorySkill)) {
-        <app-skill [skill]="cv()!.categorySkill" nameMode="short"></app-skill>
+        <app-skill [skill]="cv()!.categorySkill" shortNameSkill="short"></app-skill>
       }
 
       @if (cv()?.education?.length) {

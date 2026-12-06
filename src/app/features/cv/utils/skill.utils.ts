@@ -115,11 +115,11 @@ export function sortCategorySkills(categories: iCategorySkill[]): iCategorySkill
  * - `short`: solo el nombre corto (si no existe, usa el nombre).
  * - `both`: nombre con el nombre corto entre paréntesis (si existe).
  */
-export type SkillNameMode = 'name' | 'short' | 'both';
+export type ShortNameSkillMode = 'name' | 'short' | 'both';
 
-const DEFAULT_SKILL_NAME_MODE: SkillNameMode = 'both';
+const DEFAULT_SHORT_NAME_SKILL_MODE: ShortNameSkillMode = 'both';
 
-function formatSkillName(skill: iSkill, mode: SkillNameMode): string {
+function formatSkillName(skill: iSkill, mode: ShortNameSkillMode): string {
   const shortName = skill.shortName?.trim();
 
   switch (mode) {
@@ -138,7 +138,7 @@ function formatSkillName(skill: iSkill, mode: SkillNameMode): string {
  */
 export function formatSkill(
   skill: iSkill,
-  mode: SkillNameMode = DEFAULT_SKILL_NAME_MODE,
+  mode: ShortNameSkillMode = DEFAULT_SHORT_NAME_SKILL_MODE,
 ): string {
   const visibleChildren = getVisibleSkills(skill.children ?? []);
   const name = formatSkillName(skill, mode);
@@ -210,7 +210,7 @@ export function groupSkillsByCategory(
  */
 export function formatAllSkillsByCategory(
   skills: iSkill[],
-  mode: SkillNameMode = DEFAULT_SKILL_NAME_MODE,
+  mode: ShortNameSkillMode = DEFAULT_SHORT_NAME_SKILL_MODE,
   categories: iCategorySkill[] = [],
 ): string {
   if (!categories.length) {
@@ -238,7 +238,7 @@ export function formatAllSkillsByCategory(
  */
 export function formatSkills(
   skills: iSkill[],
-  mode: SkillNameMode = DEFAULT_SKILL_NAME_MODE,
+  mode: ShortNameSkillMode = DEFAULT_SHORT_NAME_SKILL_MODE,
   categories?: iCategorySkill[],
 ): string {
   const visibleSkills = getVisibleSkills(skills);
@@ -255,7 +255,7 @@ export function formatSkills(
  */
 export function formatAllSkills(
   skills: iSkill[],
-  mode: SkillNameMode = DEFAULT_SKILL_NAME_MODE,
+  mode: ShortNameSkillMode = DEFAULT_SHORT_NAME_SKILL_MODE,
   categories?: iCategorySkill[],
 ): string {
   const orderedSkills = categories ? sortSkillsByCategory(skills, categories) : skills;
@@ -263,7 +263,7 @@ export function formatAllSkills(
   return orderedSkills.map((skill) => formatAllSkill(skill, mode)).join(', ');
 }
 
-function formatAllSkill(skill: iSkill, mode: SkillNameMode): string {
+function formatAllSkill(skill: iSkill, mode: ShortNameSkillMode): string {
   const children = skill.children ?? [];
   const name = formatSkillName(skill, mode);
 
