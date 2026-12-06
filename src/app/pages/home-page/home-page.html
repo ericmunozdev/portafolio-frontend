@@ -23,7 +23,7 @@
         <app-experience
           [experience]="cv()!.experience"
           [categories]="cv()!.categorySkill"
-          nameMode="both"
+          shortNameSkill="both"
         ></app-experience>
       }
 
@@ -32,11 +32,19 @@
       }
 
       @if (cv()?.additionalSkill?.length) {
-        <app-additional-skill [additional]="cv()!.additionalSkill"></app-additional-skill>
+        <app-additional-skill
+          [additional]="cv()!.additionalSkill"
+          [categories]="cv()!.categorySkill"
+          shortNameSkill="both"
+        ></app-additional-skill>
       }
 
       @if (cv()?.projectSkill?.length) {
-        <app-project-skill [projectSkill]="cv()!.projectSkill"></app-project-skill>
+        <app-project-skill
+          [projectSkill]="cv()!.projectSkill"
+          [categories]="cv()!.categorySkill"
+          shortNameSkill="both"
+        ></app-project-skill>
       }
 
       @if (cv()?.other?.length) {

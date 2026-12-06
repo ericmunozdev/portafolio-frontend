@@ -155,6 +155,10 @@ export interface iSkillGroup {
   skills: iSkill[];
 }
 
+export function hasKnownCategory(groups: iSkillGroup[]): boolean {
+  return groups.some((group) => group.category !== 'Otras');
+}
+
 /**
  * Agrupa habilidades por categoría según el catálogo del CV.
  * Respeta el orden de categorías y el orden de skills dentro de cada categoría.

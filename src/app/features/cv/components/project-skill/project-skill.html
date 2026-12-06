@@ -4,12 +4,11 @@
       <li class="section-text">
         {{ project.project }}
 
-        @if (getVisibleSkills(project.skills).length) {
-          <p class="section-textsoft">
-            <span class="underline decoration-solid">Tecnologías:</span>
-            {{ formatSkills(project.skills) }}.
-          </p>
-        }
+        <app-technology-list
+          [skills]="project.skills"
+          [categories]="categories()"
+          [shortNameSkill]="shortNameSkill()"
+        ></app-technology-list>
       </li>
     }
   </ul>

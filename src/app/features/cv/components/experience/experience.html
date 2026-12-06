@@ -7,20 +7,10 @@
     </h3>
     <p class="section-text mt-2">{{ job.responsibility }}</p>
 
-    @if (job.skills.length) {
-      <p class="section-textsoft mt-2">
-        <span class="underline decoration-solid">Tecnologías:</span>&nbsp;
-        @if (categories().length) {
-          @let groups = groupSkillsByCategory(job.skills, categories());
-          @let showCategory = hasKnownCategory(groups);
-          @for (group of groups; track group.category; let last = $last) {
-            @if (showCategory) {<span class="font-semibold">{{ group.category }}</span>: }
-            {{ formatAllSkills(group.skills, nameMode()) }}@if (!last) {<span> - </span>}
-          }.
-        } @else {
-          {{ formatAllSkills(job.skills, nameMode()) }}.
-        }
-      </p>
-    }
+    <app-technology-list
+      [skills]="job.skills"
+      [categories]="categories()"
+      [shortNameSkill]="shortNameSkill()"
+    ></app-technology-list>
   </div>
 }
