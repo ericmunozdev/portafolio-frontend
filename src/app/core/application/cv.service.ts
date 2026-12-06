@@ -1,34 +1,33 @@
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, computed, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { catchError, map, of, startWith } from 'rxjs';
 import type { iCV } from '../domain/cv.model';
 import { CVRepository } from '../ports/cv.repository';
+
+interface CVState {
+  cv: iCV | null;
+  error: string | null;
+  isLoading: boolean;
+}
+
+const INITIAL_STATE: CVState = { cv: null, error: null, isLoading: true };
 
 @Injectable({ providedIn: 'root' })
 export class CVService {
   private readonly repository = inject(CVRepository);
 
-  private readonly _cv = signal<iCV | null>(null);
-  private readonly _error = signal<string | null>(null);
-  private readonly _isLoading = signal(true);
+  private readonly state = toSignal(
+    this.repository.getCV().pipe(
+      map((cv): CVState => ({ cv, error: null, isLoading: false })),
+      catchError(() =>
+        of<CVState>({ cv: null, error: 'No se pudo cargar el CV', isLoading: false }),
+      ),
+      startWith(INITIAL_STATE),
+    ),
+    { requireSync: true },
+  );
 
-  readonly cv = this._cv.asReadonly();
-  readonly error = this._error.asReadonly();
-  readonly isLoading = this._isLoading.asReadonly();
-
-  constructor() {
-    this.loadCV();
-  }
-
-  private loadCV(): void {
-    this.repository.getCV().subscribe({
-      next: (data) => {
-        this._cv.set(data);
-        this._error.set(null);
-        this._isLoading.set(false);
-      },
-      error: () => {
-        this._error.set('No se pudo cargar el CV');
-        this._isLoading.set(false);
-      },
-    });
-  }
+  readonly cv = computed(() => this.state().cv);
+  readonly error = computed(() => this.state().error);
+  readonly isLoading = computed(() => this.state().isLoading);
 }

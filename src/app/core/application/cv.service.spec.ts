@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
-import { throwError } from 'rxjs';
+import { Subject, throwError } from 'rxjs';
+import type { iCV } from '../domain/cv.model';
 import { CVRepository } from '../ports/cv.repository';
 import { CVInMemoryRepository } from '../../../testing/cv-in-memory.repository';
 import { CV_FIXTURE } from '../../../testing/fixtures/cv.fixture';
@@ -17,6 +18,25 @@ describe('CVService', () => {
     });
 
     const service = TestBed.inject(CVService);
+
+    expect(service.cv()).toEqual(CV_FIXTURE);
+    expect(service.isLoading()).toBe(false);
+    expect(service.error()).toBeNull();
+  });
+
+  it('mantiene isLoading hasta que el repositorio emite', () => {
+    const cv$ = new Subject<iCV>();
+    TestBed.configureTestingModule({
+      providers: [CVService, { provide: CVRepository, useValue: { getCV: () => cv$ } }],
+    });
+
+    const service = TestBed.inject(CVService);
+
+    expect(service.cv()).toBeNull();
+    expect(service.isLoading()).toBe(true);
+    expect(service.error()).toBeNull();
+
+    cv$.next(CV_FIXTURE);
 
     expect(service.cv()).toEqual(CV_FIXTURE);
     expect(service.isLoading()).toBe(false);
