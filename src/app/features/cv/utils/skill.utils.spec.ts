@@ -1,6 +1,7 @@
 import type { iCategory, iSkill } from '@app/core/domain/cv.model';
 import {
   filterVisibleSkills,
+  formatCategories,
   formatSkillGroups,
   formatSkills,
   groupSkillsByCategory,
@@ -120,6 +121,47 @@ describe('filterVisibleSkills', () => {
 
     expect(skills).toHaveLength(2);
     expect(skills[0].children).toHaveLength(2);
+  });
+});
+
+describe('formatCategories', () => {
+  it('ordena por posición y nombre, y omite categorías sin skills', () => {
+    const categories: iCategory[] = [
+      category('Zeta', 2, [skill('Zeta Skill')]),
+      category('Beta', 1, [skill('Beta Skill')]),
+      category('Alfa', 1, [skill('Alfa Skill')]),
+      category('Vacía', 0, []),
+    ];
+
+    const result = formatCategories(categories, { mode: 'name' });
+
+    expect(result.map((item) => item.name)).toEqual(['Alfa', 'Beta', 'Zeta']);
+    expect(result.map((item) => item.skillsText)).toEqual([
+      'Alfa Skill',
+      'Beta Skill',
+      'Zeta Skill',
+    ]);
+  });
+
+  it('omite categorías cuyas skills quedan ocultas', () => {
+    const categories = [
+      category('Backend', 1, [skill('C#', { isVisible: false })]),
+      category('Frontend', 2, [skill('React')]),
+    ];
+
+    const result = formatCategories(categories, { showHiddenSkill: false });
+
+    expect(result.map((item) => item.name)).toEqual(['Frontend']);
+  });
+
+  it('incluye todas las skills por defecto', () => {
+    const categories = [
+      category('Backend', 1, [skill('C#', { isVisible: false })]),
+    ];
+
+    expect(formatCategories(categories)).toEqual([
+      { ...categories[0], skillsText: 'C#' },
+    ]);
   });
 });
 

@@ -13,6 +13,15 @@ export interface iFormattedSkillGroup {
   skillsText: string;
 }
 
+export interface iFormattedCategory extends iCategory {
+  skillsText: string;
+}
+
+export interface iFormatSkillOptions {
+  mode?: TypeNameSkill;
+  showHiddenSkill?: boolean;
+}
+
 type SkillCategoryInfo = {
   category: iCategory;
   order: number;
@@ -131,6 +140,27 @@ export function filterVisibleSkills(
       ...skill,
       children: filterVisibleSkills(skill.children ?? [], showHiddenSkill),
     }));
+}
+
+/**
+ * Ordena las categorías por posición y nombre, filtra las skills no visibles,
+ * formatea el texto de cada categoría y omite las que no tienen skills visibles.
+ */
+export function formatCategories(
+  categories: readonly iCategory[],
+  options: iFormatSkillOptions = {},
+): iFormattedCategory[] {
+  const { mode = DEFAULT_TYPE_NAME_SKILL, showHiddenSkill = true } = options;
+
+  return sortCategoriesByPosition(categories)
+    .map((category) => ({
+      ...category,
+      skillsText: formatSkills(
+        filterVisibleSkills(category.skills, showHiddenSkill),
+        mode,
+      ),
+    }))
+    .filter((category) => category.skillsText.length > 0);
 }
 
 /**
