@@ -19,7 +19,11 @@
 
       @if (cv()?.category?.length) {
         <h2 class="section-title">Competencias Técnicas</h2>
-        <app-category [category]="cv()!.category" shortNameSkill="short"></app-category>
+        <app-category
+          [categories]="cv()!.category"
+          typeNameSkill="short"
+          [showHiddenSkill]="false"
+        ></app-category>
       }
 
       @if (cv()?.education?.length) {
@@ -30,27 +34,33 @@
       @if (cv()?.experience?.length) {
         <h2 class="section-title">Experiencia Profesional</h2>
         <app-experience
-          [experience]="cv()!.experience"
+          [experiences]="cv()!.experience"
           [categories]="cv()!.category"
-          shortNameSkill="both"
+          typeNameSkill="short"
+          [showCategoryName]="true"
+          [showHiddenSkill]="true"
         ></app-experience>
       }
 
       @if (cv()?.project?.length) {
         <h2 class="section-title">Proyectos Personales</h2>
         <app-project
-          [project]="cv()!.project"
+          [projects]="cv()!.project"
           [categories]="cv()!.category"
-          shortNameSkill="both"
+          typeNameSkill="short"
+          [showCategoryName]="false"
+          [showHiddenSkill]="false"
         ></app-project>
       }
 
       @if (cv()?.learning?.length) {
         <h2 class="section-title">Aprendizaje Continuo</h2>
         <app-learning
-          [learning]="cv()!.learning"
+          [learnings]="cv()!.learning"
           [categories]="cv()!.category"
-          shortNameSkill="both"
+          typeNameSkill="full"
+          [showCategoryName]="false"
+          [showHiddenSkill]="true"
         ></app-learning>
       }
 

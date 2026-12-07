@@ -1,104 +1,37 @@
-import { iCategory, iSkill } from '@app/core/domain/cv.model';
+import { iCategory, iSkill, TypeNameSkill } from '@app/core/domain/cv.model';
 
-type SkillCategoryOrder = {
-  categoryPosition: number;
-  categoryName: string;
+const DEFAULT_TYPE_NAME_SKILL: TypeNameSkill = 'full';
+const OTHER_CATEGORY_NAME = 'Otras';
+
+export interface iSkillGroup {
+  category: string | null;
+  skills: iSkill[];
+}
+
+export interface iFormattedSkillGroup {
+  category: string | null;
+  skillsText: string;
+}
+
+type SkillCategoryInfo = {
+  category: iCategory;
   order: number;
 };
 
-function buildSkillCategoryIndex(
-  categories: iCategory[],
-): Map<string, SkillCategoryOrder> {
-  const index = new Map<string, SkillCategoryOrder>();
-  const sortedCategories = [...categories].sort(
-    (a, b) => a.position - b.position || a.name.localeCompare(b.name, 'es'),
-  );
-
-  sortedCategories.forEach((category) => {
-    let order = 0;
-
-    const visit = (skills: iSkill[]): void => {
-      for (const skill of skills) {
-        const key = skill.name.trim().toLocaleLowerCase('es');
-        if (!index.has(key)) {
-          index.set(key, {
-            categoryPosition: category.position,
-            categoryName: category.name,
-            order,
-          });
-        }
-        order += 1;
-        visit(skill.children ?? []);
-      }
-    };
-
-    visit(category.skills);
-  });
-
-  return index;
-}
-
-/**
- * Ordena habilidades según el orden de categorías del CV.
- * Las habilidades que no existan en el catálogo de categorías se dejan al final,
- * preservando un orden alfabético estable entre ellas.
- * No muta el listado recibido.
- */
-export function sortSkillsByCategory(
-  skills: iSkill[],
-  categories: iCategory[],
-): iSkill[] {
-  const index = buildSkillCategoryIndex(categories);
-
-  return [...skills].sort((a, b) => {
-    const aKey = a.name.trim().toLocaleLowerCase('es');
-    const bKey = b.name.trim().toLocaleLowerCase('es');
-    const aOrder = index.get(aKey);
-    const bOrder = index.get(bKey);
-
-    if (aOrder && bOrder) {
-      return (
-        aOrder.categoryPosition - bOrder.categoryPosition ||
-        aOrder.categoryName.localeCompare(bOrder.categoryName, 'es') ||
-        aOrder.order - bOrder.order ||
-        a.name.localeCompare(b.name, 'es')
-      );
-    }
-
-    if (aOrder) return -1;
-    if (bOrder) return 1;
-    return a.name.localeCompare(b.name, 'es');
-  });
-}
-
-/**
- * Descarta categorías sin skills, ordena las categorías por posición (con el nombre
- * como desempate) y sus habilidades alfabéticamente por nombre.
- * No muta el listado recibido.
- */
-export function sortCategorySkills(categories: iCategory[]): iCategory[] {
-  return [...categories]
-    .filter((category) => category.skills.length > 0)
-    .sort(
-      (a, b) => a.position - b.position || a.name.localeCompare(b.name, 'es'),
-    )
-    .map((category) => ({
-      ...category,
-      skills: [...category.skills].sort((a, b) => a.name.localeCompare(b.name, 'es')),
-    }));
+function normalizeSkillName(name: string): string {
+  return name.trim().toLocaleLowerCase('es');
 }
 
 /**
  * Define cómo se muestra el nombre de una habilidad:
  * - `name`: solo el nombre.
  * - `short`: solo el nombre corto (si no existe, usa el nombre).
- * - `both`: nombre con el nombre corto entre paréntesis (si existe).
+ * - `full`: nombre con el nombre corto entre paréntesis (si existe).
  */
-export type ShortNameSkillMode = 'name' | 'short' | 'both';
-
-const DEFAULT_SHORT_NAME_SKILL_MODE: ShortNameSkillMode = 'both';
-
-function formatSkillName(skill: iSkill, mode: ShortNameSkillMode): string {
+function formatSkillName(
+  skill: iSkill,
+  mode: TypeNameSkill = DEFAULT_TYPE_NAME_SKILL,
+): string {
   const shortName = skill.shortName?.trim();
 
   switch (mode) {
@@ -106,18 +39,18 @@ function formatSkillName(skill: iSkill, mode: ShortNameSkillMode): string {
       return skill.name;
     case 'short':
       return shortName || skill.name;
-    case 'both':
+    case 'full':
       return shortName ? `${skill.name} (${shortName})` : skill.name;
   }
 }
 
 /**
  * Formatea una habilidad y sus dependencias.
- * Ej: { name: 'C#', children: [{ name: '.NET 6' }, { name: '.NET 8', children: [{ name: 'ASP.NET Core' }, { name: 'EF Core' }] }] } -> 'C# (.NET 6 | .NET 8 (ASP.NET Core | EF Core))'
+ * Ej: 'C# (.NET 6 | .NET 8 (ASP.NET Core | EF Core))'
  */
 export function formatSkill(
   skill: iSkill,
-  mode: ShortNameSkillMode = DEFAULT_SHORT_NAME_SKILL_MODE,
+  mode: TypeNameSkill = DEFAULT_TYPE_NAME_SKILL,
 ): string {
   const children = skill.children ?? [];
   const name = formatSkillName(skill, mode);
@@ -129,127 +62,148 @@ export function formatSkill(
   return `${name} (${children.map((child) => formatSkill(child, mode)).join(' | ')})`;
 }
 
-export interface iSkillGroup {
-  category: string;
-  skills: iSkill[];
-}
-
-export function hasKnownCategory(groups: iSkillGroup[]): boolean {
-  return groups.some((group) => group.category !== 'Otras');
+/**
+ * Formatea un listado de habilidades separándolas por coma.
+ */
+export function formatSkills(
+  skills: iSkill[],
+  mode: TypeNameSkill = DEFAULT_TYPE_NAME_SKILL,
+): string {
+  return skills.map((skill) => formatSkill(skill, mode)).join(', ');
 }
 
 /**
- * Agrupa habilidades por categoría según el catálogo del CV.
- * Respeta el orden de categorías y el orden de skills dentro de cada categoría.
- * Las habilidades no encontradas en el catálogo se agrupan al final como "Otras".
+ * Ordena las categorías por posición y, en caso de empate, por nombre.
+ * No muta el listado recibido.
+ */
+function sortCategoriesByPosition(categories: readonly iCategory[]): iCategory[] {
+  return [...categories].sort(
+    (a, b) => a.position - b.position || a.name.localeCompare(b.name, 'es'),
+  );
+}
+
+/**
+ * Construye un índice por nombre de habilidad (incluyendo descendientes)
+ * para saber a qué categoría pertenece cada una.
+ */
+function buildSkillCategoryIndex(
+  categories: readonly iCategory[],
+): Map<string, SkillCategoryInfo> {
+  const index = new Map<string, SkillCategoryInfo>();
+
+  for (const category of sortCategoriesByPosition(categories)) {
+    let order = 0;
+
+    const visit = (skills: readonly iSkill[]): void => {
+      for (const skill of skills) {
+        const key = normalizeSkillName(skill.name);
+
+        if (!index.has(key)) {
+          index.set(key, { category, order });
+        }
+
+        order += 1;
+        visit(skill.children ?? []);
+      }
+    };
+
+    visit(category.skills);
+  }
+
+  return index;
+}
+
+/**
+ * Filtra habilidades no visibles de forma recursiva.
+ * Si `showHiddenSkill` es true, devuelve todas sin considerar `isVisible`.
+ */
+export function filterVisibleSkills(
+  skills: readonly iSkill[],
+  showHiddenSkill: boolean,
+): iSkill[] {
+  if (showHiddenSkill) {
+    return [...skills];
+  }
+
+  return skills
+    .filter((skill) => skill.isVisible === true)
+    .map((skill) => ({
+      ...skill,
+      children: filterVisibleSkills(skill.children ?? [], showHiddenSkill),
+    }));
+}
+
+/**
+ * Agrupa las habilidades por categoría usando el nombre como coincidencia.
+ * Las categorías se ordenan por posición y nombre. Las habilidades que no
+ * pertenecen a ninguna categoría se agrupan al final como "Otras".
  */
 export function groupSkillsByCategory(
-  skills: iSkill[],
-  categories: iCategory[],
+  skills: readonly iSkill[],
+  categories: readonly iCategory[],
 ): iSkillGroup[] {
+  if (!categories.length) {
+    return skills.length ? [{ category: null, skills: [...skills] }] : [];
+  }
+
   const index = buildSkillCategoryIndex(categories);
-  const groups = new Map<string, { position: number; category: string; skills: iSkill[] }>();
+  const grouped = new Map<string, { category: iCategory; skills: iSkill[] }>();
   const unknown: iSkill[] = [];
 
-  for (const skill of sortSkillsByCategory(skills, categories)) {
-    const key = skill.name.trim().toLocaleLowerCase('es');
-    const info = index.get(key);
+  for (const skill of skills) {
+    const info = index.get(normalizeSkillName(skill.name));
+
     if (!info) {
       unknown.push(skill);
       continue;
     }
 
-    const groupKey = `${info.categoryPosition}::${info.categoryName}`;
-    const existing = groups.get(groupKey);
-    if (existing) {
-      existing.skills.push(skill);
+    const key = `${info.category.position}::${info.category.name}`;
+    const group = grouped.get(key);
+
+    if (group) {
+      group.skills.push(skill);
     } else {
-      groups.set(groupKey, {
-        position: info.categoryPosition,
-        category: info.categoryName,
-        skills: [skill],
-      });
+      grouped.set(key, { category: info.category, skills: [skill] });
     }
   }
 
-  const result: iSkillGroup[] = [...groups.values()]
+  const result = [...grouped.values()]
     .sort(
       (a, b) =>
-        a.position - b.position || a.category.localeCompare(b.category, 'es'),
+        a.category.position - b.category.position ||
+        a.category.name.localeCompare(b.category.name, 'es'),
     )
-    .map(({ category, skills }) => ({ category, skills }));
+    .map(({ category, skills: groupSkills }) => ({
+      category: category.name,
+      skills: [...groupSkills].sort((a, b) => {
+        const aOrder = index.get(normalizeSkillName(a.name))?.order ?? 0;
+        const bOrder = index.get(normalizeSkillName(b.name))?.order ?? 0;
+        return aOrder - bOrder || a.name.localeCompare(b.name, 'es');
+      }),
+    }));
 
   if (unknown.length) {
-    result.push({ category: 'Otras', skills: unknown });
+    result.push({ category: OTHER_CATEGORY_NAME, skills: unknown });
   }
 
   return result;
 }
 
 /**
- * Formatea todas las habilidades (incluidas las no visibles) agrupadas por categoría.
- * Ej: "Backend: C# (.NET 8); Frontend: React".
- * Si no se entregan categorías, delega al formateo plano.
+ * Prepara las habilidades para la vista: filtra las no visibles, las agrupa
+ * por categoría y formatea el texto de cada grupo según el modo indicado.
  */
-export function formatAllSkillsByCategory(
-  skills: iSkill[],
-  mode: ShortNameSkillMode = DEFAULT_SHORT_NAME_SKILL_MODE,
-  categories: iCategory[] = [],
-): string {
-  if (!categories.length) {
-    return formatAllSkills(skills, mode);
-  }
+export function formatSkillGroups(
+  skills: readonly iSkill[],
+  categories: readonly iCategory[],
+  mode: TypeNameSkill = DEFAULT_TYPE_NAME_SKILL,
+  showHiddenSkill = true,
+): iFormattedSkillGroup[] {
+  const visibleSkills = filterVisibleSkills(skills, showHiddenSkill);
 
-  const groups = groupSkillsByCategory(skills, categories);
-  if (!groups.length) {
-    return '';
-  }
-
-  const hasKnownCategory = groups.some((group) => group.category !== 'Otras');
-  return groups
-    .map((group) => {
-      const formatted = group.skills
-        .map((skill) => formatAllSkill(skill, mode))
-        .join(', ');
-      return hasKnownCategory ? `${group.category}: ${formatted}` : formatted;
-    })
-    .join('; ');
-}
-
-/**
- * Formatea un listado de habilidades separándolas por coma.
- */
-export function formatSkills(
-  skills: iSkill[],
-  mode: ShortNameSkillMode = DEFAULT_SHORT_NAME_SKILL_MODE,
-  categories?: iCategory[],
-): string {
-  const orderedSkills = categories ? sortSkillsByCategory(skills, categories) : skills;
-
-  return orderedSkills.map((skill) => formatSkill(skill, mode)).join(', ');
-}
-
-/**
- * Formatea un listado de habilidades incluyendo también las no visibles.
- * Útil para contextos donde se deben mostrar todas las tecnologías asociadas.
- */
-export function formatAllSkills(
-  skills: iSkill[],
-  mode: ShortNameSkillMode = DEFAULT_SHORT_NAME_SKILL_MODE,
-  categories?: iCategory[],
-): string {
-  const orderedSkills = categories ? sortSkillsByCategory(skills, categories) : skills;
-
-  return orderedSkills.map((skill) => formatAllSkill(skill, mode)).join(', ');
-}
-
-function formatAllSkill(skill: iSkill, mode: ShortNameSkillMode): string {
-  const children = skill.children ?? [];
-  const name = formatSkillName(skill, mode);
-
-  if (!children.length) {
-    return name;
-  }
-
-  return `${name} (${children.map((child) => formatAllSkill(child, mode)).join(' | ')})`;
+  return groupSkillsByCategory(visibleSkills, categories).map((group) => ({
+    category: group.category,
+    skillsText: formatSkills(group.skills, mode),
+  }));
 }

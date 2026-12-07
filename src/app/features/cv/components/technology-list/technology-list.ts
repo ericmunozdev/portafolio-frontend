@@ -1,11 +1,6 @@
-﻿import { Component, input } from '@angular/core';
-import { iCategory, iSkill } from '@app/core/domain/cv.model';
-import {
-  ShortNameSkillMode,
-  formatAllSkills,
-  groupSkillsByCategory,
-  hasKnownCategory,
-} from '@app/features/cv/utils/skill.utils';
+﻿import { Component, computed, input } from '@angular/core';
+import { iCategory, iSkill, TypeNameSkill } from '@app/core/domain/cv.model';
+import { formatSkillGroups } from '@app/features/cv/utils/skill.utils';
 
 @Component({
   selector: 'app-technology-list',
@@ -16,9 +11,16 @@ import {
 export class TechnologyList {
   skills = input.required<iSkill[]>();
   categories = input<iCategory[]>([]);
-  shortNameSkill = input<ShortNameSkillMode>('both');
+  typeNameSkill = input<TypeNameSkill>('full');
+  showHiddenSkill = input<boolean>(true);
+  showCategoryName = input<boolean>(true);
 
-  protected readonly groupSkillsByCategory = groupSkillsByCategory;
-  protected readonly formatAllSkills = formatAllSkills;
-  protected readonly hasKnownCategory = hasKnownCategory;
+  protected readonly groups = computed(() =>
+    formatSkillGroups(
+      this.skills(),
+      this.categories(),
+      this.typeNameSkill(),
+      this.showHiddenSkill(),
+    ),
+  );
 }

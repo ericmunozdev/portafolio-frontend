@@ -1,15 +1,18 @@
 <div class="mt-5">
-  <ul class="section-listnone">
-    @for (project of project(); track $index) {
-      <li class="section-text mb-4">
-        <p class="section-text mt-2">{{ project.content }}</p>
+  @for (project of projects(); track $index) {
+    <div class="mb-4">
+      <h3 class="section-meta">
+        {{ project.content }}
+      </h3>
+      <p class="section-text mt-2">{{ project.content }}</p>
 
-        <app-technology-list
-          [skills]="project.skills"
-          [categories]="categories()"
-          [shortNameSkill]="shortNameSkill()"
-        ></app-technology-list>
-      </li>
-    }
-  </ul>
+      <app-technology-list
+        [skills]="project.skills"
+        [categories]="categories()"
+        [typeNameSkill]="typeNameSkill()"
+        [showHiddenSkill]="showHiddenSkill()"
+        [showCategoryName]="showCategoryName()"
+      ></app-technology-list>
+    </div>
+  }
 </div>

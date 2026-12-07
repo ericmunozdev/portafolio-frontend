@@ -1,9 +1,8 @@
 import { Component, computed, input } from '@angular/core';
-import { iCategory } from '@app/core/domain/cv.model';
+import { iCategory, TypeNameSkill } from '@app/core/domain/cv.model';
 import {
-  ShortNameSkillMode,
+  filterVisibleSkills,
   formatSkills,
-  sortCategorySkills,
 } from '@app/features/cv/utils/skill.utils';
 
 @Component({
@@ -13,10 +12,17 @@ import {
   styleUrl: './category.css',
 })
 export class Category {
-  category = input.required<iCategory[]>();
-  shortNameSkill = input<ShortNameSkillMode>('both');
+  categories = input.required<iCategory[]>();
+  typeNameSkill = input<TypeNameSkill>('full');
+  showHiddenSkill = input<boolean>(true);
 
-  sortedCategories = computed(() => sortCategorySkills(this.category()));
-
-  protected readonly formatSkills = formatSkills;
+  protected readonly formattedCategories = computed(() =>
+    this.categories().map((category) => ({
+      ...category,
+      skillsText: formatSkills(
+        filterVisibleSkills(category.skills, this.showHiddenSkill()),
+        this.typeNameSkill(),
+      ),
+    })),
+  );
 }

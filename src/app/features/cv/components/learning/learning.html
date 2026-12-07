@@ -1,15 +1,18 @@
 <div class="mt-5">
-  <ul class="section-listnone">
-    @for (learning of learning(); track $index) {
-      <li class="section-text">
+  @for (learning of learnings(); track $index) {
+    <div class="mb-4">
+      <h3 class="section-meta">
         {{ learning.content }}
+      </h3>
+      <p class="section-text mt-2">{{ learning.content }}</p>
 
-        <app-technology-list
-          [skills]="learning.skills"
-          [categories]="categories()"
-          [shortNameSkill]="shortNameSkill()"
-        ></app-technology-list>
-      </li>
-    }
-  </ul>
+      <app-technology-list
+        [skills]="learning.skills"
+        [categories]="categories()"
+        [typeNameSkill]="typeNameSkill()"
+        [showHiddenSkill]="showHiddenSkill()"
+        [showCategoryName]="showCategoryName()"
+      ></app-technology-list>
+    </div>
+  }
 </div>
