@@ -1,11 +1,11 @@
 ﻿import { Component, input } from '@angular/core';
-import { iCategory, iSkill } from '../../../../core/domain/cv.model';
+import { iCategory, iSkill } from '@app/core/domain/cv.model';
 import {
   ShortNameSkillMode,
   formatAllSkills,
   groupSkillsByCategory,
   hasKnownCategory,
-} from '../../utils/skill.utils';
+} from '@app/features/cv/utils/skill.utils';
 
 @Component({
   selector: 'app-technology-list',

@@ -1,7 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
-import { CVRepository } from '../core/ports/cv.repository';
+import { CVRepository } from '@app/core/ports/cv.repository';
 import { CVApiRepository } from './cv-api.repository';
 import { CVJsonRepository } from './cv-json.repository';
 import { provideCVRepository } from './cv.provider';

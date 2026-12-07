@@ -1,4 +1,4 @@
-import type { iCategory } from '../../../core/domain/cv.model';
+import type { iCategory } from '@app/core/domain/cv.model';
 import {
   formatAllSkills,
   formatAllSkillsByCategory,

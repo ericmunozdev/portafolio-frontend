@@ -1,6 +1,6 @@
 import { Provider, inject, isDevMode } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
-import { CVRepository } from '../core/ports/cv.repository';
+import { CVRepository } from '@app/core/ports/cv.repository';
 import { CV_API_URL } from './cv-api-url.token';
 import { CVApiRepository } from './cv-api.repository';
 import { CVJsonRepository } from './cv-json.repository';

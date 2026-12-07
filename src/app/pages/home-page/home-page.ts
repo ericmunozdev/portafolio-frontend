@@ -1,16 +1,16 @@
 import { Component, inject, effect } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 
-import { CVService } from '../../core/application/cv.service';
+import { CVService } from '@app/core/application/cv.service';
 
-import { Additional } from '../../features/cv/components/additional/additional';
-import { Category } from '../../features/cv/components/category/category';
-import { Contact } from '../../features/cv/components/contact/contact';
-import { Education } from '../../features/cv/components/education/education';
-import { Experience } from '../../features/cv/components/experience/experience';
-import { Learning } from '../../features/cv/components/learning/learning';
-import { Profile } from '../../features/cv/components/profile/profile';
-import { Project } from '../../features/cv/components/project/project';
+import { Additional } from '@app/features/cv/components/additional/additional';
+import { Category } from '@app/features/cv/components/category/category';
+import { Contact } from '@app/features/cv/components/contact/contact';
+import { Education } from '@app/features/cv/components/education/education';
+import { Experience } from '@app/features/cv/components/experience/experience';
+import { Learning } from '@app/features/cv/components/learning/learning';
+import { Profile } from '@app/features/cv/components/profile/profile';
+import { Project } from '@app/features/cv/components/project/project';
 
 @Component({
   selector: 'app-home-page',

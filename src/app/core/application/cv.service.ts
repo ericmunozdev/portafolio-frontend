@@ -1,8 +1,8 @@
 import { Injectable, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { catchError, map, of, startWith, tap } from 'rxjs';
-import type { iCV } from '../domain/cv.model';
-import { CVRepository } from '../ports/cv.repository';
+import type { iCV } from '@app/core/domain/cv.model';
+import { CVRepository } from '@app/core/ports/cv.repository';
 
 interface CVState {
   cv: iCV | null;

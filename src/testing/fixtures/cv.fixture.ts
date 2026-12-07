@@ -1,4 +1,4 @@
-import type { iCV } from '../../app/core/domain/cv.model';
+import type { iCV } from '@app/core/domain/cv.model';
 
 /** Datos ficticios: no contiene información personal real. */
 export const CV_FIXTURE: iCV = {

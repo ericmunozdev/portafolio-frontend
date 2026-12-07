@@ -1,9 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 import { Subject, throwError } from 'rxjs';
-import type { iCV } from '../domain/cv.model';
-import { CVRepository } from '../ports/cv.repository';
-import { CVInMemoryRepository } from '../../../testing/cv-in-memory.repository';
-import { CV_FIXTURE } from '../../../testing/fixtures/cv.fixture';
+import type { iCV } from '@app/core/domain/cv.model';
+import { CVRepository } from '@app/core/ports/cv.repository';
+import { CVInMemoryRepository } from '@testing/cv-in-memory.repository';
+import { CV_FIXTURE } from '@testing/fixtures/cv.fixture';
 import { CVService } from './cv.service';
 
 describe('CVService', () => {

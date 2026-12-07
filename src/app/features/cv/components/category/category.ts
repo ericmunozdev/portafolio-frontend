@@ -1,10 +1,10 @@
 import { Component, computed, input } from '@angular/core';
-import { iCategory } from '../../../../core/domain/cv.model';
+import { iCategory } from '@app/core/domain/cv.model';
 import {
   ShortNameSkillMode,
   formatSkills,
   sortCategorySkills,
-} from '../../utils/skill.utils';
+} from '@app/features/cv/utils/skill.utils';
 
 @Component({
   selector: 'app-category',

@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { iAdditional } from '../../../../core/domain/cv.model';
+import { iAdditional } from '@app/core/domain/cv.model';
 
 @Component({
   selector: 'app-additional',

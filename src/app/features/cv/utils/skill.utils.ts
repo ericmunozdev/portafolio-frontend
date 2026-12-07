@@ -1,4 +1,4 @@
-import { iCategory, iSkill } from '../../../core/domain/cv.model';
+import { iCategory, iSkill } from '@app/core/domain/cv.model';
 
 type SkillCategoryOrder = {
   categoryPosition: number;

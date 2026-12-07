@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { iProfile } from '../../../../core/domain/cv.model';
+import { iProfile } from '@app/core/domain/cv.model';
 
 @Component({
   selector: 'app-profile',

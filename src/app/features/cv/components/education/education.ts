@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { iEducation } from '../../../../core/domain/cv.model';
+import { iEducation } from '@app/core/domain/cv.model';
 
 @Component({
   selector: 'app-education',
