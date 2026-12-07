@@ -21,10 +21,11 @@ El objetivo del proyecto es servir como frontend del portafolio personal y, al m
 - Estado reactivo con `signal`: `cv`, `isLoading` y `error`.
 - Componentes standalone independientes por sección, sin `NgModules`.
 - Habilidades organizadas por categoría y con jerarquía padre/hijo ilimitada.
-- Formateo recursivo de habilidades anidadas, por ejemplo `C# (.NET 6 | .NET 8 (ASP.NET Core | EF Core))`.
+- Filtrado por visibilidad (`isVisible`), agrupación por categoría y etiqueta de categoría opcional (`showCategoryName`).
+- Formateo recursivo de habilidades anidadas y del nombre corto (`TypeNameSkill`), por ejemplo `C# (.NET 6 | .NET 8 (ASP.NET Core | EF Core))`.
 - Contactos con enlaces `tel:`, `mailto:`, `url` y `whatsapp`, ordenados por posición.
 - Diseño responsive con Tailwind CSS y carga diferida de la página principal.
-- Pruebas unitarias con un repositorio en memoria, sin mockear `HttpClient`.
+- Pruebas unitarias con repositorio en memoria y utilidades puras, sin mockear `HttpClient`.
 - Cabeceras de seguridad listas para hosting estático.
 
 ---
@@ -112,8 +113,8 @@ portafolio-frontend/
 │   │   │   ├── runtime-config.ts
 │   │   │   └── cv.provider.ts
 │   │   ├── features/cv/
-│   │   │   ├── components/
-│   │   │   └── utils/
+│   │   │   ├── components/                  # una carpeta por sección del CV
+│   │   │   └── utils/skill.utils.ts         # filtrado, agrupación y formato de skills
 │   │   ├── pages/home-page/
 │   │   ├── app.config.ts
 │   │   ├── app.routes.ts
@@ -178,7 +179,7 @@ Las interfaces viven en `src/app/core/domain/cv.model.ts`; `iCV` agrega las ocho
 | `learning`        | `Learning`        | Aprendizajes y habilidades asociadas.                            |
 | `additional`      | `Additional`      | Información complementaria (idioma, modalidad, ubicación, etc.). |
 
-El JSON local replica el contrato de la API REST del repositorio `portafolio-backend`, de modo que ambos adaptadores devuelven el mismo tipo `iCV`. Las habilidades pueden tener hijos de forma recursiva y se formatean de manera recursiva para mostrarlas como texto legible.
+El JSON local replica el contrato de la API REST del repositorio `portafolio-backend`, de modo que ambos adaptadores devuelven el mismo tipo `iCV`. Las habilidades pueden tener hijos de forma recursiva; `iSkill` admite `shortName` e `isVisible`, y el tipo compartido `TypeNameSkill` (`name`, `short`, `full`) controla cómo se muestra el nombre. `src/app/features/cv/utils/skill.utils.ts` concentra el filtrado por visibilidad, la agrupación por categoría y el formateo recursivo.
 
 ---
 
@@ -191,12 +192,25 @@ El JSON local replica el contrato de la API REST del repositorio `portafolio-bac
 - **Sin fallback implícito:** el modo elegido es exclusivo; si falla, el error se muestra y se registra, en lugar de cambiar de origen silenciosamente.
 - **Configuración validada:** `config.json` se valida antes de bootstrap; una fuente desconocida o una `apiUrl` faltante se reportan como error.
 - **Contrato tipado:** las interfaces reflejan el JSON y el contrato de la API, lo que detecta errores en tiempo de compilación.
-- **Utilidades puras:** el formateo de habilidades está aislado en funciones reutilizables y fáciles de probar.
+- **Utilidades puras:** `skill.utils.ts` no depende de Angular; filtra, agrupa y formatea habilidades con funciones pequeñas y testeables.
+- **Inmutabilidad:** las utilidades reciben `readonly` y copian antes de ordenar o filtrar, sin mutar los datos de entrada.
+- **Una sola responsabilidad:** los componentes solo orquestan con `computed`; `technology-list` es el único punto que prepara las skills de experiencia, proyecto y aprendizaje.
+- **DRY:** `formatSkills` reutiliza `formatSkill` para el formateo recursivo y `Category` comparte las mismas utilidades que `technology-list`.
 - **Testabilidad:** `CVInMemoryRepository` permite probar el servicio de aplicación sin `HttpClient`.
 - **Signals:** el estado (`cv`, `isLoading`, `error`) se expone como señales de solo lectura.
 - **Privacidad por defecto:** `cv.json` y `profile.png` no se versionan por contener datos personales; los tests usan un fixture anonimizado.
 - **Seguridad:** cabeceras de seguridad en `public/_headers` y controles de seguridad en el repositorio (CodeQL, Dependabot, auditoría de dependencias y protección ante exposición de secretos).
 - **Evolución:** `rxResource`/`httpResource` están disponibles en Angular 22. `rxResource` puede sustituir a `toSignal` manteniendo el puerto; `httpResource` conviene usarlo solo dentro de los adaptadores para no acoplar la capa de aplicación a HTTP.
+
+### Clean Code y SOLID
+
+| Principio | Aplicación en el proyecto |
+| --------- | ------------------------- |
+| **SRP** | `skill.utils.ts` solo transforma datos y los componentes solo gestionan estado y plantilla; cada función resuelve una tarea. |
+| **OCP** | Un nuevo modo de nombre o una nueva forma de agrupar se resuelve en las utilidades, sin tocar los componentes. |
+| **DIP** | `CVService` depende del puerto `CVRepository`; el adaptador concreto se inyecta desde `app.config.ts`. |
+| **DRY** | Un único punto de filtrado/agrupación/formateo (`skill.utils.ts`) y una única definición de `TypeNameSkill` en el dominio. |
+| **KISS** | No se añaden servicios ni jerarquías de clases para transformaciones puras: funciones + `computed` cubren la necesidad. |
 
 ---
 
@@ -255,6 +269,7 @@ npm test -- --watch=false
 | `cv.service.spec.ts` | Estado `cv` / `isLoading` / `error`, mensaje genérico y log ante fallos. |
 | `cv.provider.spec.ts` | Selección del adaptador y propagación de errores de configuración. |
 | `runtime-config.spec.ts` | Validación de `config.json` y de `apiUrl` en modo `api`. |
+| `skill.utils.spec.ts` | Formateo recursivo, filtrado por visibilidad, agrupación y orden por categoría. |
 
 ---
 
@@ -281,7 +296,7 @@ Consideraciones:
 - **Dependabot**: actualizaciones mensuales de dependencias npm y GitHub Actions, además de alertas de seguridad.
 - **Auditoría de dependencias**: `npm audit` se ejecuta en el workflow de seguridad y deja el reporte como artifact/resumen.
 - **Secret scanning y push protection**: habilitados a nivel de repositorio para detectar credenciales y evitar su subida accidental.
-- **CI**: build y tests (cuando existan) en GitHub Actions con permisos mínimos por job.
+- **CI**: build y tests en GitHub Actions con permisos mínimos por job.
 
 ---
 
