@@ -1,0 +1,10 @@
+<div class="mt-5">
+  <ul class="section-listnone">
+    @for (category of sortedCategories(); track category.position + category.name) {
+      <li class="section-text">
+        <strong>{{ category.name }}:</strong>
+        {{ formatSkills(category.skills, shortNameSkill()) }}.
+      </li>
+    }
+  </ul>
+</div>

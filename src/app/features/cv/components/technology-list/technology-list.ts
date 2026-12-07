@@ -1,5 +1,5 @@
 ﻿import { Component, input } from '@angular/core';
-import { iCategorySkill, iSkill } from '../../../../core/domain/cv.model';
+import { iCategory, iSkill } from '../../../../core/domain/cv.model';
 import {
   ShortNameSkillMode,
   formatAllSkills,
@@ -15,7 +15,7 @@ import {
 })
 export class TechnologyList {
   skills = input.required<iSkill[]>();
-  categories = input<iCategorySkill[]>([]);
+  categories = input<iCategory[]>([]);
   shortNameSkill = input<ShortNameSkillMode>('both');
 
   protected readonly groupSkillsByCategory = groupSkillsByCategory;

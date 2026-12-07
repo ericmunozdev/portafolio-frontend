@@ -1,13 +1,13 @@
 ﻿@if (skills().length) {
   <p class="section-textsoft mt-2">
-    <span class="underline decoration-solid">Tecnologías:</span>&nbsp;
+    <span class="underline decoration-solid">Tecnologías:</span>
     @if (categories().length) {
       @let groups = groupSkillsByCategory(skills(), categories());
       @let showCategory = hasKnownCategory(groups);
       @for (group of groups; track group.category; let last = $last) {
-        @if (showCategory) {<span class="font-semibold">{{ group.category }}</span>: }
+        @if (showCategory) {<span class="font-semibold"> {{ group.category }}</span>: }
         {{ formatAllSkills(group.skills, shortNameSkill()) }}@if (!last) {<span> - </span>}
-      }.
+      }
     } @else {
       {{ formatAllSkills(skills(), shortNameSkill()) }}.
     }

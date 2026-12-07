@@ -22,10 +22,10 @@ export const CV_FIXTURE: iCV = {
   education: [
     { title: 'Grado Demo', institution: 'Universidad Demo', graduationYear: 2020 },
   ],
-  categorySkill: [
+  category: [
     {
       position: 1,
-      category: 'Backend',
+      name: 'Backend',
       skills: [
         {
           icon: null,
@@ -46,7 +46,7 @@ export const CV_FIXTURE: iCV = {
       skills: [],
     },
   ],
-  projectSkill: [{ project: 'Proyecto Demo', skills: [] }],
-  additionalSkill: [{ content: 'Conocimientos de ejemplo', skills: [] }],
-  other: [{ text: 'Español', description: 'Nativo' }],
+  project: [{ content: 'Proyecto Demo', skills: [] }],
+  learning: [{ content: 'Aprendizaje de ejemplo', skills: [] }],
+  additional: [{ text: 'Español', description: 'Nativo' }],
 };

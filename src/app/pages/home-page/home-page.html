@@ -17,44 +17,46 @@
         <app-contact [contact]="cv()!.contact"></app-contact>
       }
 
-      @if (cv()?.categorySkill?.length && hasVisibleCategorySkills(cv()!.categorySkill)) {
-        <app-skill [skill]="cv()!.categorySkill" shortNameSkill="short"></app-skill>
+      @if (cv()?.category?.length) {
+        <h2 class="section-title">Competencias Técnicas</h2>
+        <app-category [category]="cv()!.category" shortNameSkill="short"></app-category>
       }
 
       @if (cv()?.education?.length) {
+        <h2 class="section-title">Formación Académica</h2>
         <app-education [education]="cv()!.education"></app-education>
       }
 
       @if (cv()?.experience?.length) {
+        <h2 class="section-title">Experiencia Profesional</h2>
         <app-experience
           [experience]="cv()!.experience"
-          [categories]="cv()!.categorySkill"
+          [categories]="cv()!.category"
           shortNameSkill="both"
         ></app-experience>
       }
 
-      @if (cv()?.projectSkill?.length || cv()?.additionalSkill?.length || cv()?.other?.length) {
+      @if (cv()?.project?.length) {
+        <h2 class="section-title">Proyectos Personales</h2>
+        <app-project
+          [project]="cv()!.project"
+          [categories]="cv()!.category"
+          shortNameSkill="both"
+        ></app-project>
+      }
+
+      @if (cv()?.learning?.length) {
+        <h2 class="section-title">Aprendizaje Continuo</h2>
+        <app-learning
+          [learning]="cv()!.learning"
+          [categories]="cv()!.category"
+          shortNameSkill="both"
+        ></app-learning>
+      }
+
+      @if (cv()?.additional?.length) {
         <h2 class="section-title">Información Adicional</h2>
-      }
-
-      @if (cv()?.additionalSkill?.length) {
-        <app-additional-skill
-          [additional]="cv()!.additionalSkill"
-          [categories]="cv()!.categorySkill"
-          shortNameSkill="both"
-        ></app-additional-skill>
-      }
-
-      @if (cv()?.projectSkill?.length) {
-        <app-project-skill
-          [projectSkill]="cv()!.projectSkill"
-          [categories]="cv()!.categorySkill"
-          shortNameSkill="both"
-        ></app-project-skill>
-      }
-
-      @if (cv()?.other?.length) {
-        <app-other [other]="cv()!.other"></app-other>
+        <app-additional [additional]="cv()!.additional"></app-additional>
       }
     </div>
   </div>

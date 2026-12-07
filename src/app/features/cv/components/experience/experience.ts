@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { iCategorySkill, iExperience } from '../../../../core/domain/cv.model';
+import { iCategory, iExperience } from '../../../../core/domain/cv.model';
 import { ShortNameSkillMode } from '../../utils/skill.utils';
 import { TechnologyList } from '../technology-list/technology-list';
 
@@ -11,6 +11,6 @@ import { TechnologyList } from '../technology-list/technology-list';
 })
 export class Experience {
   experience = input.required<iExperience[]>();
-  categories = input<iCategorySkill[]>([]);
+  categories = input<iCategory[]>([]);
   shortNameSkill = input<ShortNameSkillMode>('both');
 }

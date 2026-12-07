@@ -1,5 +1,5 @@
 import { Component, computed, input } from '@angular/core';
-import { iCategorySkill } from '../../../../core/domain/cv.model';
+import { iCategory } from '../../../../core/domain/cv.model';
 import {
   ShortNameSkillMode,
   formatSkills,
@@ -7,16 +7,16 @@ import {
 } from '../../utils/skill.utils';
 
 @Component({
-  selector: 'app-skill',
+  selector: 'app-category',
   imports: [],
-  templateUrl: './skill.html',
-  styleUrl: './skill.css',
+  templateUrl: './category.html',
+  styleUrl: './category.css',
 })
-export class Skill {
-  skill = input.required<iCategorySkill[]>();
+export class Category {
+  category = input.required<iCategory[]>();
   shortNameSkill = input<ShortNameSkillMode>('both');
 
-  sortedSkill = computed(() => sortCategorySkills(this.skill()));
+  sortedCategories = computed(() => sortCategorySkills(this.category()));
 
   protected readonly formatSkills = formatSkills;
 }

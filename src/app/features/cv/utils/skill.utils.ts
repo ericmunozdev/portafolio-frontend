@@ -1,19 +1,4 @@
-import { iCategorySkill, iSkill } from '../../../core/domain/cv.model';
-
-function isSkillVisible(skill: iSkill): boolean {
-  return skill.isVisible !== false;
-}
-
-export function getVisibleSkills(skills: iSkill[]): iSkill[] {
-  return skills.filter(isSkillVisible).map((skill) => ({
-    ...skill,
-    children: getVisibleSkills(skill.children ?? []),
-  }));
-}
-
-export function hasVisibleCategorySkills(categories: iCategorySkill[]): boolean {
-  return categories.some((category) => getVisibleSkills(category.skills).length > 0);
-}
+import { iCategory, iSkill } from '../../../core/domain/cv.model';
 
 type SkillCategoryOrder = {
   categoryPosition: number;
@@ -22,12 +7,11 @@ type SkillCategoryOrder = {
 };
 
 function buildSkillCategoryIndex(
-  categories: iCategorySkill[],
+  categories: iCategory[],
 ): Map<string, SkillCategoryOrder> {
   const index = new Map<string, SkillCategoryOrder>();
   const sortedCategories = [...categories].sort(
-    (a, b) =>
-      a.position - b.position || a.category.localeCompare(b.category, 'es'),
+    (a, b) => a.position - b.position || a.name.localeCompare(b.name, 'es'),
   );
 
   sortedCategories.forEach((category) => {
@@ -39,7 +23,7 @@ function buildSkillCategoryIndex(
         if (!index.has(key)) {
           index.set(key, {
             categoryPosition: category.position,
-            categoryName: category.category,
+            categoryName: category.name,
             order,
           });
         }
@@ -62,7 +46,7 @@ function buildSkillCategoryIndex(
  */
 export function sortSkillsByCategory(
   skills: iSkill[],
-  categories: iCategorySkill[],
+  categories: iCategory[],
 ): iSkill[] {
   const index = buildSkillCategoryIndex(categories);
 
@@ -88,20 +72,15 @@ export function sortSkillsByCategory(
 }
 
 /**
- * Filtra habilidades visibles, ordena las categorías por posición (con el nombre como
- * desempate) y sus habilidades alfabéticamente por nombre.
+ * Descarta categorías sin skills, ordena las categorías por posición (con el nombre
+ * como desempate) y sus habilidades alfabéticamente por nombre.
  * No muta el listado recibido.
  */
-export function sortCategorySkills(categories: iCategorySkill[]): iCategorySkill[] {
+export function sortCategorySkills(categories: iCategory[]): iCategory[] {
   return [...categories]
-    .map((category) => ({
-      ...category,
-      skills: getVisibleSkills(category.skills),
-    }))
     .filter((category) => category.skills.length > 0)
     .sort(
-      (a, b) =>
-        a.position - b.position || a.category.localeCompare(b.category, 'es'),
+      (a, b) => a.position - b.position || a.name.localeCompare(b.name, 'es'),
     )
     .map((category) => ({
       ...category,
@@ -140,14 +119,14 @@ export function formatSkill(
   skill: iSkill,
   mode: ShortNameSkillMode = DEFAULT_SHORT_NAME_SKILL_MODE,
 ): string {
-  const visibleChildren = getVisibleSkills(skill.children ?? []);
+  const children = skill.children ?? [];
   const name = formatSkillName(skill, mode);
 
-  if (!visibleChildren.length) {
+  if (!children.length) {
     return name;
   }
 
-  return `${name} (${visibleChildren.map((child) => formatSkill(child, mode)).join(' | ')})`;
+  return `${name} (${children.map((child) => formatSkill(child, mode)).join(' | ')})`;
 }
 
 export interface iSkillGroup {
@@ -166,7 +145,7 @@ export function hasKnownCategory(groups: iSkillGroup[]): boolean {
  */
 export function groupSkillsByCategory(
   skills: iSkill[],
-  categories: iCategorySkill[],
+  categories: iCategory[],
 ): iSkillGroup[] {
   const index = buildSkillCategoryIndex(categories);
   const groups = new Map<string, { position: number; category: string; skills: iSkill[] }>();
@@ -215,7 +194,7 @@ export function groupSkillsByCategory(
 export function formatAllSkillsByCategory(
   skills: iSkill[],
   mode: ShortNameSkillMode = DEFAULT_SHORT_NAME_SKILL_MODE,
-  categories: iCategorySkill[] = [],
+  categories: iCategory[] = [],
 ): string {
   if (!categories.length) {
     return formatAllSkills(skills, mode);
@@ -238,17 +217,14 @@ export function formatAllSkillsByCategory(
 }
 
 /**
- * Formatea un listado de habilidades visibles separándolas por coma.
+ * Formatea un listado de habilidades separándolas por coma.
  */
 export function formatSkills(
   skills: iSkill[],
   mode: ShortNameSkillMode = DEFAULT_SHORT_NAME_SKILL_MODE,
-  categories?: iCategorySkill[],
+  categories?: iCategory[],
 ): string {
-  const visibleSkills = getVisibleSkills(skills);
-  const orderedSkills = categories
-    ? sortSkillsByCategory(visibleSkills, categories)
-    : visibleSkills;
+  const orderedSkills = categories ? sortSkillsByCategory(skills, categories) : skills;
 
   return orderedSkills.map((skill) => formatSkill(skill, mode)).join(', ');
 }
@@ -260,7 +236,7 @@ export function formatSkills(
 export function formatAllSkills(
   skills: iSkill[],
   mode: ShortNameSkillMode = DEFAULT_SHORT_NAME_SKILL_MODE,
-  categories?: iCategorySkill[],
+  categories?: iCategory[],
 ): string {
   const orderedSkills = categories ? sortSkillsByCategory(skills, categories) : skills;
 

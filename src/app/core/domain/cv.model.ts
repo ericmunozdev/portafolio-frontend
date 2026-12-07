@@ -2,9 +2,9 @@ export interface iProfile {
   id: string;
   webTitle: string;
   fullName: string;
-  workPosition: string;
+  workPosition: string | null;
   presentation: string;
-  shortBio: string;
+  shortBio: string | null;
 }
 
 export interface iContact {
@@ -18,7 +18,7 @@ export interface iContact {
 export interface iEducation {
   title: string;
   institution: string;
-  graduationYear: number;
+  graduationYear: number | null;
 }
 
 export interface iSkill {
@@ -29,9 +29,9 @@ export interface iSkill {
   children: iSkill[];
 }
 
-export interface iCategorySkill {
+export interface iCategory {
+  name: string;
   position: number;
-  category: string;
   skills: iSkill[];
 }
 
@@ -45,28 +45,28 @@ export interface iExperience {
   skills: iSkill[];
 }
 
-export interface iProjectSkill {
-  project: string;
-  skills: iSkill[];
-}
-
-export interface iAdditionalSkill {
+export interface iProject {
   content: string;
   skills: iSkill[];
 }
 
-export interface iOther {
+export interface iLearning {
+  content: string;
+  skills: iSkill[];
+}
+
+export interface iAdditional {
   text: string;
-  description: string;
+  description: string | null;
 }
 
 export interface iCV {
   profile: iProfile;
   contact: iContact[];
   education: iEducation[];
-  categorySkill: iCategorySkill[];
+  category: iCategory[];
   experience: iExperience[];
-  projectSkill: iProjectSkill[];
-  additionalSkill: iAdditionalSkill[];
-  other: iOther[];
+  project: iProject[];
+  learning: iLearning[];
+  additional: iAdditional[];
 }

@@ -1,11 +1,11 @@
 <div class="mt-5">
   <ul class="section-listnone">
-    @for (project of projectSkill(); track $index) {
+    @for (learning of learning(); track $index) {
       <li class="section-text">
-        {{ project.project }}
+        {{ learning.content }}
 
         <app-technology-list
-          [skills]="project.skills"
+          [skills]="learning.skills"
           [categories]="categories()"
           [shortNameSkill]="shortNameSkill()"
         ></app-technology-list>
