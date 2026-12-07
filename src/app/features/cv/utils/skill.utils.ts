@@ -227,9 +227,9 @@ export function groupSkillsByCategory(
 export function formatSkillGroups(
   skills: readonly iSkill[],
   categories: readonly iCategory[],
-  mode: TypeNameSkill = DEFAULT_TYPE_NAME_SKILL,
-  showHiddenSkill = true,
+  options: iFormatSkillOptions = {},
 ): iFormattedSkillGroup[] {
+  const { mode = DEFAULT_TYPE_NAME_SKILL, showHiddenSkill = true } = options;
   const visibleSkills = filterVisibleSkills(skills, showHiddenSkill);
 
   return groupSkillsByCategory(visibleSkills, categories).map((group) => ({

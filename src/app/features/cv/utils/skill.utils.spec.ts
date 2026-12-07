@@ -268,14 +268,24 @@ describe('formatSkillGroups', () => {
   ];
 
   it('filtra ocultas, agrupa y formatea el texto de cada categoría', () => {
-    expect(formatSkillGroups(skills, categories, 'name', false)).toEqual([
+    expect(
+      formatSkillGroups(skills, categories, {
+        mode: 'name',
+        showHiddenSkill: false,
+      }),
+    ).toEqual([
       { category: 'Backend', skillsText: 'C# (.NET 8)' },
       { category: 'Frontend', skillsText: 'React' },
     ]);
   });
 
   it('incluye las skills ocultas cuando showHiddenSkill es true', () => {
-    expect(formatSkillGroups(skills, categories, 'name', true)).toEqual([
+    expect(
+      formatSkillGroups(skills, categories, {
+        mode: 'name',
+        showHiddenSkill: true,
+      }),
+    ).toEqual([
       { category: 'Backend', skillsText: 'C# (.NET 6 | .NET 8)' },
       { category: 'Frontend', skillsText: 'React' },
       { category: 'Otras', skillsText: 'Desconocida' },

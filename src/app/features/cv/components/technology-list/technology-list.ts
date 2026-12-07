@@ -19,11 +19,9 @@ export class TechnologyList {
   showCategoryName = input<boolean>(true);
 
   protected readonly groups = computed(() =>
-    formatSkillGroups(
-      this.skills(),
-      this.categories(),
-      this.typeNameSkill(),
-      this.showHiddenSkill(),
-    ),
+    formatSkillGroups(this.skills(), this.categories(), {
+      mode: this.typeNameSkill(),
+      showHiddenSkill: this.showHiddenSkill(),
+    }),
   );
 }
