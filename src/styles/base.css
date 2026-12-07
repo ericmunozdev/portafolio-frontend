@@ -1,0 +1,9 @@
+@layer base {
+  body {
+    @apply bg-linear-to-b from-gray-100 to-gray-200 text-gray-600 antialiased;
+  }
+
+  hr {
+    @apply border-gray-300 my-5;
+  }
+}

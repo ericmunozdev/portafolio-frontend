@@ -1,7 +1,8 @@
-<div class="mt-5">
-  <ul class="section-listnone">
+<div class="my-5">
+  <h2 class="my-5">Formación Académica</h2>
+  <ul>
     @for (education of educations(); track $index) {
-      <li class="section-text">
+      <li class="text-body">
         {{ education.title }} - {{ education.institution }}@if (education.graduationYear !== null) { ({{ education.graduationYear }}) }
       </li>
     }

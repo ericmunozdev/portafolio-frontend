@@ -1,0 +1,5 @@
+@layer components {
+  .link {
+    @apply text-blue-400 hover:text-blue-600 underline;
+  }
+}

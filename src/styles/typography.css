@@ -1,0 +1,35 @@
+@layer base {
+  h1 {
+    @apply tracking-wide text-3xl font-bold;
+  }
+
+  h2 {
+    @apply tracking-wide text-xl font-bold;
+  }
+
+  h3 {
+    @apply tracking-wide text-lg font-semibold;
+  }
+
+  h4 {
+    @apply tracking-wide text-base font-semibold;
+  }
+
+  h5 {
+    @apply tracking-wide text-sm font-normal;
+  }
+
+  h6 {
+    @apply tracking-wide text-xs font-normal;
+  }
+}
+
+@layer components {
+  .text-body {
+    @apply text-sm leading-relaxed;
+  }
+
+  .text-muted {
+    @apply text-sm text-gray-500 leading-relaxed;
+  }
+}

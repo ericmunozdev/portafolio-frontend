@@ -1,18 +1,25 @@
-<div class="mt-5">
-  @for (experience of experiences(); track experience.company + experience.startDate) {
-    <div class="mb-4">
-      <h3 class="section-meta">
-        {{ experience.role }} - {{ experience.company }} ({{ experience.startDate }} - {{ experience.endDate }})
-      </h3>
-      <p class="section-text mt-2">{{ experience.responsibility }}</p>
+<div class="my-5">
+  <h2 class="my-5">Experiencia Profesional</h2>
+  <ul>
+    @for (experience of experiences(); track experience.company + experience.startDate) {
+      <li class="border-l pl-5 mb-5 last:mb-0">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div>
+            <h3 class="my-2">{{ experience.company }}</h3>
+            <h4 class="my-2">{{ experience.role }}</h4>
+            <h5 class="my-0">{{ experience.startDate }} - {{ experience.endDate }}</h5>
+          </div>
+          <p class="text-body mt-2.5 sm:mt-0 md:col-span-2">{{ experience.responsibility }}</p>
+        </div>
 
-      <app-technology-list
+        <app-technology-list
         [skills]="experience.skills"
         [categories]="categories()"
         [typeNameSkill]="typeNameSkill()"
         [showHiddenSkill]="showHiddenSkill()"
         [showCategoryName]="showCategoryName()"
-      ></app-technology-list>
-    </div>
-  }
+        ></app-technology-list>
+      </li>
+    }
+  </ul>
 </div>

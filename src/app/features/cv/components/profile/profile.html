@@ -1,23 +1,25 @@
-<div class="flex items-center gap-4">
-  <img src="assets/images/profile.png" class="h-24 w-24 object-cover rounded-full" alt="Profile" />
+<div class="my-5">
+  <div class="my-5 flex items-center gap-4">
+    <img
+      src="assets/images/profile.png"
+      class="h-24 w-24 object-cover rounded-full"
+      alt="Profile"
+    />
 
-  <div>
-    <h1 class="text-3xl font-bold tracking-tight">
-      {{ profile().fullName }}
-    </h1>
+    <div>
+      <h1 class="my-0">{{ profile().fullName }}</h1>
 
-    @if (profile().workPosition) {
-      <p class="text-gray-700 text-base mt-1">
-        {{ profile().workPosition }}
-      </p>
-    }
+      @if (profile().workPosition) {
+        <p class="text-base mt-2.5">{{ profile().workPosition }}</p>
+      }
+    </div>
   </div>
+
+  @if (profile().shortBio) {
+    <p class="text-muted">{{ profile().shortBio }}</p>
+  }
+
+  <hr />
+
+  <p class="text-body mt-2.5">{{ profile().presentation }}</p>
 </div>
-
-@if (profile().shortBio) {
-  <p class="section-textsoft mt-3">{{ profile().shortBio }}</p>
-}
-
-<hr class="my-6" />
-
-<p class="section-text mt-2">{{ profile().presentation }}</p>

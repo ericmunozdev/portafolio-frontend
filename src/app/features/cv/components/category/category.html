@@ -1,8 +1,9 @@
-<div class="mt-5">
-  <ul class="section-listnone">
+<div class="my-5">
+  <h2 class="my-5">Competencias Técnicas</h2>
+  <ul>
     @for (category of formattedCategories(); track category.position + category.name) {
-      <li class="section-text">
-        <strong>{{ category.name }}:</strong>
+      <li class="text-body">
+        <span class="font-semibold">{{ category.name }}:</span>
         {{ category.skillsText }}
       </li>
     }

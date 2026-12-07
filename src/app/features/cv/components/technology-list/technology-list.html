@@ -1,11 +1,16 @@
 ﻿@if (groups().length) {
-  <p class="section-textsoft mt-2">
-    <span class="underline decoration-solid">Tecnologías:</span>
-    @for (group of groups(); track $index; let last = $last) {
-      @if (showCategoryName() && group.category) {
-        <span class="font-semibold"> {{ group.category }}</span>:
+  <div class="my-5">
+    <p class="text-muted mt-2.5">
+      <span class="underline decoration-solid">Tecnologías:</span>
+      @for (group of groups(); track $index; let last = $last) {
+        @if (showCategoryName() && group.category) {
+          <span class="font-semibold"> {{ group.category }}</span>:
+        }
+        {{ group.skillsText }}
+        @if (!last) {
+          <span>{{ showCategoryName() ? ' - ' : ', ' }}</span>
+        }
       }
-      {{ group.skillsText }}@if (!last) {<span>{{ showCategoryName() ? ' - ' : ', ' }}</span>}
-    }
-  </p>
+    </p>
+  </div>
 }

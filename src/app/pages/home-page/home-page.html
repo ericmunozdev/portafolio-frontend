@@ -1,12 +1,9 @@
-<main
-  class="min-h-dvh mx-auto flex flex-col bg-linear-to-b from-white to-gray-50 text-gray-700 antialiased"
->
-  <div class="grow space-y-12">
-    <div class="max-w-3xl mx-auto px-10 py-10 bg-white shadow-sm">
+<main class="min-h-dvh mx-auto flex flex-col grow space-y-12">
+  <div class="max-w-5xl mx-auto px-10 py-10 bg-white shadow-sm">
       @if (isLoading()) {
-        <p class="section-text" role="status">Cargando información...</p>
+        <p class="text-body" role="status">Cargando información...</p>
       } @else if (error()) {
-        <p class="section-text text-red-600" role="alert">{{ error() }}</p>
+        <p class="text-body text-red-600" role="alert">{{ error() }}</p>
       }
 
       @if (cv()?.profile) {
@@ -18,7 +15,6 @@
       }
 
       @if (cv()?.category?.length) {
-        <h2 class="section-title">Competencias Técnicas</h2>
         <app-category
           [categories]="cv()!.category"
           typeNameSkill="short"
@@ -27,12 +23,10 @@
       }
 
       @if (cv()?.education?.length) {
-        <h2 class="section-title">Formación Académica</h2>
         <app-education [educations]="cv()!.education"></app-education>
       }
 
       @if (cv()?.experience?.length) {
-        <h2 class="section-title">Experiencia Profesional</h2>
         <app-experience
           [experiences]="cv()!.experience"
           [categories]="cv()!.category"
@@ -43,7 +37,6 @@
       }
 
       @if (cv()?.project?.length) {
-        <h2 class="section-title">Proyectos Personales</h2>
         <app-project
           [projects]="cv()!.project"
           [categories]="cv()!.category"
@@ -54,7 +47,6 @@
       }
 
       @if (cv()?.learning?.length) {
-        <h2 class="section-title">Aprendizaje Continuo</h2>
         <app-learning
           [learnings]="cv()!.learning"
           [categories]="cv()!.category"
@@ -65,9 +57,7 @@
       }
 
       @if (cv()?.additional?.length) {
-        <h2 class="section-title">Información Adicional</h2>
         <app-additional [additionals]="cv()!.additional"></app-additional>
       }
     </div>
-  </div>
 </main>

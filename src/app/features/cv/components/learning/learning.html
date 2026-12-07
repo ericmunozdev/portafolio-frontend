@@ -1,18 +1,18 @@
-<div class="mt-5">
-  @for (learning of learnings(); track $index) {
-    <div class="mb-4">
-      <h3 class="section-meta">
-        {{ learning.content }}
-      </h3>
-      <p class="section-text mt-2">{{ learning.content }}</p>
+<div class="my-5">
+  <h2 class="my-5">Aprendizaje Continuo</h2>
+  <ul>
+    @for (learning of learnings(); track $index) {
+      <li class="text-body">
+        <h5 class="my-5">{{ learning.content }}</h5>
 
-      <app-technology-list
-        [skills]="learning.skills"
-        [categories]="categories()"
-        [typeNameSkill]="typeNameSkill()"
-        [showHiddenSkill]="showHiddenSkill()"
-        [showCategoryName]="showCategoryName()"
-      ></app-technology-list>
-    </div>
-  }
+        <app-technology-list
+          [skills]="learning.skills"
+          [categories]="categories()"
+          [typeNameSkill]="typeNameSkill()"
+          [showHiddenSkill]="showHiddenSkill()"
+          [showCategoryName]="showCategoryName()"
+        ></app-technology-list>
+      </li>
+    }
+  </ul>
 </div>
