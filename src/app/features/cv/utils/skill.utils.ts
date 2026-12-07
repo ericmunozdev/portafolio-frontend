@@ -1,6 +1,6 @@
 import { iCategory, iSkill, TypeNameSkill } from '@app/core/domain/cv.model';
 
-const DEFAULT_TYPE_NAME_SKILL: TypeNameSkill = 'full';
+export const DEFAULT_TYPE_NAME_SKILL: TypeNameSkill = 'full';
 const OTHER_CATEGORY_NAME = 'Otras';
 
 export interface iSkillGroup {

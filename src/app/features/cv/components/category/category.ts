@@ -1,6 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { iCategory, TypeNameSkill } from '@app/core/domain/cv.model';
 import {
+  DEFAULT_TYPE_NAME_SKILL,
   filterVisibleSkills,
   formatSkills,
 } from '@app/features/cv/utils/skill.utils';
@@ -13,7 +14,7 @@ import {
 })
 export class Category {
   categories = input.required<iCategory[]>();
-  typeNameSkill = input<TypeNameSkill>('full');
+  typeNameSkill = input<TypeNameSkill>(DEFAULT_TYPE_NAME_SKILL);
   showHiddenSkill = input<boolean>(true);
 
   protected readonly formattedCategories = computed(() =>
