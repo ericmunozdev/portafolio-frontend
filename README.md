@@ -178,7 +178,7 @@ Las interfaces viven en `src/app/core/domain/cv.model.ts`; `iCV` agrega las ocho
 | `learning`        | `Learning`        | Aprendizajes y habilidades asociadas.                            |
 | `additional`      | `Additional`      | Información complementaria (idioma, modalidad, ubicación, etc.). |
 
-El JSON local replica el contrato de la API REST del repositorio `portafolio-backend`, de modo que ambos adaptadores devuelven el mismo tipo `iCV`. Las habilidades pueden tener hijos de forma recursiva; la utilidad `formatSkills` en `src/app/features/cv/utils/skill.utils.ts` las transforma en texto legible.
+El JSON local replica el contrato de la API REST del repositorio `portafolio-backend`, de modo que ambos adaptadores devuelven el mismo tipo `iCV`. Las habilidades pueden tener hijos de forma recursiva y se formatean de manera recursiva para mostrarlas como texto legible.
 
 ---
 
