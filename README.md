@@ -57,12 +57,12 @@ flowchart LR
     Service --> Home[HomePage]
     Home --> Profile
     Home --> Contact
-    Home --> Skill
+    Home --> Category
     Home --> Education
     Home --> Experience
-    Home --> ProjectSkill[ProjectSkill]
-    Home --> AdditionalSkill[AdditionalSkill]
-    Home --> Other
+    Home --> Project[Project]
+    Home --> Learning[Learning]
+    Home --> Additional
 ```
 
 ### Flujo de datos
@@ -81,9 +81,9 @@ CVService (signals: cv / isLoading / error; log detallado en consola)
        ▼
 HomePage (effect para el título)
        ├── app-profile      ├── app-experience
-       ├── app-contact      ├── app-project-skill
-       ├── app-skill        ├── app-additional-skill
-       ├── app-education    └── app-other
+       ├── app-contact      ├── app-project
+       ├── app-category     ├── app-learning
+       ├── app-education    └── app-additional
 ```
 
 La regla de dependencias es unidireccional: `features` y `infrastructure` dependen de `core`, pero `core` no depende de ninguno de los dos. El puerto es una clase abstracta usada como token de inyección.
@@ -172,11 +172,11 @@ Las interfaces viven en `src/app/core/domain/cv.model.ts`; `iCV` agrega las ocho
 | `profile`         | `Profile`         | Datos generales, cargo y presentación.                           |
 | `contact`         | `Contact`         | Medios de contacto con enlaces según su tipo.                    |
 | `education`       | `Education`       | Formación académica y certificaciones.                           |
-| `categorySkill`   | `Skill`           | Competencias técnicas agrupadas por categoría.                   |
+| `category`        | `Category`        | Competencias técnicas agrupadas por categoría.                   |
 | `experience`      | `Experience`      | Experiencia laboral y tecnologías utilizadas.                    |
-| `projectSkill`    | `ProjectSkill`    | Proyectos y habilidades aplicadas.                               |
-| `additionalSkill` | `AdditionalSkill` | Conocimientos adicionales.                                       |
-| `other`           | `Other`           | Información complementaria (idioma, modalidad, ubicación, etc.). |
+| `project`         | `Project`         | Proyectos y habilidades aplicadas.                               |
+| `learning`        | `Learning`        | Aprendizajes y habilidades asociadas.                            |
+| `additional`      | `Additional`      | Información complementaria (idioma, modalidad, ubicación, etc.). |
 
 El JSON local replica el contrato de la API REST del repositorio `portafolio-backend`, de modo que ambos adaptadores devuelven el mismo tipo `iCV`. Las habilidades pueden tener hijos de forma recursiva; la utilidad `formatSkills` en `src/app/features/cv/utils/skill.utils.ts` las transforma en texto legible.
 
