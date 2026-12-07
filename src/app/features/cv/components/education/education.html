@@ -1,6 +1,6 @@
 <div class="mt-5">
   <ul class="section-listnone">
-    @for (education of education(); track $index) {
+    @for (education of educations(); track $index) {
       <li class="section-text">
         {{ education.title }} - {{ education.institution }}@if (education.graduationYear !== null) { ({{ education.graduationYear }}) }
       </li>

@@ -1,16 +1,16 @@
 <div class="mt-5">
   <ul class="section-listnone">
-    @for (contacto of sortedContact(); track contacto.typeName + contacto.value) {
+    @for (contact of sortedContacts(); track contact.typeName + contact.value) {
       <li class="section-text">
-        {{ contacto.displayName }}:
+        {{ contact.displayName }}:
 
         <a
-          [href]="getLink(contacto)"
+          [href]="getLink(contact)"
           class="link"
-          [target]="isExternal(contacto) ? '_blank' : null"
-          [rel]="isExternal(contacto) ? 'noopener noreferrer' : null"
+          [target]="isExternal(contact) ? '_blank' : null"
+          [rel]="isExternal(contact) ? 'noopener noreferrer' : null"
         >
-          {{ contacto.value }}
+          {{ contact.value }}
         </a>
       </li>
     }

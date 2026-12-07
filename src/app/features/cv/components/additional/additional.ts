@@ -8,5 +8,5 @@ import { iAdditional } from '@app/core/domain/cv.model';
   styleUrl: './additional.css',
 })
 export class Additional {
-  additional = input.required<iAdditional[]>();
+  additionals = input.required<iAdditional[]>();
 }

@@ -14,7 +14,7 @@
       }
 
       @if (cv()?.contact?.length) {
-        <app-contact [contact]="cv()!.contact"></app-contact>
+        <app-contact [contacts]="cv()!.contact"></app-contact>
       }
 
       @if (cv()?.category?.length) {
@@ -24,7 +24,7 @@
 
       @if (cv()?.education?.length) {
         <h2 class="section-title">Formación Académica</h2>
-        <app-education [education]="cv()!.education"></app-education>
+        <app-education [educations]="cv()!.education"></app-education>
       }
 
       @if (cv()?.experience?.length) {
@@ -56,7 +56,7 @@
 
       @if (cv()?.additional?.length) {
         <h2 class="section-title">Información Adicional</h2>
-        <app-additional [additional]="cv()!.additional"></app-additional>
+        <app-additional [additionals]="cv()!.additional"></app-additional>
       }
     </div>
   </div>

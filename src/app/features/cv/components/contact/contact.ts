@@ -8,9 +8,9 @@ import { iContact } from '@app/core/domain/cv.model';
   styleUrl: './contact.css',
 })
 export class Contact {
-  contact = input.required<iContact[]>();
+  contacts = input.required<iContact[]>();
 
-  sortedContact = computed(() => [...this.contact()].sort((a, b) => a.position - b.position));
+  sortedContacts = computed(() => [...this.contacts()].sort((a, b) => a.position - b.position));
 
   getLink(contacto: iContact): string {
     switch (contacto.typeName) {

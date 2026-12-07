@@ -1,9 +1,9 @@
 <div class="mt-5">
   <ul class="section-listnone">
-    @for (item of additional(); track item.text) {
+    @for (additional of additionals(); track additional.text) {
       <li class="section-text">
-        {{ item.text }}:
-        <span class="section-textsoft">{{ item.description }}</span>
+        {{ additional.text }}:
+        <span class="section-textsoft">{{ additional.description }}</span>
       </li>
     }
   </ul>

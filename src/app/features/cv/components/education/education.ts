@@ -8,5 +8,5 @@ import { iEducation } from '@app/core/domain/cv.model';
   styleUrl: './education.css',
 })
 export class Education {
-  education = input.required<iEducation[]>();
+  educations = input.required<iEducation[]>();
 }
