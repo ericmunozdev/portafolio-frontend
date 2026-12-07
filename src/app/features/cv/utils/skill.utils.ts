@@ -5,7 +5,7 @@ const OTHER_CATEGORY_NAME = 'Otras';
 
 export interface iSkillGroup {
   category: string | null;
-  skills: iSkill[];
+  skills: readonly iSkill[];
 }
 
 export interface iFormattedSkillGroup {
@@ -66,7 +66,7 @@ export function formatSkill(
  * Formatea un listado de habilidades separándolas por coma.
  */
 export function formatSkills(
-  skills: iSkill[],
+  skills: readonly iSkill[],
   mode: TypeNameSkill = DEFAULT_TYPE_NAME_SKILL,
 ): string {
   return skills.map((skill) => formatSkill(skill, mode)).join(', ');
