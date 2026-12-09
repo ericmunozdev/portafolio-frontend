@@ -10,6 +10,7 @@ export interface iSkillGroup {
 
 export interface iFormattedSkillGroup {
   category: string | null;
+  skills: readonly iSkill[];
   skillsText: string;
 }
 
@@ -37,7 +38,7 @@ function normalizeSkillName(name: string): string {
  * - `short`: solo el nombre corto (si no existe, usa el nombre).
  * - `full`: nombre con el nombre corto entre paréntesis (si existe).
  */
-function formatSkillName(
+export function formatSkillName(
   skill: iSkill,
   mode: TypeNameSkill = DEFAULT_TYPE_NAME_SKILL,
 ): string {
@@ -54,13 +55,25 @@ function formatSkillName(
 }
 
 /**
+ * Formatea la experiencia de una habilidad en años, con hasta un decimal.
+ */
+export function formatSkillExperience(monthsExperience: number, experienceDisplay: string): string {
+  const years = monthsExperience / 12;
+  const formattedYears = years.toLocaleString('es-ES', { maximumFractionDigits: 1 });
+
+  if (experienceDisplay === 'title') {
+    const unit = years === 1 ? 'año' : 'años';
+    return `${formattedYears} ${unit} de experiencia`;
+  }
+
+  return formattedYears;
+}
+
+/**
  * Formatea una habilidad y sus dependencias.
  * Ej: 'C# (.NET 6 | .NET 8 (ASP.NET Core | EF Core))'
  */
-export function formatSkill(
-  skill: iSkill,
-  mode: TypeNameSkill = DEFAULT_TYPE_NAME_SKILL,
-): string {
+export function formatSkill(skill: iSkill, mode: TypeNameSkill = DEFAULT_TYPE_NAME_SKILL): string {
   const children = skill.children ?? [];
   const name = formatSkillName(skill, mode);
 
@@ -95,9 +108,7 @@ function sortCategoriesByPosition(categories: readonly iCategory[]): iCategory[]
  * Construye un índice por nombre de habilidad (incluyendo descendientes)
  * para saber a qué categoría pertenece cada una.
  */
-function buildSkillCategoryIndex(
-  categories: readonly iCategory[],
-): Map<string, SkillCategoryInfo> {
+function buildSkillCategoryIndex(categories: readonly iCategory[]): Map<string, SkillCategoryInfo> {
   const index = new Map<string, SkillCategoryInfo>();
 
   for (const category of sortCategoriesByPosition(categories)) {
@@ -126,10 +137,7 @@ function buildSkillCategoryIndex(
  * Filtra habilidades no visibles de forma recursiva.
  * Si `showHiddenSkill` es true, devuelve todas sin considerar `isVisible`.
  */
-export function filterVisibleSkills(
-  skills: readonly iSkill[],
-  showHiddenSkill: boolean,
-): iSkill[] {
+export function filterVisibleSkills(skills: readonly iSkill[], showHiddenSkill: boolean): iSkill[] {
   if (showHiddenSkill) {
     return [...skills];
   }
@@ -153,13 +161,15 @@ export function formatCategories(
   const { mode = DEFAULT_TYPE_NAME_SKILL, showHiddenSkill = true } = options;
 
   return sortCategoriesByPosition(categories)
-    .map((category) => ({
-      ...category,
-      skillsText: formatSkills(
-        filterVisibleSkills(category.skills, showHiddenSkill),
-        mode,
-      ),
-    }))
+    .map((category) => {
+      const skills = filterVisibleSkills(category.skills, showHiddenSkill);
+
+      return {
+        ...category,
+        skills,
+        skillsText: formatSkills(skills, mode),
+      };
+    })
     .filter((category) => category.skillsText.length > 0);
 }
 
@@ -234,6 +244,7 @@ export function formatSkillGroups(
 
   return groupSkillsByCategory(visibleSkills, categories).map((group) => ({
     category: group.category,
+    skills: group.skills,
     skillsText: formatSkills(group.skills, mode),
   }));
 }

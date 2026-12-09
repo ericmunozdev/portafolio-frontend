@@ -2,6 +2,7 @@ import type { iCategory, iSkill } from '@app/core/domain/cv.model';
 import {
   filterVisibleSkills,
   formatCategories,
+  formatSkillExperience,
   formatSkillGroups,
   formatSkills,
   groupSkillsByCategory,
@@ -12,6 +13,7 @@ function skill(name: string, overrides: Partial<iSkill> = {}): iSkill {
     icon: null,
     name,
     isVisible: true,
+    monthsExperience: 0,
     children: [],
     ...overrides,
   };
@@ -23,19 +25,13 @@ function category(name: string, position: number, skills: iSkill[]): iCategory {
 
 describe('formatSkills', () => {
   it('separa las skills por coma y usa el modo full por defecto', () => {
-    const skills = [
-      skill('Domain Driven Design', { shortName: 'DDD' }),
-      skill('C#'),
-    ];
+    const skills = [skill('Domain Driven Design', { shortName: 'DDD' }), skill('C#')];
 
     expect(formatSkills(skills)).toBe('Domain Driven Design (DDD), C#');
   });
 
   it('permite mostrar el name, el short o ambos', () => {
-    const skills = [
-      skill('Domain Driven Design', { shortName: 'DDD' }),
-      skill('C#'),
-    ];
+    const skills = [skill('Domain Driven Design', { shortName: 'DDD' }), skill('C#')];
 
     expect(formatSkills(skills, 'name')).toBe('Domain Driven Design, C#');
     expect(formatSkills(skills, 'short')).toBe('DDD, C#');
@@ -58,9 +54,7 @@ describe('formatSkills', () => {
       }),
     ];
 
-    expect(formatSkills(skills, 'name')).toBe(
-      'C# (.NET 6 | .NET 8 (ASP.NET Core))',
-    );
+    expect(formatSkills(skills, 'name')).toBe('C# (.NET 6 | .NET 8 (ASP.NET Core))');
   });
 
   it('aplica el modo de nombre también a los hijos', () => {
@@ -72,6 +66,20 @@ describe('formatSkills', () => {
     ];
 
     expect(formatSkills(skills, 'short')).toBe('CSharp (ASP.NET)');
+  });
+});
+
+describe('formatSkillExperience', () => {
+  it('convierte los meses a años con hasta un decimal y adapta la unidad', () => {
+    expect(formatSkillExperience(12, 'title')).toBe('1 año de experiencia');
+    expect(formatSkillExperience(18, 'title')).toBe('1,5 años de experiencia');
+    expect(formatSkillExperience(20, 'title')).toBe('1,7 años de experiencia');
+    expect(formatSkillExperience(24, 'title')).toBe('2 años de experiencia');
+  });
+
+  it('devuelve solo el número de años para badges', () => {
+    expect(formatSkillExperience(18, 'badge')).toBe('1,5');
+    expect(formatSkillExperience(24, 'badge')).toBe('2');
   });
 });
 
@@ -155,34 +163,21 @@ describe('formatCategories', () => {
   });
 
   it('incluye todas las skills por defecto', () => {
-    const categories = [
-      category('Backend', 1, [skill('C#', { isVisible: false })]),
-    ];
+    const categories = [category('Backend', 1, [skill('C#', { isVisible: false })])];
 
-    expect(formatCategories(categories)).toEqual([
-      { ...categories[0], skillsText: 'C#' },
-    ]);
+    expect(formatCategories(categories)).toEqual([{ ...categories[0], skillsText: 'C#' }]);
   });
 });
 
 describe('groupSkillsByCategory', () => {
   const categories: iCategory[] = [
-    category('Frontend', 1, [
-      skill('TypeScript'),
-      skill('JavaScript'),
-      skill('React'),
-    ]),
+    category('Frontend', 1, [skill('TypeScript'), skill('JavaScript'), skill('React')]),
     category('Backend', 3, [skill('C#', { children: [skill('.NET 8')] })]),
     category('DevOps y Cloud', 2, [skill('AWS')]),
   ];
 
   it('ordena categorías por posición y agrupa las skills por nombre', () => {
-    const skills = [
-      skill('React'),
-      skill('C#'),
-      skill('AWS'),
-      skill('TypeScript'),
-    ];
+    const skills = [skill('React'), skill('C#'), skill('AWS'), skill('TypeScript')];
 
     const groups = groupSkillsByCategory(skills, categories);
 
@@ -191,10 +186,7 @@ describe('groupSkillsByCategory', () => {
       'DevOps y Cloud',
       'Backend',
     ]);
-    expect(groups[0].skills.map((item) => item.name)).toEqual([
-      'TypeScript',
-      'React',
-    ]);
+    expect(groups[0].skills.map((item) => item.name)).toEqual(['TypeScript', 'React']);
     expect(groups[2].skills.map((item) => item.name)).toEqual(['C#']);
   });
 
@@ -219,10 +211,7 @@ describe('groupSkillsByCategory', () => {
   });
 
   it('agrupa en Otras las skills desconocidas', () => {
-    const groups = groupSkillsByCategory(
-      [skill('Desconocida'), skill('React')],
-      categories,
-    );
+    const groups = groupSkillsByCategory([skill('Desconocida'), skill('React')], categories);
 
     expect(groups.map((group) => group.category)).toEqual(['Frontend', 'Otras']);
     expect(groups[1].skills).toEqual([skill('Desconocida')]);
@@ -238,9 +227,7 @@ describe('groupSkillsByCategory', () => {
   it('devuelve un grupo sin categoría cuando no se entregan categorías', () => {
     const skills = [skill('React')];
 
-    expect(groupSkillsByCategory(skills, [])).toEqual([
-      { category: null, skills },
-    ]);
+    expect(groupSkillsByCategory(skills, [])).toEqual([{ category: null, skills }]);
   });
 
   it('devuelve un arreglo vacío cuando no hay skills', () => {
@@ -250,19 +237,14 @@ describe('groupSkillsByCategory', () => {
 
 describe('formatSkillGroups', () => {
   const categories: iCategory[] = [
-    category('Backend', 1, [
-      skill('C#', { children: [skill('.NET 6'), skill('.NET 8')] }),
-    ]),
+    category('Backend', 1, [skill('C#', { children: [skill('.NET 6'), skill('.NET 8')] })]),
     category('Frontend', 1, [skill('React')]),
   ];
 
   const skills = [
     skill('React'),
     skill('C#', {
-      children: [
-        skill('.NET 6', { isVisible: false }),
-        skill('.NET 8'),
-      ],
+      children: [skill('.NET 6', { isVisible: false }), skill('.NET 8')],
     }),
     skill('Desconocida', { isVisible: false }),
   ];
@@ -274,8 +256,12 @@ describe('formatSkillGroups', () => {
         showHiddenSkill: false,
       }),
     ).toEqual([
-      { category: 'Backend', skillsText: 'C# (.NET 8)' },
-      { category: 'Frontend', skillsText: 'React' },
+      {
+        category: 'Backend',
+        skills: [skill('C#', { children: [skill('.NET 8')] })],
+        skillsText: 'C# (.NET 8)',
+      },
+      { category: 'Frontend', skills: [skill('React')], skillsText: 'React' },
     ]);
   });
 
@@ -286,9 +272,13 @@ describe('formatSkillGroups', () => {
         showHiddenSkill: true,
       }),
     ).toEqual([
-      { category: 'Backend', skillsText: 'C# (.NET 6 | .NET 8)' },
-      { category: 'Frontend', skillsText: 'React' },
-      { category: 'Otras', skillsText: 'Desconocida' },
+      {
+        category: 'Backend',
+        skills: [skills[1]],
+        skillsText: 'C# (.NET 6 | .NET 8)',
+      },
+      { category: 'Frontend', skills: [skills[0]], skillsText: 'React' },
+      { category: 'Otras', skills: [skills[2]], skillsText: 'Desconocida' },
     ]);
   });
 
@@ -296,7 +286,7 @@ describe('formatSkillGroups', () => {
     const withShortName = [skill('C#', { shortName: 'CSharp' })];
 
     expect(formatSkillGroups(withShortName, [])).toEqual([
-      { category: null, skillsText: 'C# (CSharp)' },
+      { category: null, skills: withShortName, skillsText: 'C# (CSharp)' },
     ]);
   });
 });

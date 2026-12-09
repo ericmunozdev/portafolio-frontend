@@ -1,13 +1,11 @@
 ﻿import { Component, computed, input } from '@angular/core';
 import { iCategory, iSkill, TypeNameSkill } from '@app/core/domain/cv.model';
-import {
-  DEFAULT_TYPE_NAME_SKILL,
-  formatSkillGroups,
-} from '@app/features/cv/utils/skill.utils';
+import { SkillList } from '@app/features/cv/components/skill-list/skill-list';
+import { DEFAULT_TYPE_NAME_SKILL, formatSkillGroups } from '@app/features/cv/utils/skill.utils';
 
 @Component({
   selector: 'app-technology-list',
-  imports: [],
+  imports: [SkillList],
   templateUrl: './technology-list.html',
   styleUrl: './technology-list.css',
 })
@@ -17,6 +15,7 @@ export class TechnologyList {
   typeNameSkill = input<TypeNameSkill>(DEFAULT_TYPE_NAME_SKILL);
   showHiddenSkill = input<boolean>(true);
   showCategoryName = input<boolean>(true);
+  experienceDisplay = input<'title' | 'badge'>('title');
 
   protected readonly groups = computed(() =>
     formatSkillGroups(this.skills(), this.categories(), {

@@ -19,9 +19,7 @@ export const CV_FIXTURE: iCV = {
       position: 1,
     },
   ],
-  education: [
-    { title: 'Grado Demo', institution: 'Universidad Demo', graduationYear: 2020 },
-  ],
+  education: [{ title: 'Grado Demo', institution: 'Universidad Demo', graduationYear: 2020 }],
   category: [
     {
       position: 1,
@@ -30,7 +28,8 @@ export const CV_FIXTURE: iCV = {
         {
           icon: null,
           name: 'C#',
-          children: [{ icon: null, name: '.NET', children: [] }],
+          monthsExperience: 24,
+          children: [{ icon: null, name: '.NET', monthsExperience: 12, children: [] }],
         },
       ],
     },

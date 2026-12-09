@@ -28,6 +28,7 @@ export interface iSkill {
   name: string;
   shortName?: string | null;
   isVisible?: boolean;
+  monthsExperience: number;
   children: iSkill[];
 }
 

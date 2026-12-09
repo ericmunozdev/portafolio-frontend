@@ -1,0 +1,35 @@
+@for (skill of skills(); track $index; let last = $last) {
+  <ng-container
+    [ngTemplateOutlet]="skillContent"
+    [ngTemplateOutletContext]="{ $implicit: skill }"
+  />
+  @if (!last) {
+    <span>{{ ', ' }}</span>
+  }
+}
+
+<ng-template #skillContent let-skill>
+  @if (experienceDisplay() === 'title') {
+    <span [title]="formatExperience(skill.monthsExperience)">{{ formatName(skill) }}</span>
+  } @else {
+    <span>{{ formatName(skill) }}</span>
+    <span
+      class="skill-experience-badge ml-1 inline-flex items-center rounded-full bg-indigo-100 px-2 py-0.5 text-xs font-medium whitespace-nowrap text-indigo-700"
+    >
+      {{ formatExperience(skill.monthsExperience) }}
+    </span>
+  }
+  @if (skill.children?.length) {
+    <span>{{ ' (' }}</span>
+    @for (child of skill.children; track $index; let last = $last) {
+      <ng-container
+        [ngTemplateOutlet]="skillContent"
+        [ngTemplateOutletContext]="{ $implicit: child }"
+      />
+      @if (!last) {
+        <span>{{ ' | ' }}</span>
+      }
+    }
+    <span>{{ ')' }}</span>
+  }
+</ng-template>

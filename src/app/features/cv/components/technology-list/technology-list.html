@@ -6,7 +6,11 @@
         @if (showCategoryName() && group.category) {
           <span class="font-semibold"> {{ group.category }}</span>:
         }
-        {{ group.skillsText }}
+        <app-skill-list
+        [skills]="group.skills"
+        [typeNameSkill]="typeNameSkill()"
+        [experienceDisplay]="experienceDisplay()"
+        ></app-skill-list>
         @if (!last) {
           <span>{{ showCategoryName() ? ' - ' : ', ' }}</span>
         }
