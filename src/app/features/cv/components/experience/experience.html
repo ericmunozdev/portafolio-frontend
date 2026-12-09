@@ -1,24 +1,28 @@
 <div class="my-5">
-  <h2 class="my-5">Experiencia Profesional</h2>
+  <h3 class="my-5">Experiencia Profesional</h3>
   <ul>
     @for (experience of experiences(); track experience.company + experience.startDate) {
-      <li class="border-l pl-5 mb-5 last:mb-0">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div>
-            <h3 class="my-2">{{ experience.company }}</h3>
-            <h4 class="my-2">{{ experience.role }}</h4>
-            <h5 class="my-0">{{ experience.startDate }} - {{ experience.endDate }}</h5>
+      <li class="text-body my-5">
+        <article
+          class="rounded-xl border border-border-card bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
+        >
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div>
+              <h4 class="my-2">{{ experience.company }}</h4>
+              <h5 class="my-2">{{ experience.role }}</h5>
+              <h6 class="my-0">{{ experience.startDate }} - {{ experience.endDate }}</h6>
+            </div>
+            <p class="md:border-l border-border md:pl-5 md:col-span-2">{{ experience.responsibility }}</p>
           </div>
-          <p class="text-body mt-2.5 sm:mt-0 md:col-span-2">{{ experience.responsibility }}</p>
-        </div>
 
-        <app-technology-list
-        [skills]="experience.skills"
-        [categories]="categories()"
-        [typeNameSkill]="typeNameSkill()"
-        [showHiddenSkill]="showHiddenSkill()"
-        [showCategoryName]="showCategoryName()"
-        ></app-technology-list>
+          <app-technology-list
+            [skills]="experience.skills"
+            [categories]="categories()"
+            [typeNameSkill]="typeNameSkill()"
+            [showHiddenSkill]="showHiddenSkill()"
+            [showCategoryName]="showCategoryName()"
+          ></app-technology-list>
+        </article>
       </li>
     }
   </ul>

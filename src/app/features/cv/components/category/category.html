@@ -1,11 +1,16 @@
 <div class="my-5">
-  <h2 class="my-5">Competencias Técnicas</h2>
+  <h3 class="my-5">Competencias Técnicas</h3>
   <ul>
-    @for (category of formattedCategories(); track category.position + category.name) {
-      <li class="text-body">
-        <span class="font-semibold">{{ category.name }}:</span>
-        {{ category.skillsText }}
-      </li>
-    }
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-5">
+      @for (category of formattedCategories(); track category.position + category.name) {
+        <li class="text-body">
+          <div class="flex flex-col h-full p-5 shadow-sm transition-shadow hover:shadow-md">
+
+            <h5>{{ category.name }}:</h5>
+            <div class="mt-5">{{ category.skillsText }}</div>
+          </div>
+        </li>
+      }
+    </div>
   </ul>
 </div>
