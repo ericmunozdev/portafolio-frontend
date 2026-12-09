@@ -1,26 +1,26 @@
 @layer base {
   h1 {
-    @apply tracking-wide text-3xl font-bold;
+    @apply tracking-wide text-4xl font-bold;
   }
 
   h2 {
-    @apply tracking-wide text-xl font-bold;
+    @apply tracking-wide text-2xl font-semibold;
   }
 
   h3 {
-    @apply tracking-wide text-lg font-semibold;
+    @apply tracking-wide text-xl font-semibold;
   }
 
   h4 {
-    @apply tracking-wide text-base font-semibold;
+    @apply tracking-wide text-lg font-semibold;
   }
 
   h5 {
-    @apply tracking-wide text-sm font-normal;
+    @apply tracking-wide text-base font-semibold;
   }
 
   h6 {
-    @apply tracking-wide text-xs font-normal;
+    @apply tracking-wide text-sm font-semibold;
   }
 }
 
@@ -30,6 +30,6 @@
   }
 
   .text-muted {
-    @apply text-sm text-gray-500 leading-relaxed;
+    @apply text-sm text-text-muted leading-relaxed;
   }
 }
