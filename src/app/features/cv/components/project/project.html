@@ -1,25 +1,23 @@
 <div class="my-5">
   <h3 class="my-5">Proyectos Personales</h3>
-  <ul>
-    <div class="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-5">
-      @for (project of projects(); track $index) {
-        <li class="text-body">
-          <article
-            class="flex flex-col h-full justify-between rounded-xl border border-border-card bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
-          >
-            <h5 class="mb-5">{{ project.content }}</h5>
+  <ul class="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-5">
+    @for (project of projects(); track $index) {
+      <li class="text-body">
+        <article
+          class="flex flex-col h-full justify-between rounded-xl border border-border-card bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
+        >
+          <h5 class="mb-5">{{ project.content }}</h5>
 
-            <app-technology-list
-              class="mt-auto block"
-              [skills]="project.skills"
-              [categories]="categories()"
-              [typeNameSkill]="typeNameSkill()"
-              [showHiddenSkill]="showHiddenSkill()"
-              [showCategoryName]="showCategoryName()"
-            ></app-technology-list>
-          </article>
-        </li>
-      }
-    </div>
+          <app-technology-list
+            class="mt-auto block"
+            [skills]="project.skills"
+            [categories]="categories()"
+            [typeNameSkill]="typeNameSkill()"
+            [showHiddenSkill]="showHiddenSkill()"
+            [showCategoryName]="showCategoryName()"
+          ></app-technology-list>
+        </article>
+      </li>
+    }
   </ul>
 </div>
