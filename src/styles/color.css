@@ -1,0 +1,8 @@
+@theme {
+  --color-text: var(--color-gray-700);
+  --color-text-muted: var(--color-gray-500);
+  --color-border: var(--color-gray-300);
+  --color-border-card: var(--color-stone-300);
+  --color-link: var(--color-blue-500);
+  --color-link-hover: var(--color-blue-700);
+}
