@@ -1,63 +1,63 @@
-<main class="min-h-dvh mx-auto flex flex-col grow space-y-12">
-  <div class="max-w-5xl mx-auto px-10 py-10 bg-white shadow-sm">
-      @if (isLoading()) {
-        <p class="text-body" role="status">Cargando información...</p>
-      } @else if (error()) {
-        <p class="text-body text-red-600" role="alert">{{ error() }}</p>
-      }
+<main>
+  <div class="component-container">
+    @if (isLoading()) {
+      <p class="text-body" role="status">Cargando información...</p>
+    } @else if (error()) {
+      <p class="text-body text-red-600" role="alert">{{ error() }}</p>
+    }
 
-      @if (cv()?.profile) {
-        <app-profile [profile]="cv()!.profile"></app-profile>
-      }
+    @if (cv()?.profile) {
+      <app-profile [profile]="cv()!.profile"></app-profile>
+    }
 
-      @if (cv()?.contact?.length) {
-        <app-contact [contacts]="cv()!.contact"></app-contact>
-      }
+    @if (cv()?.contact?.length) {
+      <app-contact [contacts]="cv()!.contact"></app-contact>
+    }
 
-      @if (cv()?.category?.length) {
-        <app-category
-          [categories]="cv()!.category"
-          typeNameSkill="short"
-          [showHiddenSkill]="false"
-        ></app-category>
-      }
+    @if (cv()?.category?.length) {
+      <app-category
+        [categories]="cv()!.category"
+        typeNameSkill="short"
+        [showHiddenSkill]="false"
+      ></app-category>
+    }
 
-      @if (cv()?.education?.length) {
-        <app-education [educations]="cv()!.education"></app-education>
-      }
+    @if (cv()?.education?.length) {
+      <app-education [educations]="cv()!.education"></app-education>
+    }
 
-      @if (cv()?.experience?.length) {
-        <app-experience
-          [experiences]="cv()!.experience"
-          [categories]="cv()!.category"
-          typeNameSkill="short"
-          [showCategoryName]="true"
-          [showHiddenSkill]="true"
-        ></app-experience>
-      }
+    @if (cv()?.experience?.length) {
+      <app-experience
+        [experiences]="cv()!.experience"
+        [categories]="cv()!.category"
+        typeNameSkill="short"
+        [showCategoryName]="true"
+        [showHiddenSkill]="true"
+      ></app-experience>
+    }
 
-      @if (cv()?.project?.length) {
-        <app-project
-          [projects]="cv()!.project"
-          [categories]="cv()!.category"
-          typeNameSkill="short"
-          [showCategoryName]="false"
-          [showHiddenSkill]="false"
-        ></app-project>
-      }
+    @if (cv()?.project?.length) {
+      <app-project
+        [projects]="cv()!.project"
+        [categories]="cv()!.category"
+        typeNameSkill="short"
+        [showCategoryName]="false"
+        [showHiddenSkill]="false"
+      ></app-project>
+    }
 
-      @if (cv()?.learning?.length) {
-        <app-learning
-          [learnings]="cv()!.learning"
-          [categories]="cv()!.category"
-          typeNameSkill="full"
-          [showCategoryName]="false"
-          [showHiddenSkill]="true"
-        ></app-learning>
-      }
+    @if (cv()?.learning?.length) {
+      <app-learning
+        [learnings]="cv()!.learning"
+        [categories]="cv()!.category"
+        typeNameSkill="full"
+        [showCategoryName]="false"
+        [showHiddenSkill]="true"
+      ></app-learning>
+    }
 
-      @if (cv()?.additional?.length) {
-        <app-additional [additionals]="cv()!.additional"></app-additional>
-      }
-    </div>
+    @if (cv()?.additional?.length) {
+      <app-additional [additionals]="cv()!.additional"></app-additional>
+    }
+  </div>
 </main>
