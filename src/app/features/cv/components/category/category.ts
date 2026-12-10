@@ -14,6 +14,7 @@ export class Category {
   typeNameSkill = input<TypeNameSkill>(DEFAULT_TYPE_NAME_SKILL);
   showHiddenSkill = input<boolean>(true);
   experienceDisplay = input<'title' | 'badge'>('title');
+  listType = input<'concatenado' | 'listado'>('listado');
 
   protected readonly formattedCategories = computed(() =>
     formatCategories(this.categories(), {

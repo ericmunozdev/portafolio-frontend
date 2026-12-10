@@ -16,6 +16,7 @@ export class TechnologyList {
   showHiddenSkill = input<boolean>(true);
   showCategoryName = input<boolean>(true);
   experienceDisplay = input<'title' | 'badge'>('title');
+  listType = input<'concatenado' | 'listado'>('concatenado');
 
   protected readonly groups = computed(() =>
     formatSkillGroups(this.skills(), this.categories(), {

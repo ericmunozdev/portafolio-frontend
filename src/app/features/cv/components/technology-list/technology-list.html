@@ -1,6 +1,6 @@
 ﻿@if (groups().length) {
   <div class="my-5">
-    <p class="text-muted mt-2.5">
+    <p class="text-soft">
       <span class="underline decoration-solid">Tecnologías:</span>
       @for (group of groups(); track $index; let last = $last) {
         @if (showCategoryName() && group.category) {
@@ -10,6 +10,7 @@
         [skills]="group.skills"
         [typeNameSkill]="typeNameSkill()"
         [experienceDisplay]="experienceDisplay()"
+        [listType]="listType()"
         ></app-skill-list>
         @if (!last) {
           <span>{{ showCategoryName() ? ' - ' : ', ' }}</span>

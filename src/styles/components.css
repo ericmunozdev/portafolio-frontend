@@ -1,5 +1,42 @@
 @layer components {
   .link {
-    @apply text-link hover:text-link-hover underline;
+    @apply text-link hover:text-link-hover underline-offset-2 hover:underline;
+  }
+  .link-text {
+    @apply text-accent hover:text-accent-hover underline-offset-2 hover:underline cursor-pointer;
+  }
+  .experience-article {
+    @apply flex flex-col h-full p-5 shadow-sm hover:shadow-md border border-border-card transition-all duration-300 ease-in-out;
+  }
+  .experience-grid-collapse {
+    @apply flex flex-col gap-5 md:flex-row md:items-center md:justify-between;
+  }
+  .experience-grid-extended {
+    @apply grid grid-cols-1 gap-5 md:grid-cols-3;
+  }
+  .category-grid {
+    @apply grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-5;
+  }
+  .project-grid {
+    @apply grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-5;
+  }
+  .learning-grid {
+    @apply grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-5;
+  }
+  .category-article {
+    @apply flex flex-col h-full p-5 shadow-sm hover:shadow-md border border-border-card rounded-xl transition-all duration-300 ease-in-out hover:scale-105;
+  }
+  .project-article {
+    @apply flex flex-col h-full p-5 shadow-sm hover:shadow-md border border-border-card rounded-xl transition-all duration-300 ease-in-out hover:-translate-y-1;
+  }
+  .learning-article {
+    @apply flex flex-col h-full p-5 shadow-sm hover:shadow-md border border-border-card rounded-xl transition-all duration-300 ease-in-out hover:-translate-y-1;
+  }
+
+
+
+
+  .badge-skill {
+    @apply ml-1 inline-flex items-center rounded-full bg-indigo-100 px-2 py-0.5 text-xs font-medium whitespace-nowrap text-indigo-700;
   }
 }

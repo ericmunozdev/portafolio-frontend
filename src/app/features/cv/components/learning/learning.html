@@ -1,17 +1,20 @@
 <div class="my-5">
   <h3 class="my-5">Aprendizaje Continuo</h3>
-  <ul>
+  <ul class="learning-grid">
     @for (learning of learnings(); track $index) {
       <li class="text-body">
-        <h5 class="my-5">{{ learning.content }}</h5>
+        <article class="learning-article">
+          <h5 class="my-5">{{ learning.content }}</h5>
 
-        <app-technology-list
-          [skills]="learning.skills"
-          [categories]="categories()"
-          [typeNameSkill]="typeNameSkill()"
-          [showHiddenSkill]="showHiddenSkill()"
-          [showCategoryName]="showCategoryName()"
-        ></app-technology-list>
+          <app-technology-list
+            class="mt-auto block"
+            [skills]="learning.skills"
+            [categories]="categories()"
+            [typeNameSkill]="typeNameSkill()"
+            [showHiddenSkill]="showHiddenSkill()"
+            [showCategoryName]="showCategoryName()"
+          ></app-technology-list>
+        </article>
       </li>
     }
   </ul>

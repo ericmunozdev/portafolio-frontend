@@ -13,9 +13,7 @@
     <span [title]="formatExperience(skill.monthsExperience)">{{ formatName(skill) }}</span>
   } @else {
     <span>{{ formatName(skill) }}</span>
-    <span
-      class="skill-experience-badge ml-1 inline-flex items-center rounded-full bg-indigo-100 px-2 py-0.5 text-xs font-medium whitespace-nowrap text-indigo-700"
-    >
+    <span class="badge-skill">
       {{ formatExperience(skill.monthsExperience) }}
     </span>
   }

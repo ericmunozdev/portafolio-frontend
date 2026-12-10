@@ -17,6 +17,7 @@ export class SkillList {
   skills = input.required<readonly iSkill[]>();
   typeNameSkill = input<TypeNameSkill>(DEFAULT_TYPE_NAME_SKILL);
   experienceDisplay = input<'title' | 'badge'>('title');
+  listType = input<'concatenado' | 'listado'>('concatenado');
 
   protected formatName(skill: iSkill): string {
     return formatSkillName(skill, this.typeNameSkill());
