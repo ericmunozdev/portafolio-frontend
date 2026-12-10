@@ -1,5 +1,3 @@
-export type TypeNameSkill = 'name' | 'short' | 'full';
-
 export interface iProfile {
   id: string;
   webTitle: string;

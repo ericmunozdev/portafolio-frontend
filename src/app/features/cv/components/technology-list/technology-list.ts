@@ -1,7 +1,15 @@
 ﻿import { Component, computed, input } from '@angular/core';
-import { iCategory, iSkill, TypeNameSkill } from '@app/core/domain/cv.model';
+import {
+  ENUM_TIME_EXPERIENCE_DISPLAY,
+  ENUM_SKILL_LIST_DISPLAY,
+  ENUM_SKILL_NAME_DISPLAY,
+  type EnumTimeExperienceDisplay,
+  type EnumSkillListDisplay,
+  type EnumSkillNameDisplay,
+} from '@app/core/domain/cv.enum';
+import { iCategory, iSkill } from '@app/core/domain/cv.model';
 import { SkillList } from '@app/features/cv/components/skill-list/skill-list';
-import { DEFAULT_TYPE_NAME_SKILL, formatSkillGroups } from '@app/features/cv/utils/skill.utils';
+import { formatSkillGroups } from '@app/features/cv/utils/skill.utils';
 
 @Component({
   selector: 'app-technology-list',
@@ -12,15 +20,15 @@ import { DEFAULT_TYPE_NAME_SKILL, formatSkillGroups } from '@app/features/cv/uti
 export class TechnologyList {
   skills = input.required<iSkill[]>();
   categories = input<iCategory[]>([]);
-  typeNameSkill = input<TypeNameSkill>(DEFAULT_TYPE_NAME_SKILL);
+  enumSkillNameDisplay = input<EnumSkillNameDisplay>(ENUM_SKILL_NAME_DISPLAY.Full);
   showHiddenSkill = input<boolean>(true);
   showCategoryName = input<boolean>(true);
-  experienceDisplay = input<'title' | 'badge'>('title');
-  listType = input<'concatenado' | 'listado'>('concatenado');
+  enumTimeExperienceDisplay = input<EnumTimeExperienceDisplay>(ENUM_TIME_EXPERIENCE_DISPLAY.Title);
+  enumSkillListDisplay = input<EnumSkillListDisplay>(ENUM_SKILL_LIST_DISPLAY.Concatenated);
 
   protected readonly groups = computed(() =>
     formatSkillGroups(this.skills(), this.categories(), {
-      mode: this.typeNameSkill(),
+      skillNameDisplay: this.enumSkillNameDisplay(),
       showHiddenSkill: this.showHiddenSkill(),
     }),
   );

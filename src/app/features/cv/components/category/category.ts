@@ -1,7 +1,12 @@
 import { Component, computed, input } from '@angular/core';
-import { iCategory, TypeNameSkill } from '@app/core/domain/cv.model';
+import {
+  ENUM_SKILL_LIST_DISPLAY,
+  ENUM_SKILL_NAME_DISPLAY,
+  ENUM_TIME_EXPERIENCE_DISPLAY,
+} from '@app/core/domain/cv.enum';
+import { iCategory } from '@app/core/domain/cv.model';
 import { SkillList } from '@app/features/cv/components/skill-list/skill-list';
-import { DEFAULT_TYPE_NAME_SKILL, formatCategories } from '@app/features/cv/utils/skill.utils';
+import { formatCategories } from '@app/features/cv/utils/skill.utils';
 
 @Component({
   selector: 'app-category',
@@ -11,15 +16,17 @@ import { DEFAULT_TYPE_NAME_SKILL, formatCategories } from '@app/features/cv/util
 })
 export class Category {
   categories = input.required<iCategory[]>();
-  typeNameSkill = input<TypeNameSkill>(DEFAULT_TYPE_NAME_SKILL);
-  showHiddenSkill = input<boolean>(true);
-  experienceDisplay = input<'title' | 'badge'>('title');
-  listType = input<'concatenado' | 'listado'>('listado');
+
+  protected readonly enumSkillListDisplay = ENUM_SKILL_LIST_DISPLAY.List;
+  protected readonly enumSkillNameDisplay = ENUM_SKILL_NAME_DISPLAY.Full;
+  protected readonly enumTimeExperienceDisplay = ENUM_TIME_EXPERIENCE_DISPLAY.Title;
+
+  showHiddenSkill = true;
 
   protected readonly formattedCategories = computed(() =>
     formatCategories(this.categories(), {
-      mode: this.typeNameSkill(),
-      showHiddenSkill: this.showHiddenSkill(),
+      skillNameDisplay: this.enumSkillNameDisplay,
+      showHiddenSkill: this.showHiddenSkill,
     }),
   );
 }

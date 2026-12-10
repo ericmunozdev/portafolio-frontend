@@ -1,11 +1,20 @@
-import { iCategory, iSkill, TypeNameSkill } from '@app/core/domain/cv.model';
+import {
+  ENUM_SKILL_NAME_DISPLAY,
+  ENUM_TIME_EXPERIENCE_DISPLAY,
+  type EnumSkillNameDisplay,
+  type EnumTimeExperienceDisplay,
+} from '@app/core/domain/cv.enum';
+import { iCategory, iSkill } from '@app/core/domain/cv.model';
 
-export const DEFAULT_TYPE_NAME_SKILL: TypeNameSkill = 'full';
 const OTHER_CATEGORY_NAME = 'Otras';
 
-export interface iSkillGroup {
-  category: string | null;
-  skills: readonly iSkill[];
+export interface iFormatSkillOptions {
+  skillNameDisplay?: EnumSkillNameDisplay;
+  showHiddenSkill?: boolean;
+}
+
+export interface iFormattedCategory extends iCategory {
+  skillsText: string;
 }
 
 export interface iFormattedSkillGroup {
@@ -14,95 +23,15 @@ export interface iFormattedSkillGroup {
   skillsText: string;
 }
 
-export interface iFormattedCategory extends iCategory {
-  skillsText: string;
-}
-
-export interface iFormatSkillOptions {
-  mode?: TypeNameSkill;
-  showHiddenSkill?: boolean;
+export interface iSkillGroup {
+  category: string | null;
+  skills: readonly iSkill[];
 }
 
 type SkillCategoryInfo = {
   category: iCategory;
   order: number;
 };
-
-function normalizeSkillName(name: string): string {
-  return name.trim().toLocaleLowerCase('es');
-}
-
-/**
- * Define cómo se muestra el nombre de una habilidad:
- * - `name`: solo el nombre.
- * - `short`: solo el nombre corto (si no existe, usa el nombre).
- * - `full`: nombre con el nombre corto entre paréntesis (si existe).
- */
-export function formatSkillName(
-  skill: iSkill,
-  mode: TypeNameSkill = DEFAULT_TYPE_NAME_SKILL,
-): string {
-  const shortName = skill.shortName?.trim();
-
-  switch (mode) {
-    case 'name':
-      return skill.name;
-    case 'short':
-      return shortName || skill.name;
-    case 'full':
-      return shortName ? `${skill.name} (${shortName})` : skill.name;
-  }
-}
-
-/**
- * Formatea la experiencia de una habilidad en años, con hasta un decimal.
- */
-export function formatSkillExperience(monthsExperience: number, experienceDisplay: string): string {
-  const years = monthsExperience / 12;
-  const formattedYears = years.toLocaleString('es-ES', { maximumFractionDigits: 1 });
-
-  if (experienceDisplay === 'title') {
-    const unit = years === 1 ? 'año' : 'años';
-    return `${formattedYears} ${unit} de experiencia`;
-  }
-
-  return formattedYears;
-}
-
-/**
- * Formatea una habilidad y sus dependencias.
- * Ej: 'C# (.NET 6 | .NET 8 (ASP.NET Core | EF Core))'
- */
-export function formatSkill(skill: iSkill, mode: TypeNameSkill = DEFAULT_TYPE_NAME_SKILL): string {
-  const children = skill.children ?? [];
-  const name = formatSkillName(skill, mode);
-
-  if (!children.length) {
-    return name;
-  }
-
-  return `${name} (${children.map((child) => formatSkill(child, mode)).join(' | ')})`;
-}
-
-/**
- * Formatea un listado de habilidades separándolas por coma.
- */
-export function formatSkills(
-  skills: readonly iSkill[],
-  mode: TypeNameSkill = DEFAULT_TYPE_NAME_SKILL,
-): string {
-  return skills.map((skill) => formatSkill(skill, mode)).join(', ');
-}
-
-/**
- * Ordena las categorías por posición y, en caso de empate, por nombre.
- * No muta el listado recibido.
- */
-function sortCategoriesByPosition(categories: readonly iCategory[]): iCategory[] {
-  return [...categories].sort(
-    (a, b) => a.position - b.position || a.name.localeCompare(b.name, 'es'),
-  );
-}
 
 /**
  * Construye un índice por nombre de habilidad (incluyendo descendientes)
@@ -158,7 +87,7 @@ export function formatCategories(
   categories: readonly iCategory[],
   options: iFormatSkillOptions = {},
 ): iFormattedCategory[] {
-  const { mode = DEFAULT_TYPE_NAME_SKILL, showHiddenSkill = true } = options;
+  const { skillNameDisplay = ENUM_SKILL_NAME_DISPLAY.Full, showHiddenSkill = true } = options;
 
   return sortCategoriesByPosition(categories)
     .map((category) => {
@@ -167,10 +96,97 @@ export function formatCategories(
       return {
         ...category,
         skills,
-        skillsText: formatSkills(skills, mode),
+        skillsText: formatSkills(skills, skillNameDisplay),
       };
     })
     .filter((category) => category.skillsText.length > 0);
+}
+
+/**
+ * Formatea una habilidad y sus dependencias.
+ * Ej: 'C# (.NET 6 | .NET 8 (ASP.NET Core | EF Core))'
+ */
+export function formatSkill(
+  skill: iSkill,
+  skillNameDisplay: EnumSkillNameDisplay,
+): string {
+  const children = skill.children ?? [];
+  const name = formatSkillName(skill, skillNameDisplay);
+
+  if (!children.length) {
+    return name;
+  }
+
+  return `${name} (${children.map((child) => formatSkill(child, skillNameDisplay)).join(' | ')})`;
+}
+
+/**
+ * Formatea la experiencia de una habilidad en años, con hasta un decimal.
+ */
+export function formatSkillExperience(
+  monthsExperience: number,
+  enumTimeExperienceDisplay: EnumTimeExperienceDisplay,
+): string {
+  const years = monthsExperience / 12;
+  const formattedYears = years.toLocaleString('es-ES', { maximumFractionDigits: 1 });
+
+  if (enumTimeExperienceDisplay === ENUM_TIME_EXPERIENCE_DISPLAY.Title) {
+    const unit = years === 1 ? 'año' : 'años';
+    return `${formattedYears} ${unit} de experiencia`;
+  }
+
+  return formattedYears;
+}
+
+/**
+ * Prepara las habilidades para la vista: filtra las no visibles, las agrupa
+ * por categoría y formatea el texto de cada grupo según el modo indicado.
+ */
+export function formatSkillGroups(
+  skills: readonly iSkill[],
+  categories: readonly iCategory[],
+  options: iFormatSkillOptions = {},
+): iFormattedSkillGroup[] {
+  const { skillNameDisplay = ENUM_SKILL_NAME_DISPLAY.Full, showHiddenSkill = true } = options;
+  const visibleSkills = filterVisibleSkills(skills, showHiddenSkill);
+
+  return groupSkillsByCategory(visibleSkills, categories).map((group) => ({
+    category: group.category,
+    skills: group.skills,
+    skillsText: formatSkills(group.skills, skillNameDisplay),
+  }));
+}
+
+/**
+ * Define cómo se muestra el nombre de una habilidad:
+ * - `name`: solo el nombre.
+ * - `short`: solo el nombre corto (si no existe, usa el nombre).
+ * - `full`: nombre con el nombre corto entre paréntesis (si existe).
+ */
+export function formatSkillName(
+  skill: iSkill,
+  skillNameDisplay: EnumSkillNameDisplay,
+): string {
+  const shortName = skill.shortName?.trim();
+
+  switch (skillNameDisplay) {
+    case ENUM_SKILL_NAME_DISPLAY.Name:
+      return skill.name;
+    case ENUM_SKILL_NAME_DISPLAY.Short:
+      return shortName || skill.name;
+    case ENUM_SKILL_NAME_DISPLAY.Full:
+      return shortName ? `${skill.name} (${shortName})` : skill.name;
+  }
+}
+
+/**
+ * Formatea un listado de habilidades separándolas por coma.
+ */
+export function formatSkills(
+  skills: readonly iSkill[],
+  skillNameDisplay: EnumSkillNameDisplay,
+): string {
+  return skills.map((skill) => formatSkill(skill, skillNameDisplay)).join(', ');
 }
 
 /**
@@ -230,21 +246,16 @@ export function groupSkillsByCategory(
   return result;
 }
 
-/**
- * Prepara las habilidades para la vista: filtra las no visibles, las agrupa
- * por categoría y formatea el texto de cada grupo según el modo indicado.
- */
-export function formatSkillGroups(
-  skills: readonly iSkill[],
-  categories: readonly iCategory[],
-  options: iFormatSkillOptions = {},
-): iFormattedSkillGroup[] {
-  const { mode = DEFAULT_TYPE_NAME_SKILL, showHiddenSkill = true } = options;
-  const visibleSkills = filterVisibleSkills(skills, showHiddenSkill);
+function normalizeSkillName(name: string): string {
+  return name.trim().toLocaleLowerCase('es');
+}
 
-  return groupSkillsByCategory(visibleSkills, categories).map((group) => ({
-    category: group.category,
-    skills: group.skills,
-    skillsText: formatSkills(group.skills, mode),
-  }));
+/**
+ * Ordena las categorías por posición y, en caso de empate, por nombre.
+ * No muta el listado recibido.
+ */
+function sortCategoriesByPosition(categories: readonly iCategory[]): iCategory[] {
+  return [...categories].sort(
+    (a, b) => a.position - b.position || a.name.localeCompare(b.name, 'es'),
+  );
 }

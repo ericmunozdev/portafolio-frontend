@@ -1,7 +1,7 @@
 import { Component, input, linkedSignal } from '@angular/core';
-import { iCategory, iExperience, TypeNameSkill } from '@app/core/domain/cv.model';
+import { ENUM_SKILL_NAME_DISPLAY, type EnumSkillNameDisplay } from '@app/core/domain/cv.enum';
+import { iCategory, iExperience } from '@app/core/domain/cv.model';
 import { TechnologyList } from '@app/features/cv/components/technology-list/technology-list';
-import { DEFAULT_TYPE_NAME_SKILL } from '@app/features/cv/utils/skill.utils';
 
 interface iExperienceView extends iExperience {
   showExperiencie: boolean;
@@ -18,7 +18,7 @@ interface iExperienceView extends iExperience {
 export class Experience {
   experiences = input.required<iExperience[]>();
   categories = input<iCategory[]>([]);
-  typeNameSkill = input<TypeNameSkill>(DEFAULT_TYPE_NAME_SKILL);
+  enumSkillNameDisplay = input<EnumSkillNameDisplay>(ENUM_SKILL_NAME_DISPLAY.Full);
   showCategoryName = input<boolean>(true);
   showHiddenSkill = input<boolean>(true);
 

@@ -15,11 +15,7 @@
     }
 
     @if (cv()?.category?.length) {
-      <app-category
-        [categories]="cv()!.category"
-        typeNameSkill="short"
-        [showHiddenSkill]="false"
-      ></app-category>
+      <app-category [categories]="cv()!.category"></app-category>
     }
 
     @if (cv()?.education?.length) {
@@ -30,30 +26,15 @@
       <app-experience
         [experiences]="cv()!.experience"
         [categories]="cv()!.category"
-        typeNameSkill="short"
-        [showCategoryName]="true"
-        [showHiddenSkill]="true"
       ></app-experience>
     }
 
     @if (cv()?.project?.length) {
-      <app-project
-        [projects]="cv()!.project"
-        [categories]="cv()!.category"
-        typeNameSkill="short"
-        [showCategoryName]="false"
-        [showHiddenSkill]="false"
-      ></app-project>
+      <app-project [projects]="cv()!.project" [categories]="cv()!.category"></app-project>
     }
 
     @if (cv()?.learning?.length) {
-      <app-learning
-        [learnings]="cv()!.learning"
-        [categories]="cv()!.category"
-        typeNameSkill="full"
-        [showCategoryName]="false"
-        [showHiddenSkill]="true"
-      ></app-learning>
+      <app-learning [learnings]="cv()!.learning" [categories]="cv()!.category"></app-learning>
     }
 
     @if (cv()?.additional?.length) {

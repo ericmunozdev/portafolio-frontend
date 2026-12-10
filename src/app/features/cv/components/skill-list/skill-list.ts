@@ -1,8 +1,15 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, input } from '@angular/core';
-import { iSkill, TypeNameSkill } from '@app/core/domain/cv.model';
 import {
-  DEFAULT_TYPE_NAME_SKILL,
+  ENUM_SKILL_LIST_DISPLAY,
+  ENUM_SKILL_NAME_DISPLAY,
+  ENUM_TIME_EXPERIENCE_DISPLAY,
+  type EnumSkillListDisplay,
+  type EnumSkillNameDisplay,
+  type EnumTimeExperienceDisplay,
+} from '@app/core/domain/cv.enum';
+import { iSkill } from '@app/core/domain/cv.model';
+import {
   formatSkillExperience,
   formatSkillName,
 } from '@app/features/cv/utils/skill.utils';
@@ -15,15 +22,18 @@ import {
 })
 export class SkillList {
   skills = input.required<readonly iSkill[]>();
-  typeNameSkill = input<TypeNameSkill>(DEFAULT_TYPE_NAME_SKILL);
-  experienceDisplay = input<'title' | 'badge'>('title');
-  listType = input<'concatenado' | 'listado'>('concatenado');
+
+  enumSkillListDisplay = input<EnumSkillListDisplay>(ENUM_SKILL_LIST_DISPLAY.Concatenated);
+  enumSkillNameDisplay = input<EnumSkillNameDisplay>(ENUM_SKILL_NAME_DISPLAY.Full);
+  enumTimeExperienceDisplay = input<EnumTimeExperienceDisplay>(ENUM_TIME_EXPERIENCE_DISPLAY.Title);
+
+  protected readonly ENUM_TIME_EXPERIENCE_DISPLAY = ENUM_TIME_EXPERIENCE_DISPLAY;
 
   protected formatName(skill: iSkill): string {
-    return formatSkillName(skill, this.typeNameSkill());
+    return formatSkillName(skill, this.enumSkillNameDisplay());
   }
 
   protected formatExperience(monthsExperience: number): string {
-    return formatSkillExperience(monthsExperience, this.experienceDisplay());
+    return formatSkillExperience(monthsExperience, this.enumTimeExperienceDisplay());
   }
 }

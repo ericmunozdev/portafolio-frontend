@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core';
-import { iCategory, iProject, TypeNameSkill } from '@app/core/domain/cv.model';
+import { ENUM_SKILL_NAME_DISPLAY, type EnumSkillNameDisplay } from '@app/core/domain/cv.enum';
+import { iCategory, iProject } from '@app/core/domain/cv.model';
 import { TechnologyList } from '@app/features/cv/components/technology-list/technology-list';
-import { DEFAULT_TYPE_NAME_SKILL } from '@app/features/cv/utils/skill.utils';
 
 @Component({
   selector: 'app-project',
@@ -12,7 +12,7 @@ import { DEFAULT_TYPE_NAME_SKILL } from '@app/features/cv/utils/skill.utils';
 export class Project {
   projects = input.required<iProject[]>();
   categories = input<iCategory[]>([]);
-  typeNameSkill = input<TypeNameSkill>(DEFAULT_TYPE_NAME_SKILL);
+  enumSkillNameDisplay = input<EnumSkillNameDisplay>(ENUM_SKILL_NAME_DISPLAY.Full);
   showCategoryName = input<boolean>(true);
   showHiddenSkill = input<boolean>(true);
 }

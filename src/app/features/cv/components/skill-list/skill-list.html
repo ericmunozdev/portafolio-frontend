@@ -9,7 +9,7 @@
 }
 
 <ng-template #skillContent let-skill>
-  @if (experienceDisplay() === 'title') {
+  @if (enumTimeExperienceDisplay() === ENUM_TIME_EXPERIENCE_DISPLAY.Title) {
     <span [title]="formatExperience(skill.monthsExperience)">{{ formatName(skill) }}</span>
   } @else {
     <span>{{ formatName(skill) }}</span>
