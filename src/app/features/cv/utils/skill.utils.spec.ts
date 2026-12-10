@@ -1,6 +1,7 @@
 import {
   ENUM_SKILL_LIST_DISPLAY,
   ENUM_SKILL_NAME_DISPLAY,
+  ENUM_SKILL_VISIBLE_DISPLAY,
   ENUM_TIME_EXPERIENCE_DISPLAY,
 } from '@app/core/domain/cv.enum';
 import type { iSkill } from '@app/core/domain/cv.model';
@@ -32,6 +33,7 @@ function options(overrides: Partial<iSkillDisplayOptions> = {}): iSkillDisplayOp
   return {
     enumSkillListDisplay: ENUM_SKILL_LIST_DISPLAY.List,
     enumSkillNameDisplay: ENUM_SKILL_NAME_DISPLAY.Name,
+    enumSkillVisibleDisplay: ENUM_SKILL_VISIBLE_DISPLAY.Show,
     enumTimeExperienceDisplay: ENUM_TIME_EXPERIENCE_DISPLAY.None,
     ...overrides,
   };
@@ -124,6 +126,62 @@ describe('formatSkillsHtml', () => {
         '(Express <span class="skill-badge">0.5</span> | ' +
         'Nest <span class="skill-badge">1.0</span>)',
     );
+  });
+
+  it('muestra todas las habilidades cuando el modo de visibilidad es Show', () => {
+    const skills = [skill('Node', { children: [skill('Nest', { isVisible: false })] })];
+
+    expect(formatSkillsHtml(skills, options())).toBe(
+      '<li>Node</li><ul class="skill-list"><li>Nest</li></ul>',
+    );
+  });
+
+  it('omite las habilidades ocultas y sus descendientes en modo Hidden', () => {
+    const skills = [
+      skill('Node', {
+        children: [
+          skill('Express', { isVisible: false, children: [skill('Cors')] }),
+          skill('Nest'),
+        ],
+      }),
+      skill('Java', { isVisible: false }),
+    ];
+    const config = options({ enumSkillVisibleDisplay: ENUM_SKILL_VISIBLE_DISPLAY.Hidden });
+
+    expect(formatSkillsHtml(skills, config)).toBe(
+      '<li>Node</li><ul class="skill-list"><li>Nest</li></ul>',
+    );
+  });
+
+  it('omite las habilidades ocultas también en el concatenado', () => {
+    const skills = [
+      skill('Node', {
+        children: [skill('Express', { isVisible: false }), skill('Nest')],
+      }),
+      skill('Java', { isVisible: false }),
+    ];
+    const config = options({
+      enumSkillListDisplay: ENUM_SKILL_LIST_DISPLAY.Concatenated,
+      enumSkillVisibleDisplay: ENUM_SKILL_VISIBLE_DISPLAY.Hidden,
+    });
+
+    expect(formatSkillsHtml(skills, config)).toBe('Node (Nest)');
+  });
+
+  it('mantiene las habilidades sin isVisible definido en modo Hidden', () => {
+    const value = skill('Node', { isVisible: undefined });
+    const config = options({ enumSkillVisibleDisplay: ENUM_SKILL_VISIBLE_DISPLAY.Hidden });
+
+    expect(formatSkillsHtml([value], config)).toBe('<li>Node</li>');
+  });
+
+  it('no muta las habilidades al filtrar por visibilidad', () => {
+    const skills = [skill('Node', { children: [skill('Nest', { isVisible: false })] })];
+    const config = options({ enumSkillVisibleDisplay: ENUM_SKILL_VISIBLE_DISPLAY.Hidden });
+
+    formatSkillsHtml(skills, config);
+
+    expect(skills[0].children).toHaveLength(1);
   });
 
   it('procesa varios niveles de hijos y varias habilidades raíz', () => {

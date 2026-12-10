@@ -1,9 +1,11 @@
 import {
   ENUM_SKILL_LIST_DISPLAY,
   ENUM_SKILL_NAME_DISPLAY,
+  ENUM_SKILL_VISIBLE_DISPLAY,
   ENUM_TIME_EXPERIENCE_DISPLAY,
   type EnumSkillListDisplay,
   type EnumSkillNameDisplay,
+  type EnumSkillVisibleDisplay,
   type EnumTimeExperienceDisplay,
 } from '@app/core/domain/cv.enum';
 import { iSkill } from '@app/core/domain/cv.model';
@@ -11,6 +13,7 @@ import { iSkill } from '@app/core/domain/cv.model';
 export interface iSkillDisplayOptions {
   enumSkillListDisplay: EnumSkillListDisplay;
   enumSkillNameDisplay: EnumSkillNameDisplay;
+  enumSkillVisibleDisplay: EnumSkillVisibleDisplay;
   enumTimeExperienceDisplay: EnumTimeExperienceDisplay;
 }
 
@@ -35,11 +38,33 @@ export function formatSkillNameDisplay(
  * El listado usa `<li>` y `<ul>`; el concatenado usa comas y `|` para los hijos.
  */
 export function formatSkillsHtml(skills: readonly iSkill[], options: iSkillDisplayOptions): string {
+  const visibleSkills = filterByVisibility(skills, options.enumSkillVisibleDisplay);
+
   if (options.enumSkillListDisplay === ENUM_SKILL_LIST_DISPLAY.List) {
-    return skills.map((skill) => formatSkillListItem(skill, options)).join('');
+    return visibleSkills.map((skill) => formatSkillListItem(skill, options)).join('');
   }
 
-  return skills.map((skill) => formatSkillConcatenated(skill, options)).join(', ');
+  return visibleSkills.map((skill) => formatSkillConcatenated(skill, options)).join(', ');
+}
+
+/**
+ * Con `Show` devuelve todas las habilidades. Con `Hidden` omite las que
+ * tienen `isVisible: false`, incluidos sus descendientes.
+ */
+function filterByVisibility(
+  skills: readonly iSkill[],
+  skillVisibleDisplay: EnumSkillVisibleDisplay,
+): readonly iSkill[] {
+  if (skillVisibleDisplay !== ENUM_SKILL_VISIBLE_DISPLAY.Hidden) {
+    return skills;
+  }
+
+  return skills
+    .filter((skill) => skill.isVisible !== false)
+    .map((skill) => ({
+      ...skill,
+      children: [...filterByVisibility(skill.children ?? [], skillVisibleDisplay)],
+    }));
 }
 
 function formatSkillListItem(skill: iSkill, options: iSkillDisplayOptions): string {
