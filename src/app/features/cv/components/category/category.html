@@ -2,12 +2,13 @@
   <h3 class="my-5">Competencias Técnicas</h3>
   <ul class="category-grid">
     @for (category of categories(); track category.position + category.name) {
-      <li class="text-body">
+      <li>
         <article class="category-article">
           <h5>{{ category.name }}:</h5>
 
           <app-skill
             [skills]="category.skills"
+            [enumSkillVisibleDisplay]="enumSkillVisibleDisplay"
             [enumSkillListDisplay]="enumSkillListDisplay"
             [enumSkillNameDisplay]="enumSkillNameDisplay"
             [enumTimeExperienceDisplay]="enumTimeExperienceDisplay"

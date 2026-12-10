@@ -1,6 +1,12 @@
 <div class="my-5">
-  <p class="text-soft">
+  <p class="text-text-soft">
     <span class="underline decoration-solid">Tecnologías:</span>
-    <!--Mostrar listado de skills-->
+    @if (enumSkillListDisplay() === ENUM_SKILL_LIST_DISPLAY.Concatenated) {
+      &nbsp;<span [innerHTML]="skillsHtml()"></span>
+    }
   </p>
+
+  @if (enumSkillListDisplay() === ENUM_SKILL_LIST_DISPLAY.List) {
+    <ul class="" [innerHTML]="skillsHtml()"></ul>
+  }
 </div>

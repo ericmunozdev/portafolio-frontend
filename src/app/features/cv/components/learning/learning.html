@@ -2,12 +2,13 @@
   <h3 class="my-5">Aprendizaje Continuo</h3>
   <ul class="learning-grid">
     @for (learning of learnings(); track $index) {
-      <li class="text-body">
+      <li>
         <article class="learning-article">
           <h5 class="my-5">{{ learning.content }}</h5>
 
           <app-skill
             [skills]="learning.skills"
+            [enumSkillVisibleDisplay]="enumSkillVisibleDisplay"
             [enumSkillListDisplay]="enumSkillListDisplay"
             [enumSkillNameDisplay]="enumSkillNameDisplay"
             [enumTimeExperienceDisplay]="enumTimeExperienceDisplay"

@@ -2,12 +2,13 @@
   <h3 class="my-5">Proyectos Personales</h3>
   <ul class="project-grid">
     @for (project of projects(); track $index) {
-      <li class="text-body">
+      <li>
         <article class="project-article">
           <h5 class="mb-5">{{ project.content }}</h5>
 
           <app-skill
             [skills]="project.skills"
+            [enumSkillVisibleDisplay]="enumSkillVisibleDisplay"
             [enumSkillListDisplay]="enumSkillListDisplay"
             [enumSkillNameDisplay]="enumSkillNameDisplay"
             [enumTimeExperienceDisplay]="enumTimeExperienceDisplay"

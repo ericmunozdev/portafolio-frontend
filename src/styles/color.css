@@ -1,10 +1,16 @@
 @theme {
   --color-text: var(--color-gray-700);
   --color-text-soft: var(--color-gray-500);
+
   --color-border: var(--color-gray-300);
   --color-border-card: var(--color-stone-300);
+
   --color-link: var(--color-blue-500);
   --color-link-hover: var(--color-blue-700);
+
   --color-accent: var(--color-orange-500);
   --color-accent-hover: var(--color-orange-700);
+
+  --color-badge-bg: var(--color-indigo-100);
+  --color-badge-text: var(--color-indigo-500);
 }

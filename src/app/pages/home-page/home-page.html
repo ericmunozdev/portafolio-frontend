@@ -1,9 +1,9 @@
 <main>
   <div class="component-container">
     @if (isLoading()) {
-      <p class="text-body" role="status">Cargando información...</p>
+      <p role="status">Cargando información...</p>
     } @else if (error()) {
-      <p class="text-body text-red-600" role="alert">{{ error() }}</p>
+      <p class="text-red-600" role="alert">{{ error() }}</p>
     }
 
     @if (cv()?.profile) {

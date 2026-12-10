@@ -1,5 +1,6 @@
 import { Component, input } from '@angular/core';
 import {
+  ENUM_SKILL_VISIBLE_DISPLAY,
   ENUM_SKILL_LIST_DISPLAY,
   ENUM_SKILL_NAME_DISPLAY,
   ENUM_TIME_EXPERIENCE_DISPLAY,
@@ -17,7 +18,8 @@ export class Learning {
   learnings = input.required<iLearning[]>();
   categories = input.required<iCategory[]>();
 
-  protected readonly enumSkillListDisplay = ENUM_SKILL_LIST_DISPLAY.List;
+  protected readonly enumSkillVisibleDisplay = ENUM_SKILL_VISIBLE_DISPLAY.Show;
+  protected readonly enumSkillListDisplay = ENUM_SKILL_LIST_DISPLAY.Concatenated;
   protected readonly enumSkillNameDisplay = ENUM_SKILL_NAME_DISPLAY.Full;
-  protected readonly enumTimeExperienceDisplay = ENUM_TIME_EXPERIENCE_DISPLAY.Title;
+  protected readonly enumTimeExperienceDisplay = ENUM_TIME_EXPERIENCE_DISPLAY.None;
 }

@@ -1,5 +1,5 @@
 /**
- * Cómo se muestra el nombre de una habilidad.
+ *
  */
 export const ENUM_SKILL_NAME_DISPLAY = {
   Name: 'name',
@@ -10,7 +10,7 @@ export const ENUM_SKILL_NAME_DISPLAY = {
 export type EnumSkillNameDisplay = (typeof ENUM_SKILL_NAME_DISPLAY)[keyof typeof ENUM_SKILL_NAME_DISPLAY];
 
 /**
- * Cómo se muestra el tiempo de experiencia de una habilidad.
+ *
  */
 export const ENUM_TIME_EXPERIENCE_DISPLAY = {
   Title: 'title',
@@ -21,7 +21,7 @@ export const ENUM_TIME_EXPERIENCE_DISPLAY = {
 export type EnumTimeExperienceDisplay = (typeof ENUM_TIME_EXPERIENCE_DISPLAY)[keyof typeof ENUM_TIME_EXPERIENCE_DISPLAY];
 
 /**
- * Cómo se listan las habilidades.
+ *
  */
 export const ENUM_SKILL_LIST_DISPLAY = {
   List: 'listado',
@@ -29,3 +29,13 @@ export const ENUM_SKILL_LIST_DISPLAY = {
 } as const;
 
 export type EnumSkillListDisplay = (typeof ENUM_SKILL_LIST_DISPLAY)[keyof typeof ENUM_SKILL_LIST_DISPLAY];
+
+/**
+ *
+ */
+export const ENUM_SKILL_VISIBLE_DISPLAY = {
+  Show: 'show',
+  Hidden: 'hidden',
+} as const;
+
+export type EnumSkillVisibleDisplay = (typeof ENUM_SKILL_VISIBLE_DISPLAY)[keyof typeof ENUM_SKILL_VISIBLE_DISPLAY];

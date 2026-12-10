@@ -2,29 +2,26 @@
   <h3 class="my-5">Experiencia Profesional</h3>
   <ul>
     @for (experience of localExperiences(); track experience.company + experience.startDate) {
-      <li class="text-body my-5">
+      <li class="my-5">
         <article class="experience-article">
           <div [class]="experience.showExperiencie ? 'experience-grid-collapse' : 'experience-grid-extended'">
             @if (experience.showExperiencie) {
               <div>
-                <span class="block md:inline font-semibold md:text-base">{{
-                  experience.company
-                }}</span>
+                <span class="block md:inline font-semibold md:text-base">{{experience.company }}</span>
 
-                <span class="block md:inline text-soft">
+                <span class="block md:inline text-text-soft">
                   <span class="hidden md:inline"> - </span>{{ experience.role }}
                 </span>
 
-                <span class="block md:inline text-soft">
-                  <span class="hidden md:inline"> (</span>{{ experience.startDate }} -
-                  {{ experience.endDate }}<span class="hidden md:inline">)</span>
+                <span class="block md:inline text-text-soft">
+                  <span class="hidden md:inline"> (</span>{{ experience.startDate }} - {{ experience.endDate }}<span class="hidden md:inline">)</span>
                 </span>
               </div>
             } @else {
               <div>
-                <p class="text-base font-semibold">{{ experience.company }}</p>
-                <p class="text-sm font-semibold">{{ experience.role }}</p>
-                <p class="text-soft">{{ experience.startDate }} - {{ experience.endDate }}</p>
+                <p class="font-semibold md:text-base">{{ experience.company }}</p>
+                <p class="font-semibold md:text-base">{{ experience.role }}</p>
+                <p class="text-text-soft">{{ experience.startDate }} - {{ experience.endDate }}</p>
               </div>
               <p class="md:border-l border-border md:pl-5 md:col-span-2">
                 {{ experience.responsibility }}
@@ -35,6 +32,7 @@
           @if (experience.showTechnologies) {
             <app-skill
               [skills]="experience.skills"
+              [enumSkillVisibleDisplay]="enumSkillVisibleDisplay"
               [enumSkillListDisplay]="enumSkillListDisplay"
               [enumSkillNameDisplay]="enumSkillNameDisplay"
               [enumTimeExperienceDisplay]="enumTimeExperienceDisplay"

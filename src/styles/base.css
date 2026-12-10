@@ -1,6 +1,6 @@
 @layer base {
   body {
-    @apply bg-linear-to-b from-gray-100 to-gray-200 text-text antialiased;
+    @apply bg-linear-to-b from-gray-100 to-gray-200 text-text text-sm antialiased leading-relaxed;
   }
 
   main {

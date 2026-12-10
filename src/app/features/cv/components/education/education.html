@@ -2,7 +2,7 @@
   <h3 class="my-5">Formación Académica</h3>
   <ul>
     @for (education of educations(); track $index) {
-      <li class="text-body">
+      <li>
         {{ education.title }} - {{ education.institution }}@if (education.graduationYear !== null) { ({{ education.graduationYear }}) }
       </li>
     }

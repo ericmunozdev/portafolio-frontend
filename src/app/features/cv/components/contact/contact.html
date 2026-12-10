@@ -1,7 +1,7 @@
 <div class="my-5">
   <ul>
     @for (contact of sortedContacts(); track contact.typeName + contact.value) {
-      <li class="text-body">
+      <li>
         {{ contact.displayName }}:
 
         <a

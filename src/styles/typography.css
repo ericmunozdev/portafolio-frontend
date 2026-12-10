@@ -25,11 +25,5 @@
 }
 
 @layer components {
-  .text-body {
-    @apply text-sm leading-relaxed;
-  }
 
-  .text-soft {
-    @apply text-sm text-text-soft leading-relaxed;
-  }
 }

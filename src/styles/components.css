@@ -32,11 +32,10 @@
   .learning-article {
     @apply flex flex-col h-full p-5 shadow-sm hover:shadow-md border border-border-card rounded-xl transition-all duration-300 ease-in-out hover:-translate-y-1;
   }
-
-
-
-
-  .badge-skill {
-    @apply ml-1 inline-flex items-center rounded-full bg-indigo-100 px-2 py-0.5 text-xs font-medium whitespace-nowrap text-indigo-700;
+  .skill-list {
+    @apply list-disc list-inside text-text-soft space-y-1 mt-1;
+  }
+  .skill-badge {
+    @apply ml-1 inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap bg-badge-bg text-badge-text;
   }
 }
