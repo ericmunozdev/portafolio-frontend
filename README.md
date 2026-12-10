@@ -22,7 +22,7 @@ El objetivo del proyecto es servir como frontend del portafolio personal y, al m
 - Componentes standalone independientes por sección, sin `NgModules`.
 - Habilidades organizadas por categoría y con jerarquía padre/hijo ilimitada.
 - Filtrado por visibilidad (`isVisible`), agrupación por categoría y etiqueta de categoría opcional (`showCategoryName`).
-- Formateo recursivo de habilidades anidadas y del nombre corto (`TypeNameSkill`), por ejemplo `C# (.NET 6 | .NET 8 (ASP.NET Core | EF Core))`.
+- Formateo recursivo de habilidades anidadas y del nombre corto (`EnumSkillNameDisplay`), por ejemplo `C# (.NET 6 | .NET 8 (ASP.NET Core | EF Core))`.
 - Contactos con enlaces `tel:`, `mailto:`, `url` y `whatsapp`, ordenados por posición.
 - Diseño responsive con Tailwind CSS y carga diferida de la página principal.
 - Pruebas unitarias con repositorio en memoria y utilidades puras, sin mockear `HttpClient`.
@@ -179,7 +179,7 @@ Las interfaces viven en `src/app/core/domain/cv.model.ts`; `iCV` agrega las ocho
 | `learning`        | `Learning`        | Aprendizajes y habilidades asociadas.                            |
 | `additional`      | `Additional`      | Información complementaria (idioma, modalidad, ubicación, etc.). |
 
-El JSON local replica el contrato de la API REST del repositorio `portafolio-backend`, de modo que ambos adaptadores devuelven el mismo tipo `iCV`. Las habilidades pueden tener hijos de forma recursiva; `iSkill` admite `shortName` e `isVisible`, y el tipo compartido `TypeNameSkill` (`name`, `short`, `full`) controla cómo se muestra el nombre. `src/app/features/cv/utils/skill.utils.ts` concentra el filtrado por visibilidad, la agrupación por categoría y el formateo recursivo.
+El JSON local replica el contrato de la API REST del repositorio `portafolio-backend`, de modo que ambos adaptadores devuelven el mismo tipo `iCV`. Las habilidades pueden tener hijos de forma recursiva; `iSkill` admite `shortName` e `isVisible`, y el tipo compartido `EnumSkillNameDisplay` (`name`, `short`, `full`) controla cómo se muestra el nombre. `src/app/features/cv/utils/skill.utils.ts` concentra el filtrado por visibilidad, la agrupación por categoría y el formateo recursivo.
 
 ---
 
@@ -209,7 +209,7 @@ El JSON local replica el contrato de la API REST del repositorio `portafolio-bac
 | **SRP** | `skill.utils.ts` solo transforma datos y los componentes solo gestionan estado y plantilla; cada función resuelve una tarea. |
 | **OCP** | Un nuevo modo de nombre o una nueva forma de agrupar se resuelve en las utilidades, sin tocar los componentes. |
 | **DIP** | `CVService` depende del puerto `CVRepository`; el adaptador concreto se inyecta desde `app.config.ts`. |
-| **DRY** | Un único punto de filtrado/agrupación/formateo (`skill.utils.ts`) y una única definición de `TypeNameSkill` en el dominio. |
+| **DRY** | Un único punto de filtrado/agrupación/formateo (`skill.utils.ts`) y una única definición de `EnumSkillNameDisplay` en el dominio. |
 | **KISS** | No se añaden servicios ni jerarquías de clases para transformaciones puras: funciones + `computed` cubren la necesidad. |
 
 ---
