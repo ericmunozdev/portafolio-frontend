@@ -1,27 +1,56 @@
 <div class="my-5">
   <h3 class="my-5">Experiencia Profesional</h3>
   <ul>
-    @for (experience of experiences(); track experience.company + experience.startDate) {
+    @for (experience of localExperiences(); track experience.company + experience.startDate) {
       <li class="text-body my-5">
-        <article
-          class="rounded-xl border border-border-card bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
-        >
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div>
-              <h4 class="my-2">{{ experience.company }}</h4>
-              <h5 class="my-2">{{ experience.role }}</h5>
-              <h6 class="my-0">{{ experience.startDate }} - {{ experience.endDate }}</h6>
-            </div>
-            <p class="md:border-l border-border md:pl-5 md:col-span-2">{{ experience.responsibility }}</p>
+        <article class="experience-article">
+          <div [class]="experience.showExperiencie ? 'experience-grid-collapse' : 'experience-grid-extended'">
+            @if (experience.showExperiencie) {
+              <div>
+                <span class="block md:inline font-semibold md:text-base">{{ experience.company }}</span>
+
+                <span class="block md:inline text-soft">
+                  <span class="hidden md:inline"> - </span>{{ experience.role }}
+                </span>
+
+                <span class="block md:inline text-soft">
+                  <span class="hidden md:inline"> (</span>{{ experience.startDate }} - {{ experience.endDate }}<span class="hidden md:inline">)</span>
+                </span>
+              </div>
+            } @else {
+              <div>
+                <p class="text-base font-semibold">{{ experience.company }}</p>
+                <p class="text-sm font-semibold">{{ experience.role }}</p>
+                <p class="text-soft">{{ experience.startDate }} - {{ experience.endDate }}</p>
+              </div>
+              <p class="md:border-l border-border md:pl-5 md:col-span-2">
+                {{ experience.responsibility }}
+              </p>
+            }
           </div>
 
-          <app-technology-list
-            [skills]="experience.skills"
-            [categories]="categories()"
-            [typeNameSkill]="typeNameSkill()"
-            [showHiddenSkill]="showHiddenSkill()"
-            [showCategoryName]="showCategoryName()"
-          ></app-technology-list>
+          @if (experience.showTechnologies) {
+            <app-technology-list
+              class="mt-auto block"
+              [skills]="experience.skills"
+              [categories]="categories()"
+              [typeNameSkill]="typeNameSkill()"
+              [showHiddenSkill]="showHiddenSkill()"
+              [showCategoryName]="showCategoryName()"
+            ></app-technology-list>
+          }
+
+          <div class="flex justify-end gap-2.5" [class.mt-5]="!experience.showTechnologies">
+            @if (experience.isCollapse) {
+              <button type="button" class="link-text" (click)="toggleExperience(experience)">
+                {{ experience.showExperiencie ? 'Ver experiencia' : 'Ocultar experiencia' }}
+              </button>
+            }
+
+            <button type="button" class="link-text" (click)="toggleTechnologies(experience)">
+              {{ experience.showTechnologies ? 'Ocultar tecnologías' : 'Ver tecnologías' }}
+            </button>
+          </div>
         </article>
       </li>
     }
