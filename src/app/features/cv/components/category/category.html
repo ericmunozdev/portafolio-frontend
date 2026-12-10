@@ -1,17 +1,17 @@
 <div class="my-5">
   <h3 class="my-5">Competencias Técnicas</h3>
   <ul class="category-grid">
-    @for (category of formattedCategories(); track category.position + category.name) {
+    @for (category of categories(); track category.position + category.name) {
       <li class="text-body">
         <article class="category-article">
           <h5>{{ category.name }}:</h5>
 
-          <app-skill-list
+          <app-skill
             [skills]="category.skills"
+            [enumSkillListDisplay]="enumSkillListDisplay"
             [enumSkillNameDisplay]="enumSkillNameDisplay"
             [enumTimeExperienceDisplay]="enumTimeExperienceDisplay"
-            [enumSkillListDisplay]="enumSkillListDisplay"
-          ></app-skill-list>
+          ></app-skill>
         </article>
       </li>
     }

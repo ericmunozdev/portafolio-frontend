@@ -7,14 +7,17 @@
           <div [class]="experience.showExperiencie ? 'experience-grid-collapse' : 'experience-grid-extended'">
             @if (experience.showExperiencie) {
               <div>
-                <span class="block md:inline font-semibold md:text-base">{{ experience.company }}</span>
+                <span class="block md:inline font-semibold md:text-base">{{
+                  experience.company
+                }}</span>
 
                 <span class="block md:inline text-soft">
                   <span class="hidden md:inline"> - </span>{{ experience.role }}
                 </span>
 
                 <span class="block md:inline text-soft">
-                  <span class="hidden md:inline"> (</span>{{ experience.startDate }} - {{ experience.endDate }}<span class="hidden md:inline">)</span>
+                  <span class="hidden md:inline"> (</span>{{ experience.startDate }} -
+                  {{ experience.endDate }}<span class="hidden md:inline">)</span>
                 </span>
               </div>
             } @else {
@@ -30,14 +33,12 @@
           </div>
 
           @if (experience.showTechnologies) {
-            <app-technology-list
-              class="mt-auto block"
+            <app-skill
               [skills]="experience.skills"
-              [categories]="categories()"
-              [enumSkillNameDisplay]="enumSkillNameDisplay()"
-              [showHiddenSkill]="showHiddenSkill()"
-              [showCategoryName]="showCategoryName()"
-            ></app-technology-list>
+              [enumSkillListDisplay]="enumSkillListDisplay"
+              [enumSkillNameDisplay]="enumSkillNameDisplay"
+              [enumTimeExperienceDisplay]="enumTimeExperienceDisplay"
+            ></app-skill>
           }
 
           <div class="flex justify-end gap-2.5" [class.mt-5]="!experience.showTechnologies">

@@ -1,7 +1,11 @@
 import { Component, input, linkedSignal } from '@angular/core';
-import { ENUM_SKILL_NAME_DISPLAY, type EnumSkillNameDisplay } from '@app/core/domain/cv.enum';
+import {
+  ENUM_SKILL_LIST_DISPLAY,
+  ENUM_SKILL_NAME_DISPLAY,
+  ENUM_TIME_EXPERIENCE_DISPLAY,
+} from '@app/core/domain/cv.enum';
 import { iCategory, iExperience } from '@app/core/domain/cv.model';
-import { TechnologyList } from '@app/features/cv/components/technology-list/technology-list';
+import { Skill } from '@app/features/cv/components/skill/skill';
 
 interface iExperienceView extends iExperience {
   showExperiencie: boolean;
@@ -10,17 +14,17 @@ interface iExperienceView extends iExperience {
 
 @Component({
   selector: 'app-experience',
-  imports: [TechnologyList],
+  imports: [Skill],
   templateUrl: './experience.html',
   styleUrl: './experience.css',
 })
-
 export class Experience {
   experiences = input.required<iExperience[]>();
-  categories = input<iCategory[]>([]);
-  enumSkillNameDisplay = input<EnumSkillNameDisplay>(ENUM_SKILL_NAME_DISPLAY.Full);
-  showCategoryName = input<boolean>(true);
-  showHiddenSkill = input<boolean>(true);
+  categories = input.required<iCategory[]>();
+
+  protected readonly enumSkillListDisplay = ENUM_SKILL_LIST_DISPLAY.List;
+  protected readonly enumSkillNameDisplay = ENUM_SKILL_NAME_DISPLAY.Full;
+  protected readonly enumTimeExperienceDisplay = ENUM_TIME_EXPERIENCE_DISPLAY.Title;
 
   localExperiences = linkedSignal<iExperienceView[]>(() =>
     this.experiences().map((experience) => ({

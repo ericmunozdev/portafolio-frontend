@@ -6,14 +6,12 @@
         <article class="project-article">
           <h5 class="mb-5">{{ project.content }}</h5>
 
-          <app-technology-list
-            class="mt-auto block"
+          <app-skill
             [skills]="project.skills"
-            [categories]="categories()"
-            [enumSkillNameDisplay]="enumSkillNameDisplay()"
-            [showHiddenSkill]="showHiddenSkill()"
-            [showCategoryName]="showCategoryName()"
-          ></app-technology-list>
+            [enumSkillListDisplay]="enumSkillListDisplay"
+            [enumSkillNameDisplay]="enumSkillNameDisplay"
+            [enumTimeExperienceDisplay]="enumTimeExperienceDisplay"
+          ></app-skill>
         </article>
       </li>
     }
