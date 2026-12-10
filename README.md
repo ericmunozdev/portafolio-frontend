@@ -21,8 +21,8 @@ El objetivo del proyecto es servir como frontend del portafolio personal y, al m
 - Estado reactivo con `signal`: `cv`, `isLoading` y `error`.
 - Componentes standalone independientes por sección, sin `NgModules`.
 - Habilidades organizadas por categoría y con jerarquía padre/hijo ilimitada.
-- Filtrado por visibilidad (`isVisible`), agrupación por categoría y etiqueta de categoría opcional (`showCategoryName`).
-- Formateo recursivo de habilidades anidadas y del nombre corto (`EnumSkillNameDisplay`), por ejemplo `C# (.NET 6 | .NET 8 (ASP.NET Core | EF Core))`.
+- Filtrado de habilidades por visibilidad mediante `EnumSkillVisibleDisplay`: `show` muestra todas y `hidden` omite las que tienen `isVisible: false`.
+- Formateo recursivo en modo listado o concatenado (`EnumSkillListDisplay`), con nombre corto/completo (`EnumSkillNameDisplay`) y experiencia como título, badge o sin mostrar (`EnumTimeExperienceDisplay`), por ejemplo `C# (.NET 6 | .NET 8 (ASP.NET Core | EF Core))`.
 - Contactos con enlaces `tel:`, `mailto:`, `url` y `whatsapp`, ordenados por posición.
 - Diseño responsive con Tailwind CSS y carga diferida de la página principal.
 - Pruebas unitarias con repositorio en memoria y utilidades puras, sin mockear `HttpClient`.
@@ -113,8 +113,8 @@ portafolio-frontend/
 │   │   │   ├── runtime-config.ts
 │   │   │   └── cv.provider.ts
 │   │   ├── features/cv/
-│   │   │   ├── components/                  # una carpeta por sección del CV
-│   │   │   └── utils/skill.utils.ts         # filtrado, agrupación y formato de skills
+│   │   │   ├── components/                  # componentes por sección y Skill compartido
+│   │   │   └── utils/skill.utils.ts         # filtrado y formateo HTML de skills
 │   │   ├── pages/home-page/
 │   │   ├── app.config.ts
 │   │   ├── app.routes.ts
@@ -179,7 +179,7 @@ Las interfaces viven en `src/app/core/domain/cv.model.ts`; `iCV` agrega las ocho
 | `learning`        | `Learning`        | Aprendizajes y habilidades asociadas.                            |
 | `additional`      | `Additional`      | Información complementaria (idioma, modalidad, ubicación, etc.). |
 
-El JSON local replica el contrato de la API REST del repositorio `portafolio-backend`, de modo que ambos adaptadores devuelven el mismo tipo `iCV`. Las habilidades pueden tener hijos de forma recursiva; `iSkill` admite `shortName` e `isVisible`, y el tipo compartido `EnumSkillNameDisplay` (`name`, `short`, `full`) controla cómo se muestra el nombre. `src/app/features/cv/utils/skill.utils.ts` concentra el filtrado por visibilidad, la agrupación por categoría y el formateo recursivo.
+El JSON local replica el contrato de la API REST del repositorio `portafolio-backend`, de modo que ambos adaptadores devuelven el mismo tipo `iCV`. Las habilidades pueden tener hijos de forma recursiva; `iSkill` admite `shortName` e `isVisible`, y los enums compartidos `EnumSkillNameDisplay`, `EnumSkillListDisplay`, `EnumSkillVisibleDisplay` y `EnumTimeExperienceDisplay` controlan su presentación. `src/app/features/cv/utils/skill.utils.ts` concentra el filtrado por visibilidad y el formateo recursivo a HTML, que el componente `Skill` inserta en la vista.
 
 ---
 
@@ -192,10 +192,10 @@ El JSON local replica el contrato de la API REST del repositorio `portafolio-bac
 - **Sin fallback implícito:** el modo elegido es exclusivo; si falla, el error se muestra y se registra, en lugar de cambiar de origen silenciosamente.
 - **Configuración validada:** `config.json` se valida antes de bootstrap; una fuente desconocida o una `apiUrl` faltante se reportan como error.
 - **Contrato tipado:** las interfaces reflejan el JSON y el contrato de la API, lo que detecta errores en tiempo de compilación.
-- **Utilidades puras:** `skill.utils.ts` no depende de Angular; filtra, agrupa y formatea habilidades con funciones pequeñas y testeables.
-- **Inmutabilidad:** las utilidades reciben `readonly` y copian antes de ordenar o filtrar, sin mutar los datos de entrada.
-- **Una sola responsabilidad:** los componentes solo orquestan con `computed`; `technology-list` es el único punto que prepara las skills de experiencia, proyecto y aprendizaje.
-- **DRY:** `formatSkills` reutiliza `formatSkill` para el formateo recursivo y `Category` comparte las mismas utilidades que `technology-list`.
+- **Utilidades puras:** `skill.utils.ts` no depende de Angular; filtra y formatea habilidades con funciones pequeñas y testeables.
+- **Inmutabilidad:** las utilidades reciben `readonly` y copian antes de filtrar, sin mutar los datos de entrada.
+- **Una sola responsabilidad:** los componentes solo orquestan con `computed`; `Skill` delega el filtrado y el formato HTML en `skill.utils.ts`.
+- **DRY:** `formatSkillsHtml` reutiliza `formatSkillNameDisplay` para los nombres y un único formateador de experiencia; `Category`, `Experience`, `Project` y `Learning` comparten el componente `Skill`.
 - **Testabilidad:** `CVInMemoryRepository` permite probar el servicio de aplicación sin `HttpClient`.
 - **Signals:** el estado (`cv`, `isLoading`, `error`) se expone como señales de solo lectura.
 - **Privacidad por defecto:** `cv.json` y `profile.png` no se versionan por contener datos personales; los tests usan un fixture anonimizado.
@@ -207,9 +207,9 @@ El JSON local replica el contrato de la API REST del repositorio `portafolio-bac
 | Principio | Aplicación en el proyecto |
 | --------- | ------------------------- |
 | **SRP** | `skill.utils.ts` solo transforma datos y los componentes solo gestionan estado y plantilla; cada función resuelve una tarea. |
-| **OCP** | Un nuevo modo de nombre o una nueva forma de agrupar se resuelve en las utilidades, sin tocar los componentes. |
+| **OCP** | Un nuevo modo de listado, nombre, visibilidad o experiencia se resuelve en las utilidades, sin tocar los componentes. |
 | **DIP** | `CVService` depende del puerto `CVRepository`; el adaptador concreto se inyecta desde `app.config.ts`. |
-| **DRY** | Un único punto de filtrado/agrupación/formateo (`skill.utils.ts`) y una única definición de `EnumSkillNameDisplay` en el dominio. |
+| **DRY** | Un único punto de filtrado/formateo (`skill.utils.ts`) y enums de presentación centralizados (`cv.enum.ts`). |
 | **KISS** | No se añaden servicios ni jerarquías de clases para transformaciones puras: funciones + `computed` cubren la necesidad. |
 
 ---
@@ -269,7 +269,7 @@ npm test -- --watch=false
 | `cv.service.spec.ts` | Estado `cv` / `isLoading` / `error`, mensaje genérico y log ante fallos. |
 | `cv.provider.spec.ts` | Selección del adaptador y propagación de errores de configuración. |
 | `runtime-config.spec.ts` | Validación de `config.json` y de `apiUrl` en modo `api`. |
-| `skill.utils.spec.ts` | Formateo recursivo, filtrado por visibilidad, agrupación y orden por categoría. |
+| `skill.utils.spec.ts` | Formateo HTML en listado/concatenado, modos de nombre, experiencia y filtrado por visibilidad. |
 
 ---
 
@@ -307,12 +307,14 @@ Consideraciones:
 - [x] Selección de fuente en runtime mediante `config.json`.
 - [x] Errores de carga visibles con log detallado en consola.
 - [x] Componentes standalone con signals.
-- [x] Habilidades jerárquicas con formato recursivo.
+- [x] Habilidades jerárquicas con formato HTML en modo listado o concatenado.
+- [x] Filtrado de habilidades por visibilidad (`show`/`hidden`).
+- [x] Experiencia de habilidades como título, badge o sin mostrar.
 - [x] Contactos con enlaces según su tipo.
 - [x] Diseño responsive con Tailwind CSS.
 - [x] Carga diferida de la página principal.
 - [x] Cabeceras de seguridad para hosting estático.
 - [x] Pruebas unitarias con repositorio en memoria.
 - [x] Consumo de la API REST del backend (endpoint configurado en `config.json`).
-- [ ] Expandir/colapsar experiencias.
+- [x] Expandir/colapsar experiencias.
 - [ ] Iconos para contactos y habilidades.
