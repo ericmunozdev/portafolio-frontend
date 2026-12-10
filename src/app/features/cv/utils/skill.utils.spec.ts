@@ -24,10 +24,10 @@ function category(name: string, position: number, skills: iSkill[]): iCategory {
 }
 
 describe('formatSkills', () => {
-  it('separa las skills por coma y usa el modo full por defecto', () => {
+  it('separa las skills por coma en modo full', () => {
     const skills = [skill('Domain Driven Design', { shortName: 'DDD' }), skill('C#')];
 
-    expect(formatSkills(skills)).toBe('Domain Driven Design (DDD), C#');
+    expect(formatSkills(skills, 'full')).toBe('Domain Driven Design (DDD), C#');
   });
 
   it('permite mostrar el name, el short o ambos', () => {
@@ -39,7 +39,7 @@ describe('formatSkills', () => {
   });
 
   it('ignora un shortName vacío', () => {
-    expect(formatSkills([skill('C#', { shortName: '   ' })])).toBe('C#');
+    expect(formatSkills([skill('C#', { shortName: '   ' })], 'full')).toBe('C#');
   });
 
   it('formatea los hijos de forma recursiva', () => {
@@ -141,7 +141,7 @@ describe('formatCategories', () => {
       category('Vacía', 0, []),
     ];
 
-    const result = formatCategories(categories, { mode: 'name' });
+    const result = formatCategories(categories, { skillNameDisplay: 'name' });
 
     expect(result.map((item) => item.name)).toEqual(['Alfa', 'Beta', 'Zeta']);
     expect(result.map((item) => item.skillsText)).toEqual([
@@ -252,7 +252,7 @@ describe('formatSkillGroups', () => {
   it('filtra ocultas, agrupa y formatea el texto de cada categoría', () => {
     expect(
       formatSkillGroups(skills, categories, {
-        mode: 'name',
+        skillNameDisplay: 'name',
         showHiddenSkill: false,
       }),
     ).toEqual([
@@ -268,7 +268,7 @@ describe('formatSkillGroups', () => {
   it('incluye las skills ocultas cuando showHiddenSkill es true', () => {
     expect(
       formatSkillGroups(skills, categories, {
-        mode: 'name',
+        skillNameDisplay: 'name',
         showHiddenSkill: true,
       }),
     ).toEqual([
