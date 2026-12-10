@@ -4,23 +4,30 @@
     @for (experience of localExperiences(); track experience.company + experience.startDate) {
       <li class="my-5">
         <article class="experience-article">
-          <div [class]="experience.showExperiencie ? 'experience-grid-collapse' : 'experience-grid-extended'">
+          <div
+            [class]="
+              experience.showExperiencie ? 'experience-grid-collapse' : 'experience-grid-extended'
+            "
+          >
             @if (experience.showExperiencie) {
               <div>
-                <span class="block md:inline font-semibold md:text-base">{{experience.company }}</span>
+                <span class="block md:inline font-semibold md:text-base">{{
+                  experience.company
+                }}</span>
 
                 <span class="block md:inline text-text-soft">
                   <span class="hidden md:inline"> - </span>{{ experience.role }}
                 </span>
 
                 <span class="block md:inline text-text-soft">
-                  <span class="hidden md:inline"> (</span>{{ experience.startDate }} - {{ experience.endDate }}<span class="hidden md:inline">)</span>
+                  <span class="hidden md:inline"> (</span>{{ experience.startDate }} -
+                  {{ experience.endDate }}<span class="hidden md:inline">)</span>
                 </span>
               </div>
             } @else {
               <div>
                 <p class="font-semibold md:text-base">{{ experience.company }}</p>
-                <p class="font-semibold md:text-base">{{ experience.role }}</p>
+                <p class="text-text-soft">{{ experience.role }}</p>
                 <p class="text-text-soft">{{ experience.startDate }} - {{ experience.endDate }}</p>
               </div>
               <p class="md:border-l border-border md:pl-5 md:col-span-2">
@@ -32,9 +39,9 @@
           @if (experience.showTechnologies) {
             <app-skill
               [skills]="experience.skills"
-              [enumSkillVisibleDisplay]="enumSkillVisibleDisplay"
               [enumSkillListDisplay]="enumSkillListDisplay"
               [enumSkillNameDisplay]="enumSkillNameDisplay"
+              [enumSkillVisibleDisplay]="enumSkillVisibleDisplay"
               [enumTimeExperienceDisplay]="enumTimeExperienceDisplay"
             ></app-skill>
           }

@@ -1,8 +1,8 @@
 import { Component, input } from '@angular/core';
 import {
-  ENUM_SKILL_VISIBLE_DISPLAY,
   ENUM_SKILL_LIST_DISPLAY,
   ENUM_SKILL_NAME_DISPLAY,
+  ENUM_SKILL_VISIBLE_DISPLAY,
   ENUM_TIME_EXPERIENCE_DISPLAY,
 } from '@app/core/domain/cv.enum';
 import { iCategory } from '@app/core/domain/cv.model';
@@ -17,8 +17,8 @@ import { Skill } from '../skill/skill';
 export class Category {
   categories = input.required<iCategory[]>();
 
-  protected readonly enumSkillVisibleDisplay = ENUM_SKILL_VISIBLE_DISPLAY.Hidden;
   protected readonly enumSkillListDisplay = ENUM_SKILL_LIST_DISPLAY.List;
   protected readonly enumSkillNameDisplay = ENUM_SKILL_NAME_DISPLAY.Short;
+  protected readonly enumSkillVisibleDisplay = ENUM_SKILL_VISIBLE_DISPLAY.Hidden;
   protected readonly enumTimeExperienceDisplay = ENUM_TIME_EXPERIENCE_DISPLAY.Title;
 }
