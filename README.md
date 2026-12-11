@@ -20,6 +20,7 @@ El objetivo del proyecto es servir como frontend del portafolio personal y, al m
 - Sin respaldo automático: cada modo es exclusivo; si falla, la vista muestra el error y el detalle queda en la consola.
 - Estado reactivo con `signal`: `cv`, `isLoading` y `error`.
 - Componentes standalone independientes por sección, sin `NgModules`.
+- Layout de una sola columna con navegación sticky por secciones.
 - Habilidades organizadas por categoría y con jerarquía padre/hijo ilimitada.
 - Filtrado de habilidades por visibilidad mediante `EnumSkillVisibleDisplay`: `show` muestra todas y `hidden` omite las que tienen `isVisible: false`.
 - Formateo recursivo en modo listado o concatenado (`EnumSkillListDisplay`), con nombre corto/completo (`EnumSkillNameDisplay`) y experiencia como título, badge o sin mostrar (`EnumTimeExperienceDisplay`), por ejemplo `C# (.NET 6 | .NET 8 (ASP.NET Core | EF Core))`.
@@ -56,35 +57,40 @@ flowchart LR
     Port --> Api[CVApiRepository]
     Port --> Service[CVService]
     Service --> Home[HomePage]
+    Home --> SectionNav[SectionNav]
     Home --> Profile
+    Home --> Additional
     Home --> Contact
-    Home --> Category
-    Home --> Education
+    Home --> Presentation
     Home --> Experience
     Home --> Project[Project]
     Home --> Learning[Learning]
-    Home --> Additional
+    Home --> Category
+    Home --> Education
 ```
 
 ### Flujo de datos
 
 ```text
-config.json → RuntimeConfig (provideAppInitializer, antes del bootstrap)
-       │
-       ▼
+config.json -> RuntimeConfig (provideAppInitializer, antes del bootstrap)
+       |
 provideCVRepository (useFactory) elige el adaptador:
-   json → CVJsonRepository
-   api  → CVApiRepository
-       │
-       ▼
+   json -> CVJsonRepository
+   api  -> CVApiRepository
+       |
 CVService (signals: cv / isLoading / error; log detallado en consola)
-       │
-       ▼
-HomePage (effect para el título)
-       ├── app-profile      ├── app-experience
-       ├── app-contact      ├── app-project
-       ├── app-category     ├── app-learning
-       ├── app-education    └── app-additional
+       |
+HomePage (effect para el titulo + orden de secciones)
+       |- app-section-nav
+       |- app-profile
+       |- app-additional
+       |- app-contact
+       |- app-presentation
+       |- app-experience
+       |- app-project
+       |- app-learning
+       |- app-category
+       `- app-education
 ```
 
 La regla de dependencias es unidireccional: `features` y `infrastructure` dependen de `core`, pero `core` no depende de ninguno de los dos. El puerto es una clase abstracta usada como token de inyección.
@@ -103,7 +109,7 @@ portafolio-frontend/
 ├── src/
 │   ├── app/
 │   │   ├── core/
-│   │   │   ├── domain/cv.model.ts          # iCV y interfaces (sin Angular)
+│   │   │   ├── domain/cv.model.ts          # iCV e interfaces (sin Angular)
 │   │   │   ├── ports/cv.repository.ts      # puerto
 │   │   │   └── application/cv.service.ts   # servicio de aplicación
 │   │   ├── infrastructure/
@@ -113,7 +119,10 @@ portafolio-frontend/
 │   │   │   ├── runtime-config.ts
 │   │   │   └── cv.provider.ts
 │   │   ├── features/cv/
-│   │   │   ├── components/                  # componentes por sección y Skill compartido
+│   │   │   ├── components/                  # componentes por sección (profile, contact, experience, etc.)
+│   │   │   ├── shared/                      # componentes compartidos de la feature
+│   │   │   │   ├── section-nav/             # navegación sticky por secciones
+│   │   │   │   └── skill-list/              # renderizado reutilizable de habilidades
 │   │   │   └── utils/skill.utils.ts         # filtrado y formateo HTML de skills
 │   │   ├── pages/home-page/
 │   │   ├── app.config.ts
@@ -170,16 +179,17 @@ Las interfaces viven en `src/app/core/domain/cv.model.ts`; `iCV` agrega las ocho
 
 | Sección JSON      | Componente        | Contenido                                                        |
 | ----------------- | ----------------- | ---------------------------------------------------------------- |
-| `profile`         | `Profile`         | Datos generales, cargo y presentación.                           |
+| `profile`         | `Profile`         | Datos generales, cargo y bio corta.                              |
+| `profile.presentation` | `Presentation` | Presentación profesional (sección independiente en la vista).     |
 | `contact`         | `Contact`         | Medios de contacto con enlaces según su tipo.                    |
 | `education`       | `Education`       | Formación académica y certificaciones.                           |
 | `category`        | `Category`        | Competencias técnicas agrupadas por categoría.                   |
 | `experience`      | `Experience`      | Experiencia laboral y tecnologías utilizadas.                    |
 | `project`         | `Project`         | Proyectos y habilidades aplicadas.                               |
-| `learning`        | `Learning`        | Aprendizajes y habilidades asociadas.                            |
+| `learning`        | `Learning`        | Aprendizajes/laboratorio y habilidades asociadas.                |
 | `additional`      | `Additional`      | Información complementaria (idioma, modalidad, ubicación, etc.). |
 
-El JSON local replica el contrato de la API REST del repositorio `portafolio-backend`, de modo que ambos adaptadores devuelven el mismo tipo `iCV`. Las habilidades pueden tener hijos de forma recursiva; `iSkill` admite `shortName` e `isVisible`, y los enums compartidos `EnumSkillNameDisplay`, `EnumSkillListDisplay`, `EnumSkillVisibleDisplay` y `EnumTimeExperienceDisplay` controlan su presentación. `src/app/features/cv/utils/skill.utils.ts` concentra el filtrado por visibilidad y el formateo recursivo a HTML, que el componente `Skill` inserta en la vista.
+El JSON local replica el contrato de la API REST del repositorio `portafolio-backend`, de modo que ambos adaptadores devuelven el mismo tipo `iCV`. Las habilidades pueden tener hijos de forma recursiva; `iSkill` admite `shortName` e `isVisible`, y los enums compartidos `EnumSkillNameDisplay`, `EnumSkillListDisplay`, `EnumSkillVisibleDisplay` y `EnumTimeExperienceDisplay` controlan su presentación. `src/app/features/cv/utils/skill.utils.ts` concentra el filtrado por visibilidad y el formateo recursivo a HTML, que el componente `SkillList` inserta en la vista. `SectionNav` recibe el CV y calcula qué secciones mostrar.
 
 ---
 
@@ -194,8 +204,8 @@ El JSON local replica el contrato de la API REST del repositorio `portafolio-bac
 - **Contrato tipado:** las interfaces reflejan el JSON y el contrato de la API, lo que detecta errores en tiempo de compilación.
 - **Utilidades puras:** `skill.utils.ts` no depende de Angular; filtra y formatea habilidades con funciones pequeñas y testeables.
 - **Inmutabilidad:** las utilidades reciben `readonly` y copian antes de filtrar, sin mutar los datos de entrada.
-- **Una sola responsabilidad:** los componentes solo orquestan con `computed`; `Skill` delega el filtrado y el formato HTML en `skill.utils.ts`.
-- **DRY:** `formatSkillsHtml` reutiliza `formatSkillNameDisplay` para los nombres y un único formateador de experiencia; `Category`, `Experience`, `Project` y `Learning` comparten el componente `Skill`.
+- **Una sola responsabilidad:** los componentes solo orquestan con `computed`; `SkillList` delega el filtrado y el formato HTML en `skill.utils.ts`; `SectionNav` encapsula la lógica de navegación visible.
+- **DRY:** `formatSkillsHtml` reutiliza `formatSkillNameDisplay` para los nombres y un único formateador de experiencia; `Category`, `Experience`, `Project` y `Learning` comparten el componente `SkillList`.
 - **Testabilidad:** `CVInMemoryRepository` permite probar el servicio de aplicación sin `HttpClient`.
 - **Signals:** el estado (`cv`, `isLoading`, `error`) se expone como señales de solo lectura.
 - **Privacidad por defecto:** `cv.json` y `profile.png` no se versionan por contener datos personales; los tests usan un fixture anonimizado.
@@ -308,6 +318,7 @@ Consideraciones:
 - [x] Errores de carga visibles con log detallado en consola.
 - [x] Componentes standalone con signals.
 - [x] Habilidades jerárquicas con formato HTML en modo listado o concatenado.
+- [x] Layout de una sola columna con navegación sticky por secciones.
 - [x] Filtrado de habilidades por visibilidad (`show`/`hidden`).
 - [x] Experiencia de habilidades como título, badge o sin mostrar.
 - [x] Contactos con enlaces según su tipo.
