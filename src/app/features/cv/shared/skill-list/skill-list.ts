@@ -13,12 +13,12 @@ import { iSkill } from '@app/core/domain/cv.model';
 import { formatSkillsHtml } from '@app/features/cv/utils/skill.utils';
 
 @Component({
-  selector: 'app-skill',
+  selector: 'app-skill-list',
   imports: [],
-  templateUrl: './skill.html',
-  styleUrl: './skill.css',
+  templateUrl: './skill-list.html',
+  styleUrl: './skill-list.css',
 })
-export class Skill {
+export class SkillList {
   skills = input.required<readonly iSkill[]>();
 
   enumSkillListDisplay = input<EnumSkillListDisplay>(ENUM_SKILL_LIST_DISPLAY.Concatenated);

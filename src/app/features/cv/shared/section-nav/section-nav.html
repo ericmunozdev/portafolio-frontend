@@ -1,0 +1,7 @@
+<nav class="layout-nav" aria-label="Secciones">
+  <div class="layout-nav-inner">
+    @for (item of items(); track item.id) {
+      <a class="layout-nav-link" [href]="'#' + item.id">{{ item.label }}</a>
+    }
+  </div>
+</nav>

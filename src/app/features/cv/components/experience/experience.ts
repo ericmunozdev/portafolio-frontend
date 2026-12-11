@@ -6,7 +6,7 @@ import {
   ENUM_TIME_EXPERIENCE_DISPLAY,
 } from '@app/core/domain/cv.enum';
 import { iCategory, iExperience } from '@app/core/domain/cv.model';
-import { Skill } from '@app/features/cv/components/skill/skill';
+import { SkillList } from '@app/features/cv/shared/skill-list/skill-list';
 
 interface iExperienceView extends iExperience {
   showExperiencie: boolean;
@@ -15,7 +15,7 @@ interface iExperienceView extends iExperience {
 
 @Component({
   selector: 'app-experience',
-  imports: [Skill],
+  imports: [SkillList],
   templateUrl: './experience.html',
   styleUrl: './experience.css',
 })

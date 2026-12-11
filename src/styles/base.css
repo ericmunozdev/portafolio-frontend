@@ -1,14 +1,11 @@
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
   body {
     @apply bg-linear-to-b from-gray-100 to-gray-200 text-text text-sm antialiased leading-relaxed;
-  }
-
-  main {
-    @apply min-h-dvh mx-auto flex flex-col grow space-y-12;
-  }
-
-  .component-container {
-    @apply max-w-5xl mx-auto px-10 py-10 bg-white shadow-sm;
   }
 
   hr {

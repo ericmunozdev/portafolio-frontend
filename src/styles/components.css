@@ -1,4 +1,16 @@
 @layer components {
+  .layout-nav {
+    @apply sticky top-0 z-20 border-b border-border bg-surface-muted backdrop-blur;
+  }
+  .layout-nav-inner {
+    @apply mx-auto flex w-full max-w-5xl gap-1 overflow-x-auto px-6 py-3 lg:px-10;
+  }
+  .layout-nav-link {
+    @apply whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium text-text-soft hover:bg-gray-100 hover:text-text-strong;
+  }
+  .layout-main {
+    @apply mx-auto min-h-dvh w-full max-w-5xl bg-surface shadow-sm px-6 py-8 lg:px-10 lg:py-10 space-y-12;
+  }
   .link {
     @apply text-link hover:text-link-hover underline-offset-2 hover:underline;
   }
@@ -37,5 +49,8 @@
   }
   .skill-badge {
     @apply ml-1 inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap bg-badge-bg text-badge-text;
+  }
+  .detail-row {
+    @apply grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-0.5 sm:gap-5
   }
 }

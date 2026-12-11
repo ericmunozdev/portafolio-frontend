@@ -1,14 +1,10 @@
-<div class="my-5">
+<section id="experience" class="my-5 scroll-mt-10">
   <h3 class="my-5">Experiencia Profesional</h3>
   <ul>
     @for (experience of localExperiences(); track experience.company + experience.startDate) {
       <li class="my-5">
         <article class="experience-article">
-          <div
-            [class]="
-              experience.showExperiencie ? 'experience-grid-collapse' : 'experience-grid-extended'
-            "
-          >
+          <div [class]="experience.showExperiencie ? 'experience-grid-collapse' : 'experience-grid-extended'">
             @if (experience.showExperiencie) {
               <div>
                 <span class="block md:inline font-semibold md:text-base">{{
@@ -37,13 +33,13 @@
           </div>
 
           @if (experience.showTechnologies) {
-            <app-skill
+            <app-skill-list
               [skills]="experience.skills"
               [enumSkillListDisplay]="enumSkillListDisplay"
               [enumSkillNameDisplay]="enumSkillNameDisplay"
               [enumSkillVisibleDisplay]="enumSkillVisibleDisplay"
               [enumTimeExperienceDisplay]="enumTimeExperienceDisplay"
-            ></app-skill>
+            ></app-skill-list>
           }
 
           <div class="flex justify-end gap-2.5" [class.mt-5]="!experience.showTechnologies">
@@ -61,4 +57,4 @@
       </li>
     }
   </ul>
-</div>
+</section>

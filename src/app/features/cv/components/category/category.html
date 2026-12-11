@@ -1,20 +1,20 @@
-<div class="my-5">
-  <h3 class="my-5">Competencias Técnicas</h3>
+<section id="category" class="my-5 scroll-mt-10">
+  <h3 class="my-5">Competencias</h3>
   <ul class="category-grid">
     @for (category of categories(); track category.position + category.name) {
       <li>
         <article class="category-article">
           <h5>{{ category.name }}:</h5>
 
-          <app-skill
+          <app-skill-list
             [skills]="category.skills"
             [enumSkillListDisplay]="enumSkillListDisplay"
             [enumSkillNameDisplay]="enumSkillNameDisplay"
             [enumSkillVisibleDisplay]="enumSkillVisibleDisplay"
             [enumTimeExperienceDisplay]="enumTimeExperienceDisplay"
-          ></app-skill>
+          ></app-skill-list>
         </article>
       </li>
     }
   </ul>
-</div>
+</section>

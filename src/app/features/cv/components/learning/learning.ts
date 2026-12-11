@@ -6,11 +6,11 @@ import {
   ENUM_TIME_EXPERIENCE_DISPLAY,
 } from '@app/core/domain/cv.enum';
 import { iCategory, iLearning } from '@app/core/domain/cv.model';
-import { Skill } from '@app/features/cv/components/skill/skill';
+import { SkillList } from '@app/features/cv/shared/skill-list/skill-list';
 
 @Component({
   selector: 'app-learning',
-  imports: [Skill],
+  imports: [SkillList],
   templateUrl: './learning.html',
   styleUrl: './learning.css',
 })

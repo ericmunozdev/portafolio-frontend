@@ -1,6 +1,10 @@
 @theme {
   --color-text: var(--color-gray-700);
   --color-text-soft: var(--color-gray-500);
+  --color-text-strong: var(--color-gray-800);
+
+  --color-surface: var(--color-white);
+  --color-surface-muted: var(--color-gray-50);
 
   --color-border: var(--color-gray-300);
   --color-border-card: var(--color-stone-300);

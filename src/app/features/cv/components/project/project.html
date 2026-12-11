@@ -1,20 +1,20 @@
-<div class="my-5">
-  <h3 class="my-5">Proyectos Personales</h3>
+<section id="project" class="my-5 scroll-mt-10">
+  <h3 class="my-5">Proyectos</h3>
   <ul class="project-grid">
     @for (project of projects(); track $index) {
       <li>
         <article class="project-article">
           <h5 class="mb-5">{{ project.content }}</h5>
 
-          <app-skill
+          <app-skill-list
             [skills]="project.skills"
             [enumSkillListDisplay]="enumSkillListDisplay"
             [enumSkillNameDisplay]="enumSkillNameDisplay"
             [enumSkillVisibleDisplay]="enumSkillVisibleDisplay"
             [enumTimeExperienceDisplay]="enumTimeExperienceDisplay"
-          ></app-skill>
+          ></app-skill-list>
         </article>
       </li>
     }
   </ul>
-</div>
+</section>

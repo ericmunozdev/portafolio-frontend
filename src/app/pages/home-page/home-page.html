@@ -1,25 +1,29 @@
-<main>
-  <div class="component-container">
-    @if (isLoading()) {
-      <p role="status">Cargando información...</p>
-    } @else if (error()) {
-      <p class="text-red-600" role="alert">{{ error() }}</p>
-    }
+@if (isLoading()) {
+  <main class="layout-main">
+    <p role="status">Cargando información...</p>
+  </main>
+} @else if (error()) {
+  <main class="layout-main">
+    <p class="text-red-600" role="alert">{{ error() }}</p>
+  </main>
+} @else if (cv()) {
+  <app-section-nav [cv]="cv()"></app-section-nav>
 
+  <main class="layout-main">
     @if (cv()?.profile) {
       <app-profile [profile]="cv()!.profile"></app-profile>
+    }
+
+    @if (cv()?.additional?.length) {
+      <app-additional [additionals]="cv()!.additional"></app-additional>
     }
 
     @if (cv()?.contact?.length) {
       <app-contact [contacts]="cv()!.contact"></app-contact>
     }
 
-    @if (cv()?.category?.length) {
-      <app-category [categories]="cv()!.category"></app-category>
-    }
-
-    @if (cv()?.education?.length) {
-      <app-education [educations]="cv()!.education"></app-education>
+    @if (cv()?.profile?.presentation) {
+      <app-presentation [presentation]="cv()!.profile.presentation"></app-presentation>
     }
 
     @if (cv()?.experience?.length) {
@@ -37,8 +41,12 @@
       <app-learning [learnings]="cv()!.learning" [categories]="cv()!.category"></app-learning>
     }
 
-    @if (cv()?.additional?.length) {
-      <app-additional [additionals]="cv()!.additional"></app-additional>
+    @if (cv()?.category?.length) {
+      <app-category [categories]="cv()!.category"></app-category>
     }
-  </div>
-</main>
+
+    @if (cv()?.education?.length) {
+      <app-education [educations]="cv()!.education"></app-education>
+    }
+  </main>
+}

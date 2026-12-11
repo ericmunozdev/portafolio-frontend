@@ -1,18 +1,21 @@
-<div class="my-5">
+<section id="contact" class="my-5 scroll-mt-10">
   <ul>
     @for (contact of sortedContacts(); track contact.typeName + contact.value) {
-      <li>
-        {{ contact.displayName }}:
-
-        <a
-          [href]="getLink(contact)"
-          class="link"
-          [target]="isExternal(contact) ? '_blank' : null"
-          [rel]="isExternal(contact) ? 'noopener noreferrer' : null"
-        >
-          {{ contact.value }}
-        </a>
+      <li class="my-2.5 sm:my-0.5">
+        <div class="detail-row">
+          <div class="text-text-strong">{{ contact.displayName }}</div>
+          <div class="">
+            <a
+              [href]="getLink(contact)"
+              class="link"
+              [target]="isExternal(contact) ? '_blank' : null"
+              [rel]="isExternal(contact) ? 'noopener noreferrer' : null"
+            >
+              {{ contact.value }}
+            </a>
+          </div>
+        </div>
       </li>
     }
   </ul>
-</div>
+</section>
