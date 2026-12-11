@@ -24,7 +24,7 @@
     @apply grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-5;
   }
   .category-article {
-    @apply flex flex-col h-full p-5 shadow-sm hover:shadow-md border border-border-card rounded-xl transition-all duration-300 ease-in-out hover:scale-105;
+    @apply flex flex-col h-full p-5 shadow-sm hover:shadow-md border border-border-card rounded-xl transition-all duration-300 ease-in-out hover:-translate-y-1;
   }
   .project-article {
     @apply flex flex-col h-full p-5 shadow-sm hover:shadow-md border border-border-card rounded-xl transition-all duration-300 ease-in-out hover:-translate-y-1;
