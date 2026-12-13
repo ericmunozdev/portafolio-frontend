@@ -31,7 +31,7 @@ export class Experience {
   localExperiences = linkedSignal<iExperienceView[]>(() =>
     this.experiences().map((experience) => ({
       ...experience,
-      showExperiencie: experience.isCollapse,
+      showExperiencie: !experience.isCollapse,
       showTechnologies: false,
     })),
   );

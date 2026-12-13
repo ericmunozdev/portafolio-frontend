@@ -1,57 +1,54 @@
 <section id="experience" class="my-5 scroll-mt-10">
-  <h3 class="my-5">Experiencia Profesional</h3>
+  <h3 class="my-5 section-title">Experiencia Profesional</h3>
   <ul>
     @for (experience of localExperiences(); track experience.company + experience.startDate) {
-      <li class="my-5">
-        <article class="experience-article">
-          <div [class]="experience.showExperiencie ? 'experience-grid-collapse' : 'experience-grid-extended'">
-            @if (experience.showExperiencie) {
-              <div>
-                <span class="block md:inline font-semibold md:text-base">{{
-                  experience.company
-                }}</span>
-
-                <span class="block md:inline text-text-soft">
-                  <span class="hidden md:inline"> - </span>{{ experience.role }}
+      <li class="my-5 first:mt-0">
+        <article class="experience-item">
+          <div class="experience-date">{{ experience.startDate }} – {{ experience.endDate }}</div>
+          <div class="experience-body">
+            @if (experience.isCollapse) {
+              <button
+                type="button"
+                class="w-full cursor-pointer text-left"
+                [attr.aria-expanded]="!experience.showExperiencie"
+                (click)="toggleExperience(experience)"
+              >
+                <span class="text-text-heavy font-semibold">{{ experience.company }}</span>
+                <span class="text-text-base">&nbsp;{{ experience.role }}</span>
+                <span
+                  class="ml-2 font-bold text-accent-base"
+                  [title]="experience.showExperiencie ? 'Ocultar experiencia' : 'Ver experiencia'"
+                >
+                  {{ experience.showExperiencie ? '-' : '+' }}
                 </span>
-
-                <span class="block md:inline text-text-soft">
-                  <span class="hidden md:inline"> (</span>{{ experience.startDate }} -
-                  {{ experience.endDate }}<span class="hidden md:inline">)</span>
-                </span>
-              </div>
+              </button>
             } @else {
-              <div>
-                <p class="font-semibold md:text-base">{{ experience.company }}</p>
-                <p class="text-text-soft">{{ experience.role }}</p>
-                <p class="text-text-soft">{{ experience.startDate }} - {{ experience.endDate }}</p>
-              </div>
-              <p class="md:border-l border-border md:pl-5 md:col-span-2">
-                {{ experience.responsibility }}
+              <p>
+                <span class="text-text-heavy font-semibold">{{ experience.company }}</span>
+                <span class="text-text-base">&nbsp;{{ experience.role }}</span>
               </p>
             }
-          </div>
 
-          @if (experience.showTechnologies) {
-            <app-skill-list
-              [skills]="experience.skills"
-              [enumSkillListDisplay]="enumSkillListDisplay"
-              [enumSkillNameDisplay]="enumSkillNameDisplay"
-              [enumSkillVisibleDisplay]="enumSkillVisibleDisplay"
-              [enumTimeExperienceDisplay]="enumTimeExperienceDisplay"
-            ></app-skill-list>
-          }
-
-          <div class="flex justify-end gap-2.5" [class.mt-5]="!experience.showTechnologies">
-            @if (experience.isCollapse) {
-              <button type="button" class="link-text" (click)="toggleExperience(experience)">
-                {{ experience.showExperiencie ? 'Ver experiencia' : 'Ocultar experiencia' }}
+            @if (experience.showExperiencie) {
+              <p class="my-1">{{ experience.responsibility }}</p>
+              <button
+                type="button"
+                class="link-text text-right"
+                (click)="toggleTechnologies(experience)"
+              >
+                {{ experience.showTechnologies ? 'Ocultar tecnologías' : 'Ver tecnologías' }}
               </button>
             }
 
-            <button type="button" class="link-text" (click)="toggleTechnologies(experience)">
-              {{ experience.showTechnologies ? 'Ocultar tecnologías' : 'Ver tecnologías' }}
-            </button>
+            @if (experience.showExperiencie && experience.showTechnologies) {
+              <app-skill-list
+                [skills]="experience.skills"
+                [enumSkillListDisplay]="enumSkillListDisplay"
+                [enumSkillNameDisplay]="enumSkillNameDisplay"
+                [enumSkillVisibleDisplay]="enumSkillVisibleDisplay"
+                [enumTimeExperienceDisplay]="enumTimeExperienceDisplay"
+              ></app-skill-list>
+            }
           </div>
         </article>
       </li>
