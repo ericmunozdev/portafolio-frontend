@@ -1,32 +1,32 @@
 @layer base {
   h1 {
-    @apply tracking-wide text-4xl font-bold;
+    @apply text-4xl font-bold tracking-wide;
   }
   h2 {
-    @apply tracking-wide text-2xl font-semibold;
+    @apply text-2xl font-semibold tracking-wide;
   }
   h3 {
-    @apply tracking-wide text-xl font-semibold;
+    @apply text-xl font-semibold tracking-wide;
   }
   h4 {
-    @apply tracking-wide text-lg font-semibold;
+    @apply text-lg font-semibold tracking-wide;
   }
   h5 {
-    @apply tracking-wide text-base font-semibold;
+    @apply text-base font-semibold tracking-wide;
   }
   h6 {
-    @apply tracking-wide text-sm font-semibold;
+    @apply text-sm font-semibold tracking-wide;
   }
 }
 
 @layer components {
   .link {
-    @apply text-link-base hover:text-link-strong underline-offset-2 hover:underline;
+    @apply text-link-base underline-offset-2 hover:text-link-strong hover:underline;
   }
   .link-text {
-    @apply text-accent-base hover:text-accent-strong underline-offset-2 hover:underline cursor-pointer;
+    @apply cursor-pointer text-accent-base underline-offset-2 hover:text-accent-strong hover:underline;
   }
   .section-title {
-    @apply border-b-2 border-accent-base inline-block pb-1
+    @apply inline-block border-b-2 border-accent-base pb-1;
   }
 }

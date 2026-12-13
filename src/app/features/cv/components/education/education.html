@@ -3,7 +3,10 @@
   <ul>
     @for (education of educations(); track $index) {
       <li>
-        {{ education.title }} - {{ education.institution }}@if (education.graduationYear !== null) { ({{ education.graduationYear }}) }
+        {{ education.title }} - {{ education.institution }}
+        @if (education.graduationYear !== null) {
+          ({{ education.graduationYear }})
+        }
       </li>
     }
   </ul>

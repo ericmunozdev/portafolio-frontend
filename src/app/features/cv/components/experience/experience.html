@@ -1,5 +1,5 @@
 <section id="experience" class="my-5 scroll-mt-10">
-  <h3 class="my-5 section-title">Experiencia Profesional</h3>
+  <h3 class="section-title my-5">Experiencia Profesional</h3>
   <ul>
     @for (experience of localExperiences(); track experience.company + experience.startDate) {
       <li class="my-5 first:mt-0">
@@ -13,7 +13,7 @@
                 [attr.aria-expanded]="!experience.showExperiencie"
                 (click)="toggleExperience(experience)"
               >
-                <span class="text-text-heavy font-semibold">{{ experience.company }}</span>
+                <span class="font-semibold text-text-heavy">{{ experience.company }}</span>
                 <span class="text-text-base">&nbsp;{{ experience.role }}</span>
                 <span
                   class="ml-2 font-bold text-accent-base"
@@ -24,7 +24,7 @@
               </button>
             } @else {
               <p>
-                <span class="text-text-heavy font-semibold">{{ experience.company }}</span>
+                <span class="font-semibold text-text-heavy">{{ experience.company }}</span>
                 <span class="text-text-base">&nbsp;{{ experience.role }}</span>
               </p>
             }

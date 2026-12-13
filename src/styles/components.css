@@ -6,19 +6,19 @@
     @apply mx-auto flex w-full max-w-5xl gap-1 overflow-x-auto px-6 py-3 lg:px-10;
   }
   .layout-nav-link {
-    @apply whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium text-text-base hover:bg-gray-100 hover:text-text-heavy;
+    @apply rounded-md px-3 py-2 text-sm font-medium whitespace-nowrap text-text-base hover:bg-gray-100 hover:text-text-heavy;
   }
   .layout-main {
-    @apply mx-auto min-h-dvh w-full max-w-5xl bg-color-surface shadow-sm px-6 py-8 lg:px-10 lg:py-10 space-y-12;
+    @apply mx-auto min-h-dvh w-full max-w-5xl space-y-12 bg-color-surface px-6 py-8 shadow-sm lg:px-10 lg:py-10;
   }
   .experience-item {
-    @apply grid grid-cols-1 md:grid-cols-[150px_1fr] gap-0.5 md:gap-5;
+    @apply grid grid-cols-1 gap-0.5 md:grid-cols-[150px_1fr] md:gap-5;
   }
   .experience-date {
-    @apply pl-5 text-xs font-semibold text-accent-strong md:pt-1 text-left md:text-right;
+    @apply pl-5 text-left text-xs font-semibold text-accent-strong md:pt-1 md:text-right;
   }
   .experience-body {
-    @apply pl-5 relative border-l-2 border-border-soft before:absolute before:top-1.5 before:-left-1.5 before:size-2.5 before:rounded-full before:border-2 before:bg-color-surface before:border-accent-base before:content-[''];
+    @apply relative border-l-2 border-border-soft pl-5 before:absolute before:top-1.5 before:-left-1.5 before:size-2.5 before:rounded-full before:border-2 before:border-accent-base before:bg-color-surface before:content-[''];
   }
   .category-grid {
     @apply grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-5;
@@ -30,21 +30,21 @@
     @apply grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-5;
   }
   .category-item {
-    @apply flex flex-col h-full p-5 shadow-sm hover:shadow-md border border-border-soft rounded-xl transition-all duration-300 ease-in-out hover:-translate-y-1;
+    @apply flex h-full flex-col rounded-xl border border-border-soft p-5 shadow-sm transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-md;
   }
   .project-item {
-    @apply flex flex-col h-full p-5 shadow-sm hover:shadow-md border border-border-soft rounded-xl transition-all duration-300 ease-in-out hover:-translate-y-1;
+    @apply flex h-full flex-col rounded-xl border border-border-soft p-5 shadow-sm transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-md;
   }
   .learning-item {
-    @apply flex flex-col h-full p-5 shadow-sm hover:shadow-md border border-border-soft rounded-xl transition-all duration-300 ease-in-out hover:-translate-y-1;
+    @apply flex h-full flex-col rounded-xl border border-border-soft p-5 shadow-sm transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-md;
   }
   .skill-list {
-    @apply list-disc list-inside text-text-base space-y-1 mt-1;
+    @apply mt-1 list-inside list-disc space-y-1 text-text-base;
   }
   .skill-badge {
-    @apply ml-1 inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap bg-badge-muted text-badge-base;
+    @apply ml-1 inline-flex items-center rounded-full bg-badge-muted px-2 py-0.5 text-xs font-medium whitespace-nowrap text-badge-base;
   }
   .detail-row {
-    @apply grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-0.5 sm:gap-5;
+    @apply grid grid-cols-1 gap-0.5 sm:grid-cols-[180px_1fr] sm:gap-5;
   }
 }
