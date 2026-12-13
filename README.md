@@ -42,7 +42,7 @@ El objetivo del proyecto es servir como frontend del portafolio personal y, al m
 | Angular Signals    | Estado reactivo de la aplicación                           |
 | RxJS               | Manejo de errores y carga reactiva del CV                  |
 | Vitest             | Runner de pruebas configurado mediante `ng test`           |
-| Prettier           | Formato consistente del código                             |
+| Prettier           | Formato consistente y orden de clases Tailwind             |
 
 ---
 
