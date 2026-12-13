@@ -2,28 +2,31 @@
   h1 {
     @apply tracking-wide text-4xl font-bold;
   }
-
   h2 {
     @apply tracking-wide text-2xl font-semibold;
   }
-
   h3 {
     @apply tracking-wide text-xl font-semibold;
   }
-
   h4 {
     @apply tracking-wide text-lg font-semibold;
   }
-
   h5 {
     @apply tracking-wide text-base font-semibold;
   }
-
   h6 {
     @apply tracking-wide text-sm font-semibold;
   }
 }
 
 @layer components {
-
+  .link {
+    @apply text-link-base hover:text-link-strong underline-offset-2 hover:underline;
+  }
+  .link-text {
+    @apply text-accent-base hover:text-accent-strong underline-offset-2 hover:underline cursor-pointer;
+  }
+  .section-title {
+    @apply border-b-2 border-accent-base inline-block pb-1
+  }
 }

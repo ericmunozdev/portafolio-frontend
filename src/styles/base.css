@@ -5,10 +5,10 @@
   }
 
   body {
-    @apply bg-linear-to-b from-gray-100 to-gray-200 text-text text-sm antialiased leading-relaxed;
+    @apply bg-color-surface text-text-strong text-sm antialiased leading-relaxed;
   }
 
   hr {
-    @apply border-border my-5;
+    @apply border-border-soft my-5;
   }
 }

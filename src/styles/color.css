@@ -1,20 +1,20 @@
 @theme {
-  --color-text: var(--color-gray-700);
-  --color-text-soft: var(--color-gray-500);
-  --color-text-strong: var(--color-gray-800);
+  --color-color-surface: var(--color-white);
 
-  --color-surface: var(--color-white);
-  --color-surface-muted: var(--color-gray-50);
+  --color-text-muted: var(--color-gray-100);
+  --color-text-soft: var(--color-gray-300);
+  --color-text-base: var(--color-gray-500);
+  --color-text-strong: var(--color-gray-700);
+  --color-text-heavy: var(--color-gray-900);
 
-  --color-border: var(--color-gray-300);
-  --color-border-card: var(--color-stone-300);
+  --color-border-soft: var(--color-stone-300);
 
-  --color-link: var(--color-blue-500);
-  --color-link-hover: var(--color-blue-700);
+  --color-link-base: var(--color-blue-500);
+  --color-link-strong: var(--color-blue-700);
 
-  --color-accent: var(--color-orange-500);
-  --color-accent-hover: var(--color-orange-700);
+  --color-accent-base: var(--color-orange-500);
+  --color-accent-strong: var(--color-orange-700);
 
-  --color-badge-bg: var(--color-indigo-100);
-  --color-badge-text: var(--color-indigo-500);
+  --color-badge-muted: var(--color-indigo-100);
+  --color-badge-base: var(--color-indigo-500);
 }
