@@ -1,18 +1,63 @@
 <section id="project" class="my-5 scroll-mt-10">
-  <h3 class="my-5">Proyectos</h3>
+  <h3 class="section-title my-5">Proyectos</h3>
   <ul class="project-grid">
-    @for (project of projects(); track $index) {
+    @for (project of localProjects(); track $index) {
       <li>
         <article class="project-item">
-          <h5 class="mb-5">{{ project.content }}</h5>
+          <div class="project-thumb" [class]="'project-thumb-' + project.stateCode">
+            {{ project.title }}
+          </div>
+          <div class="project-content">
+            <span class="project-badge" [class]="'project-badge-' + project.stateCode">
+              {{ project.stateName }}
+            </span>
+            <h4 class="my-2.5">{{ project.title }}</h4>
+            <p>{{ project.description }}</p>
 
-          <app-skill-list
-            [skills]="project.skills"
-            [enumSkillListDisplay]="enumSkillListDisplay"
-            [enumSkillNameDisplay]="enumSkillNameDisplay"
-            [enumSkillVisibleDisplay]="enumSkillVisibleDisplay"
-            [enumTimeExperienceDisplay]="enumTimeExperienceDisplay"
-          ></app-skill-list>
+            @if (project.websiteUrl || project.repositoryUrl) {
+              <div class="project-links">
+                @if (project.websiteUrl) {
+                  <a
+                    class="link"
+                    [href]="project.websiteUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Ver sitio
+                  </a>
+                }
+
+                @if (project.repositoryUrl) {
+                  <a
+                    class="link"
+                    [href]="project.repositoryUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Ver código
+                  </a>
+                }
+              </div>
+            }
+
+            <button
+              type="button"
+              class="link-text my-2 text-right"
+              (click)="toggleTechnologies(project)"
+            >
+              {{ project.showTechnologies ? 'Ocultar tecnologías' : 'Ver tecnologías' }}
+            </button>
+
+            @if (project.showTechnologies) {
+              <app-skill-list
+                [skills]="project.skills"
+                [enumSkillListDisplay]="enumSkillListDisplay"
+                [enumSkillNameDisplay]="enumSkillNameDisplay"
+                [enumSkillVisibleDisplay]="enumSkillVisibleDisplay"
+                [enumTimeExperienceDisplay]="enumTimeExperienceDisplay"
+              ></app-skill-list>
+            }
+          </div>
         </article>
       </li>
     }

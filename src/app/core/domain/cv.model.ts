@@ -49,6 +49,7 @@ export interface iExperience {
 
 export interface iProject {
   stateIcon: string | null;
+  stateCode: string;
   stateName: string;
   title: string;
   description: string;

@@ -1,0 +1,41 @@
+@reference '../../../../../styles.css';
+
+@layer components {
+  .project-grid {
+    @apply grid grid-cols-[repeat(auto-fit,minmax(min(100%,250px),1fr))] gap-5;
+  }
+  .project-item {
+    /* @apply flex h-full flex-col rounded-xl border border-border-soft p-5 shadow-sm transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-md; */
+    @apply flex h-full w-full flex-col rounded-xl border border-border-soft shadow-md;
+  }
+  .project-thumb {
+    @apply grid aspect-3/1 place-items-center tracking-normal text-white;
+  }
+  .project-thumb-creation {
+    @apply bg-linear-to-br from-gray-100 to-gray-600;
+  }
+  .project-thumb-development {
+    @apply bg-linear-to-br from-orange-100 to-orange-800;
+  }
+  .project-thumb-production {
+    @apply bg-linear-to-br from-green-100 to-green-800;
+  }
+  .project-content {
+    @apply flex flex-1 flex-col gap-2 p-4;
+  }
+  .project-badge {
+    @apply w-fit inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap;
+  }
+  .project-badge-creation {
+    @apply bg-gray-100 text-gray-600;
+  }
+  .project-badge-development {
+    @apply bg-orange-100 text-orange-800;
+  }
+  .project-badge-production {
+    @apply bg-green-100 text-green-800;
+  }
+  .project-links {
+    @apply mt-auto flex gap-4 pt-1 text-sm;
+  }
+}

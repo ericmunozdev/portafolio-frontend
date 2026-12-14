@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, linkedSignal } from '@angular/core';
 import {
   ENUM_SKILL_LIST_DISPLAY,
   ENUM_SKILL_NAME_DISPLAY,
@@ -7,6 +7,10 @@ import {
 } from '@app/core/domain/cv.enum';
 import { iCategory, iProject } from '@app/core/domain/cv.model';
 import { SkillList } from '@app/features/cv/shared/skill-list/skill-list';
+
+interface iProjectView extends iProject {
+  showTechnologies: boolean;
+}
 
 @Component({
   selector: 'app-project',
@@ -20,6 +24,21 @@ export class Project {
 
   protected readonly enumSkillListDisplay = ENUM_SKILL_LIST_DISPLAY.Concatenated;
   protected readonly enumSkillNameDisplay = ENUM_SKILL_NAME_DISPLAY.Short;
-  protected readonly enumSkillVisibleDisplay = ENUM_SKILL_VISIBLE_DISPLAY.Show;
+  protected readonly enumSkillVisibleDisplay = ENUM_SKILL_VISIBLE_DISPLAY.Hidden;
   protected readonly enumTimeExperienceDisplay = ENUM_TIME_EXPERIENCE_DISPLAY.None;
+
+  localProjects = linkedSignal<iProjectView[]>(() =>
+    this.projects().map((project) => ({
+      ...project,
+      showTechnologies: false,
+    })),
+  );
+
+  toggleTechnologies(project: iProjectView): void {
+    this.localProjects.update((projects) =>
+      projects.map((item) =>
+        item === project ? { ...item, showTechnologies: !item.showTechnologies } : item,
+      ),
+    );
+  }
 }
