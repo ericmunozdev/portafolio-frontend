@@ -19,6 +19,7 @@ export interface iEducation {
   title: string;
   institution: string;
   graduationYear: number | null;
+  isCertification: boolean;
 }
 
 export interface iSkill {
@@ -47,7 +48,12 @@ export interface iExperience {
 }
 
 export interface iProject {
-  content: string;
+  stateIcon: string | null;
+  stateName: string;
+  title: string;
+  description: string;
+  websiteUrl: string | null;
+  repositoryUrl: string | null;
   skills: iSkill[];
 }
 
