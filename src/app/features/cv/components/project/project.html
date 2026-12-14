@@ -1,14 +1,33 @@
-<section id="project" class="my-5 scroll-mt-10">
+<section id="project" class="my-5">
   <h3 class="section-title my-5">Proyectos</h3>
   <ul class="project-grid">
     @for (project of localProjects(); track $index) {
       <li>
         <article class="project-item">
-          <div class="project-thumb" [class]="'project-thumb-' + project.stateCode">
-            <span class="project-badge" [class]="'project-badge-' + project.stateCode">
+          <div class="project-thumb" [class]="'project-thumb project-thumb-' + project.stateCode">
+            <span
+              class="project-thumb-badge"
+              [class]="'project-thumb-badge project-thumb-badge-' + project.stateCode"
+            >
               {{ project.stateName }}
             </span>
-            {{ project.stateIcon }}
+            <div class="project-thumb-icon">
+              @if (project.stateIcon) {
+                <span>{{ project.stateIcon }}</span>
+              } @else {
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  class="size-12"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M2.25 6A2.25 2.25 0 0 1 4.5 3.75h4.879a1.5 1.5 0 0 1 1.06.44l1.872 1.872a.75.75 0 0 0 .53.22H19.5A2.25 2.25 0 0 1 21.75 8.53v8.72A2.25 2.25 0 0 1 19.5 19.5h-15a2.25 2.25 0 0 1-2.25-2.25V6Z"
+                  />
+                </svg>
+              }
+            </div>
           </div>
           <div class="project-content">
             <div class="project-subcontent-title">{{ project.title }}</div>
@@ -18,7 +37,7 @@
               <div class="project-subcontent-links">
                 <hr class="project-subcontent-divider" />
                 <div class="project-subcontent-links-row">
-                  <div class="project-links-left">
+                  <div class="project-subcontent-links-left">
                     @if (project.skills.length) {
                       <button
                         type="button"
@@ -31,7 +50,7 @@
                     }
                   </div>
 
-                  <div class="project-links-right">
+                  <div class="project-subcontent-links-right">
                     @if (project.websiteUrl) {
                       <a
                         class="link"

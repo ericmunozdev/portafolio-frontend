@@ -10,31 +10,34 @@
   .project-item {
     grid-row: span 6;
     grid-template-rows: subgrid;
-    @apply mb-5 grid w-full rounded-xl border border-border-soft shadow-md;
+    @apply mb-5 grid w-full overflow-hidden rounded-xl border border-border-soft shadow-md;
   }
   .project-thumb {
     grid-row: 1;
-    @apply grid aspect-3/1 place-items-center tracking-normal;
+    @apply relative grid aspect-3/1 place-items-center tracking-normal;
+  }
+  .project-thumb-icon {
+    @apply absolute top-3 left-3 text-slate-400;
   }
   .project-thumb-creation {
     @apply bg-slate-50;
   }
   .project-thumb-development {
-    @apply bg-indigo-50;
-  }
-  .project-thumb-production {
     @apply bg-sky-50;
   }
-  .project-badge {
-    @apply inline-flex w-fit items-center rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap;
+  .project-thumb-production {
+    @apply bg-indigo-50;
   }
-  .project-badge-creation {
+  .project-thumb-badge {
+    @apply absolute top-3 right-3 inline-flex w-fit items-center rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap;
+  }
+  .project-thumb-badge-creation {
     @apply bg-slate-100 text-slate-600;
   }
-  .project-badge-development {
+  .project-thumb-badge-development {
     @apply bg-amber-100 text-amber-600;
   }
-  .project-badge-production {
+  .project-thumb-badge-production {
     @apply bg-green-100 text-green-600;
   }
   .project-content {
@@ -62,10 +65,10 @@
   .project-subcontent-links-row {
     @apply flex items-start gap-x-2.5;
   }
-  .project-links-left {
+  .project-subcontent-links-left {
     @apply flex flex-wrap items-center gap-x-2.5;
   }
-  .project-links-right {
+  .project-subcontent-links-right {
     @apply ml-auto flex flex-wrap items-center justify-end gap-x-2.5;
   }
   .project-technologies {
