@@ -21,7 +21,7 @@ export class Contact {
         return `mailto:${contacto.value}`;
 
       case 'url':
-        return contacto.value;
+        return contacto.url;
 
       case 'whatsapp':
         return `https://wa.me/${contacto.value.replace(/\D/g, '')}`;

@@ -12,6 +12,7 @@ export interface iContact {
   typeName: string;
   displayName: string;
   value: string;
+  url: string;
   position: number;
 }
 
