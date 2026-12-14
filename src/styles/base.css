@@ -7,8 +7,4 @@
   body {
     @apply bg-color-surface text-sm leading-relaxed text-text-strong antialiased;
   }
-
-  hr {
-    @apply my-5 border-border-soft;
-  }
 }

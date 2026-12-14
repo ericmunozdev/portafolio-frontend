@@ -15,7 +15,7 @@
     @apply mt-1 list-inside list-disc space-y-1 text-text-base;
   }
   .skill-badge {
-    @apply ml-1 inline-flex items-center rounded-full bg-badge-muted px-2 py-0.5 text-xs font-medium whitespace-nowrap text-badge-base;
+    @apply inline-flex w-fit items-center rounded-full bg-badge-muted px-2 py-0.5 text-xs font-medium whitespace-nowrap text-badge-base;
   }
   .detail-row {
     @apply grid grid-cols-1 gap-0.5 sm:grid-cols-[180px_1fr] sm:gap-5;
