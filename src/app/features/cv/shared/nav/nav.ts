@@ -1,21 +1,21 @@
 import { Component, computed, input } from '@angular/core';
 import { iCV } from '@app/core/domain/cv.model';
 
-interface SectionNavItem {
+interface NavItem {
   id: string;
   label: string;
 }
 
 @Component({
-  selector: 'app-section-nav',
+  selector: 'app-nav',
   imports: [],
-  templateUrl: './section-nav.html',
-  styleUrl: './section-nav.css',
+  templateUrl: './nav.html',
+  styleUrl: './nav.css',
 })
-export class SectionNav {
+export class Nav {
   cv = input<iCV | null>(null);
 
-  protected readonly items = computed<SectionNavItem[]>(() => {
+  protected readonly items = computed<NavItem[]>(() => {
     const cv = this.cv();
     if (!cv) return [];
 

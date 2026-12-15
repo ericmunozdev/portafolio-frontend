@@ -12,7 +12,7 @@ import { Learning } from '@app/features/cv/components/learning/learning';
 import { Presentation } from '@app/features/cv/components/presentation/presentation';
 import { Profile } from '@app/features/cv/components/profile/profile';
 import { Project } from '@app/features/cv/components/project/project';
-import { SectionNav } from '@app/features/cv/shared/section-nav/section-nav';
+import { Nav } from '@app/features/cv/shared/nav/nav';
 
 @Component({
   selector: 'app-home-page',
@@ -26,7 +26,7 @@ import { SectionNav } from '@app/features/cv/shared/section-nav/section-nav';
     Presentation,
     Profile,
     Project,
-    SectionNav,
+    Nav
   ],
   templateUrl: './home-page.html',
   styleUrl: './home-page.css',

@@ -7,7 +7,7 @@
     <p class="text-red-600" role="alert">{{ error() }}</p>
   </main>
 } @else if (cv()) {
-  <app-section-nav [cv]="cv()"></app-section-nav>
+  <app-nav [cv]="cv()"></app-nav>
 
   <main class="layout-main">
     @if (cv()?.profile) {
