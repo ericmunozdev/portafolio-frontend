@@ -57,7 +57,7 @@ flowchart LR
     Port --> Api[CVApiRepository]
     Port --> Service[CVService]
     Service --> Home[HomePage]
-    Home --> SectionNav[SectionNav]
+    Home --> Nav[Nav]
     Home --> Profile
     Home --> Additional
     Home --> Contact
@@ -81,7 +81,7 @@ provideCVRepository (useFactory) elige el adaptador:
 CVService (signals: cv / isLoading / error; log detallado en consola)
        |
 HomePage (effect para el titulo + orden de secciones)
-       |- app-section-nav
+       |- app-nav
        |- app-profile
        |- app-additional
        |- app-contact
@@ -121,7 +121,8 @@ portafolio-frontend/
 │   │   ├── features/cv/
 │   │   │   ├── components/                  # componentes por sección (profile, contact, experience, etc.)
 │   │   │   ├── shared/                      # componentes compartidos de la feature
-│   │   │   │   ├── section-nav/             # navegación sticky por secciones
+│   │   │   │   ├── icon/                    # componente de iconos (registro + resolución por nombre)
+│   │   │   │   ├── nav/                     # navegación sticky por secciones
 │   │   │   │   └── skill-list/              # renderizado reutilizable de habilidades
 │   │   │   └── utils/skill.utils.ts         # filtrado y formateo HTML de skills
 │   │   ├── pages/home-page/
@@ -189,7 +190,7 @@ Las interfaces viven en `src/app/core/domain/cv.model.ts`; `iCV` agrega las ocho
 | `learning`        | `Learning`        | Aprendizajes/laboratorio y habilidades asociadas.                |
 | `additional`      | `Additional`      | Información complementaria (idioma, modalidad, ubicación, etc.). |
 
-El JSON local replica el contrato de la API REST del repositorio `portafolio-backend`, de modo que ambos adaptadores devuelven el mismo tipo `iCV`. Las habilidades pueden tener hijos de forma recursiva; `iSkill` admite `shortName` e `isVisible`, y los enums compartidos `EnumSkillNameDisplay`, `EnumSkillListDisplay`, `EnumSkillVisibleDisplay` y `EnumTimeExperienceDisplay` controlan su presentación. `src/app/features/cv/utils/skill.utils.ts` concentra el filtrado por visibilidad y el formateo recursivo a HTML, que el componente `SkillList` inserta en la vista. `SectionNav` recibe el CV y calcula qué secciones mostrar.
+El JSON local replica el contrato de la API REST del repositorio `portafolio-backend`, de modo que ambos adaptadores devuelven el mismo tipo `iCV`. Las habilidades pueden tener hijos de forma recursiva; `iSkill` admite `shortName` e `isVisible`, y los enums compartidos `EnumSkillNameDisplay`, `EnumSkillListDisplay`, `EnumSkillVisibleDisplay` y `EnumTimeExperienceDisplay` controlan su presentación. `src/app/features/cv/utils/skill.utils.ts` concentra el filtrado por visibilidad y el formateo recursivo a HTML, que el componente `SkillList` inserta en la vista. `Nav` recibe el CV y calcula qué secciones mostrar.
 
 ---
 
@@ -204,7 +205,7 @@ El JSON local replica el contrato de la API REST del repositorio `portafolio-bac
 - **Contrato tipado:** las interfaces reflejan el JSON y el contrato de la API, lo que detecta errores en tiempo de compilación.
 - **Utilidades puras:** `skill.utils.ts` no depende de Angular; filtra y formatea habilidades con funciones pequeñas y testeables.
 - **Inmutabilidad:** las utilidades reciben `readonly` y copian antes de filtrar, sin mutar los datos de entrada.
-- **Una sola responsabilidad:** los componentes solo orquestan con `computed`; `SkillList` delega el filtrado y el formato HTML en `skill.utils.ts`; `SectionNav` encapsula la lógica de navegación visible.
+- **Una sola responsabilidad:** los componentes solo orquestan con `computed`; `SkillList` delega el filtrado y el formato HTML en `skill.utils.ts`; `Nav` encapsula la lógica de navegación visible.
 - **DRY:** `formatSkillsHtml` reutiliza `formatSkillNameDisplay` para los nombres y un único formateador de experiencia; `Category`, `Experience`, `Project` y `Learning` comparten el componente `SkillList`.
 - **Testabilidad:** `CVInMemoryRepository` permite probar el servicio de aplicación sin `HttpClient`.
 - **Signals:** el estado (`cv`, `isLoading`, `error`) se expone como señales de solo lectura.
@@ -328,4 +329,5 @@ Consideraciones:
 - [x] Pruebas unitarias con repositorio en memoria.
 - [x] Consumo de la API REST del backend (endpoint configurado en `config.json`).
 - [x] Expandir/colapsar experiencias.
+- [x] Componente de iconos (`app-icon`) con registro de Heroicons para proyectos.
 - [ ] Iconos para contactos y habilidades.
