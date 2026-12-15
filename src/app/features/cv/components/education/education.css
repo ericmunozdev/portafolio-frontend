@@ -2,7 +2,7 @@
 
 @layer components {
   .education-item {
-    @apply grid grid-cols-1 py-2 sm:grid-cols-[100px_1fr];
+    @apply grid grid-cols-1 py-2 sm:grid-cols-[200px_1fr] sm:gap-5;
   }
   .education-year {
     @apply text-left text-sm font-semibold text-accent-strong;
