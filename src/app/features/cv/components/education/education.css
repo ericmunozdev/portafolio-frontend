@@ -1,0 +1,13 @@
+@reference '../../../../../styles.css';
+
+@layer components {
+  .education-item {
+    @apply grid grid-cols-1 py-2 sm:grid-cols-[100px_1fr];
+  }
+  .education-year {
+    @apply text-left text-sm font-semibold text-accent-strong;
+  }
+  .education-description {
+    @apply text-sm text-text-strong;
+  }
+}
