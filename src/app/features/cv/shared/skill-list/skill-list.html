@@ -1,10 +1,7 @@
-<div>
-  <p class="text-text-base">
-    <span class="underline decoration-solid">Tecnologías:</span>
-    @if (enumSkillListDisplay() === ENUM_SKILL_LIST_DISPLAY.Concatenated) {
-      &nbsp;<span [innerHTML]="skillsHtml()"></span>
-    }
-  </p>
+<div class="text-text-base">
+  @if (enumSkillListDisplay() === ENUM_SKILL_LIST_DISPLAY.Concatenated) {
+    <span [innerHTML]="skillsHtml()"></span>
+  }
 
   @if (enumSkillListDisplay() === ENUM_SKILL_LIST_DISPLAY.List) {
     <ul class="mt-2.5" [innerHTML]="skillsHtml()"></ul>
