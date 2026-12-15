@@ -2,9 +2,9 @@
 
 @layer components {
   .learning-grid {
-    @apply grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-5;
+    @apply space-y-2.5;
   }
   .learning-item {
-    @apply flex h-full flex-col rounded-xl border border-border-soft p-5 shadow-sm transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-md;
+    @apply block rounded-xl border border-dashed border-border-base py-2 px-2 sm:px-4;
   }
 }

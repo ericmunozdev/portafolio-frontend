@@ -8,6 +8,7 @@
   --color-text-heavy: var(--color-gray-900);
 
   --color-border-soft: var(--color-stone-300);
+  --color-border-base: var(--color-stone-500);
 
   --color-link-base: var(--color-sky-500);
   --color-link-strong: var(--color-sky-700);
