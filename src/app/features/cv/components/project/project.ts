@@ -6,6 +6,7 @@ import {
   ENUM_TIME_EXPERIENCE_DISPLAY,
 } from '@app/core/domain/cv.enum';
 import { iCategory, iProject } from '@app/core/domain/cv.model';
+import { Icon } from '@app/features/cv/shared/icon/icon';
 import { SkillList } from '@app/features/cv/shared/skill-list/skill-list';
 
 interface iProjectView extends iProject {
@@ -14,7 +15,7 @@ interface iProjectView extends iProject {
 
 @Component({
   selector: 'app-project',
-  imports: [SkillList],
+  imports: [Icon, SkillList],
   templateUrl: './project.html',
   styleUrl: './project.css',
 })

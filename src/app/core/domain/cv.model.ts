@@ -49,10 +49,10 @@ export interface iExperience {
 }
 
 export interface iProject {
-  stateIcon: string | null;
   stateCode: string;
   stateName: string;
   statePosition: number;
+  icon: string | null;
   title: string;
   description: string;
   websiteUrl: string | null;
