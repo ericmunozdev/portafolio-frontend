@@ -1,13 +1,10 @@
 @reference '../../../../../styles.css';
 
 @layer components {
+  .category-list {
+    @apply space-y-2;
+  }
   .category-item {
-    @apply grid grid-cols-1 gap-0.5 py-2.5 md:grid-cols-[200px_1fr] md:gap-5 border-b border-border-soft;
-  }
-  .category-item > dt {
-    @apply text-sm font-semibold tracking-normal text-text-heavy;
-  }
-  .category-item > dd {
-    @apply text-sm text-text-base;
+    @apply gap-0.5 border-b border-edge-soft;
   }
 }

@@ -1,10 +1,10 @@
-<section id="category" class="my-5">
-  <h3 class="section-title my-5">Competencias</h3>
-  <ul>
+<section id="category">
+  <h3 class="section-title">Competencias</h3>
+  <ul class="category-list">
     @for (category of categories(); track category.position + category.name) {
-      <li class="category-item">
-        <dt>{{ category.name }}</dt>
-        <dd>
+      <li class="item-row-category category-item">
+        <dt class="text-content-heavy">{{ category.name }}</dt>
+        <dd class="text-content">
           <app-skill-list
             [skills]="category.skills"
             [enumSkillListDisplay]="enumSkillListDisplay"

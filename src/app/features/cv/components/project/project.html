@@ -1,6 +1,6 @@
-<section id="project" class="my-5">
-  <h3 class="section-title my-5">Proyectos</h3>
-  <ul class="project-grid">
+<section id="project">
+  <h3 class="section-title">Proyectos</h3>
+  <ul class="item-grid-cards project-grid">
     @for (project of localProjects(); track $index) {
       <li>
         <article class="project-item">
@@ -21,59 +21,55 @@
 
             @if (project.websiteUrl || project.repositoryUrl || project.skills.length) {
               <div class="project-subcontent-links">
-                <hr class="project-subcontent-divider" />
-                <div class="project-subcontent-links-row">
-                  <div class="project-subcontent-links-left">
-                    @if (project.skills.length) {
-                      <button
-                        type="button"
-                        class="link-text"
-                        [attr.aria-expanded]="project.showTechnologies"
-                        (click)="toggleTechnologies(project)"
-                      >
-                        {{ project.showTechnologies ? 'Ocultar tecnologías' : 'Ver tecnologías' }}
-                      </button>
-                    }
-                  </div>
+                <div class="project-subcontent-links-left">
+                  @if (project.skills.length) {
+                    <button
+                      type="button"
+                      class="link-internal-underline"
+                      [attr.aria-expanded]="project.showTechnologies"
+                      (click)="toggleTechnologies(project)"
+                    >
+                      {{ project.showTechnologies ? 'Ocultar tecnologías' : 'Ver tecnologías' }}
+                    </button>
+                  }
+                </div>
 
-                  <div class="project-subcontent-links-right">
-                    @if (project.websiteUrl) {
-                      <a
-                        class="link"
-                        [href]="project.websiteUrl"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Ver sitio
-                      </a>
-                    }
+                <div class="project-subcontent-links-right">
+                  @if (project.websiteUrl) {
+                    <a
+                      class="link-underline"
+                      [href]="project.websiteUrl"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Ver sitio
+                    </a>
+                  }
 
-                    @if (project.repositoryUrl) {
-                      <a
-                        class="link"
-                        [href]="project.repositoryUrl"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Ver código
-                      </a>
-                    }
-                  </div>
+                  @if (project.repositoryUrl) {
+                    <a
+                      class="link-underline"
+                      [href]="project.repositoryUrl"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Ver código
+                    </a>
+                  }
                 </div>
               </div>
             }
+            @if (project.skills.length && project.showTechnologies) {
+              <app-skill-list
+                class="project-technologies"
+                [skills]="project.skills"
+                [enumSkillListDisplay]="enumSkillListDisplay"
+                [enumSkillNameDisplay]="enumSkillNameDisplay"
+                [enumSkillVisibleDisplay]="enumSkillVisibleDisplay"
+                [enumTimeExperienceDisplay]="enumTimeExperienceDisplay"
+              ></app-skill-list>
+            }
           </div>
-
-          @if (project.skills.length && project.showTechnologies) {
-            <app-skill-list
-              class="project-technologies"
-              [skills]="project.skills"
-              [enumSkillListDisplay]="enumSkillListDisplay"
-              [enumSkillNameDisplay]="enumSkillNameDisplay"
-              [enumSkillVisibleDisplay]="enumSkillVisibleDisplay"
-              [enumTimeExperienceDisplay]="enumTimeExperienceDisplay"
-            ></app-skill-list>
-          }
         </article>
       </li>
     }
