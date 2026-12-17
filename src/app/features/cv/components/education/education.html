@@ -1,16 +1,10 @@
-<section id="education" class="my-5">
-  <h3 class="section-title my-5">Formación Académica</h3>
-  <ul class="education-list">
+<section id="education">
+  <h3 class="section-title">Formación Académica</h3>
+  <ul class="space-y-1">
     @for (education of educations(); track $index) {
-      <li class="education-item">
-        <span class="education-year">
-          @if (education.graduationYear !== null) {
-            {{ education.graduationYear }}
-          }
-        </span>
-        <span class="education-description">
-          {{ education.title }} – {{ education.institution }}
-        </span>
+      <li class="item-row-timeline">
+        <div class="education-year">{{ education.graduationYear }}</div>
+        <div>{{ education.title }} – {{ education.institution }}</div>
       </li>
     }
   </ul>

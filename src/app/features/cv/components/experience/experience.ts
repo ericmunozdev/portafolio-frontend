@@ -25,7 +25,7 @@ export class Experience {
 
   protected readonly enumSkillListDisplay = ENUM_SKILL_LIST_DISPLAY.Concatenated;
   protected readonly enumSkillNameDisplay = ENUM_SKILL_NAME_DISPLAY.Full;
-  protected readonly enumSkillVisibleDisplay = ENUM_SKILL_VISIBLE_DISPLAY.Show;
+  protected readonly enumSkillVisibleDisplay = ENUM_SKILL_VISIBLE_DISPLAY.Hidden;
   protected readonly enumTimeExperienceDisplay = ENUM_TIME_EXPERIENCE_DISPLAY.Title;
 
   localExperiences = linkedSignal<iExperienceView[]>(() =>

@@ -1,56 +1,57 @@
-<section id="experience" class="my-5">
-  <h3 class="section-title my-5">Experiencia Profesional</h3>
+<section id="experience">
+  <h3 class="section-title">Experiencia Profesional</h3>
   <ul>
     @for (experience of localExperiences(); track experience.company + experience.startDate) {
-      <li class="my-5 first:mt-0">
-        <article class="experience-item">
-          <div class="experience-date">{{ experience.startDate }} – {{ experience.endDate }}</div>
-          <div class="experience-body">
-            @if (experience.isCollapse) {
+      <li class="item-row-timeline experience-item">
+        <div class="experience-date">{{ experience.startDate }} – {{ experience.endDate }}</div>
+        <div class="experience-body">
+          @if (experience.isCollapse) {
+            <div>
               <button
                 type="button"
                 class="w-full cursor-pointer text-left"
-                [attr.aria-expanded]="!experience.showExperiencie"
+                [attr.aria-expanded]="experience.showExperiencie"
                 (click)="toggleExperience(experience)"
               >
-                <span class="font-semibold text-text-heavy">{{ experience.company }}</span>
-                <span class="text-text-base">&nbsp;{{ experience.role }}</span>
+                <span class="font-semibold text-content-heavy">{{ experience.company }}</span>
+                <span class="text-content">&nbsp;{{ experience.role }}</span>
                 <span
-                  class="ml-2 font-bold text-accent-base"
+                  class="link-internal"
                   [title]="experience.showExperiencie ? 'Ocultar experiencia' : 'Ver experiencia'"
                 >
                   {{ experience.showExperiencie ? '-' : '+' }}
                 </span>
               </button>
-            } @else {
-              <p>
-                <span class="font-semibold text-text-heavy">{{ experience.company }}</span>
-                <span class="text-text-base">&nbsp;{{ experience.role }}</span>
-              </p>
-            }
+            </div>
+          } @else {
+            <div>
+              <div class="font-semibold text-content-heavy">{{ experience.company }}</div>
+              <div class="text-content">{{ experience.role }}</div>
+            </div>
+          }
 
-            @if (experience.showExperiencie) {
-              <p class="my-1">{{ experience.responsibility }}</p>
-              <button
-                type="button"
-                class="link-text my-2 text-right"
-                (click)="toggleTechnologies(experience)"
-              >
-                {{ experience.showTechnologies ? 'Ocultar tecnologías' : 'Ver tecnologías' }}
-              </button>
-            }
+          @if (experience.showExperiencie) {
+            <p>{{ experience.responsibility }}</p>
+            <button
+              type="button"
+              class="link-internal-underline"
+              [attr.aria-expanded]="experience.showTechnologies"
+              (click)="toggleTechnologies(experience)"
+            >
+              {{ experience.showTechnologies ? 'Ocultar tecnologías' : 'Ver tecnologías' }}
+            </button>
+          }
 
-            @if (experience.showExperiencie && experience.showTechnologies) {
-              <app-skill-list
-                [skills]="experience.skills"
-                [enumSkillListDisplay]="enumSkillListDisplay"
-                [enumSkillNameDisplay]="enumSkillNameDisplay"
-                [enumSkillVisibleDisplay]="enumSkillVisibleDisplay"
-                [enumTimeExperienceDisplay]="enumTimeExperienceDisplay"
-              ></app-skill-list>
-            }
-          </div>
-        </article>
+          @if (experience.showExperiencie && experience.showTechnologies) {
+            <app-skill-list
+              [skills]="experience.skills"
+              [enumSkillListDisplay]="enumSkillListDisplay"
+              [enumSkillNameDisplay]="enumSkillNameDisplay"
+              [enumSkillVisibleDisplay]="enumSkillVisibleDisplay"
+              [enumTimeExperienceDisplay]="enumTimeExperienceDisplay"
+            ></app-skill-list>
+          }
+        </div>
       </li>
     }
   </ul>
