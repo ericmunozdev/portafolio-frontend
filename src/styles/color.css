@@ -1,21 +1,19 @@
 @theme {
-  --color-color-surface: var(--color-white);
+  --color-surface-muted: var(--color-gray-100);
+  --color-surface: var(--color-white);
 
-  --color-text-muted: var(--color-gray-100);
-  --color-text-soft: var(--color-gray-300);
-  --color-text-base: var(--color-gray-500);
-  --color-text-strong: var(--color-gray-700);
-  --color-text-heavy: var(--color-gray-900);
+  --color-content-muted: var(--color-gray-100);
+  --color-content-soft: var(--color-gray-300);
+  --color-content: var(--color-gray-500);
+  --color-content-strong: var(--color-gray-700);
+  --color-content-heavy: var(--color-gray-900);
 
-  --color-border-soft: var(--color-stone-300);
-  --color-border-base: var(--color-stone-500);
+  --color-edge-soft: var(--color-stone-300);
+  --color-edge: var(--color-stone-500);
 
-  --color-link-base: var(--color-sky-500);
-  --color-link-strong: var(--color-sky-700);
-
-  --color-accent-base: var(--color-orange-500);
+  --color-accent: var(--color-orange-500);
   --color-accent-strong: var(--color-orange-700);
 
   --color-badge-muted: var(--color-indigo-100);
-  --color-badge-base: var(--color-indigo-500);
+  --color-badge: var(--color-indigo-500);
 }

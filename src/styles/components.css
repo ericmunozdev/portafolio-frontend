@@ -1,23 +1,26 @@
 @layer components {
   .layout-nav {
-    @apply sticky top-0 z-20 border-b border-border-soft bg-color-surface backdrop-blur;
+    @apply sticky top-0 z-20 border-b border-edge-soft bg-surface backdrop-blur-lg;
   }
   .layout-nav-inner {
-    @apply mx-auto flex w-full max-w-5xl gap-1 overflow-x-auto px-6 py-3 lg:px-10;
+    @apply mx-auto flex w-full max-w-5xl gap-1 overflow-x-auto px-5 py-2.5 lg:px-10;
   }
   .layout-nav-link {
-    @apply rounded-md px-3 py-2 text-sm font-medium whitespace-nowrap text-text-base hover:bg-gray-100 hover:text-text-heavy;
+    @apply rounded-md px-3 py-2.5 text-sm font-semibold whitespace-nowrap text-content hover:bg-surface-muted hover:text-content-heavy;
   }
   .layout-main {
-    @apply mx-auto min-h-dvh w-full max-w-5xl space-y-12 bg-color-surface px-5 py-5 shadow-sm lg:px-10;
+    @apply mx-auto min-h-dvh w-full max-w-5xl px-5 py-5 lg:px-10;
   }
-  .skill-list {
-    @apply mt-1 list-inside list-disc space-y-1 text-text-base;
+  .item-row-meta {
+    @apply grid grid-cols-1 sm:grid-cols-[200px_1fr];
   }
-  .skill-badge {
-    @apply inline-flex w-fit items-center rounded-full bg-badge-muted px-2 py-0.5 text-xs font-medium whitespace-nowrap text-badge-base;
+  .item-row-timeline {
+    @apply grid grid-cols-1 md:grid-cols-[150px_1fr];
   }
-  .detail-row {
-    @apply grid grid-cols-1 sm:grid-cols-[200px_1fr] sm:gap-5;
+  .item-row-category {
+    @apply grid grid-cols-1 md:grid-cols-[250px_1fr];
+  }
+  .item-grid-cards {
+    @apply grid grid-cols-[repeat(auto-fit,minmax(min(100%,250px),1fr))];
   }
 }

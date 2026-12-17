@@ -5,6 +5,10 @@
   }
 
   body {
-    @apply bg-color-surface text-sm leading-relaxed text-text-strong antialiased;
+    @apply bg-surface leading-relaxed text-content-strong antialiased;
+  }
+
+  section {
+    @apply mb-5;
   }
 }
