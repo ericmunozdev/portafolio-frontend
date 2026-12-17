@@ -21,6 +21,7 @@ export interface iEducation {
   institution: string;
   graduationYear: number | null;
   isCertification: boolean;
+  isHighlighted: boolean;
 }
 
 export interface iSkill {

@@ -26,6 +26,7 @@ export const CV_FIXTURE: iCV = {
       institution: 'Universidad Demo',
       graduationYear: 2020,
       isCertification: false,
+      isHighlighted: false,
     },
   ],
   category: [
