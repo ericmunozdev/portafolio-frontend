@@ -1,9 +1,9 @@
 <section id="learning">
-  <h3 class="section-title my-5">Laboratorio</h3>
-  <ul class="learning-grid mb-5">
+  <h3 class="section-title">Laboratorio</h3>
+  <ul class="learning-list">
     @for (learning of learnings(); track $index) {
       <li class="learning-item">
-        <div class="">{{ learning.content }}</div>
+        {{ learning.content }}
         @if (learning.skills.length) {
           <app-skill-list
             [skills]="learning.skills"

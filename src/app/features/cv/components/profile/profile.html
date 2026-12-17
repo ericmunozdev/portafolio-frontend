@@ -1,21 +1,21 @@
-<section id="profile" class="mb-5">
-  <div class="flex items-center gap-4">
+<section id="profile">
+  <div class="flex items-center gap-5">
     <img
       src="assets/images/profile.png"
-      class="h-24 w-24 rounded-full object-cover"
+      class="h-28 w-28 rounded-full object-cover"
       alt="Foto de perfil"
     />
 
     <div>
-      <h1 class="my-1">{{ profile().fullName }}</h1>
+      <h1 class="my-2.5">{{ profile().fullName }}</h1>
 
       @if (profile().workPosition) {
-        <h5 class="my-1">{{ profile().workPosition }}</h5>
+        <h3 class="my-2.5">{{ profile().workPosition }}</h3>
       }
     </div>
   </div>
 
   @if (profile().shortBio) {
-    <p class="mt-5 text-text-strong">{{ profile().shortBio }}</p>
+    <p class="my-5">{{ profile().shortBio }}</p>
   }
 </section>
