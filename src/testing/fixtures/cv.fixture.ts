@@ -15,11 +15,19 @@ export const CV_FIXTURE: iCV = {
       typeIcon: 'email',
       typeName: 'Email',
       displayName: 'demo@example.com',
-      value: 'mailto:demo@example.com',
+      value: 'demo@example.com',
+      url: 'mailto:demo@example.com',
       position: 1,
     },
   ],
-  education: [{ title: 'Grado Demo', institution: 'Universidad Demo', graduationYear: 2020 }],
+  education: [
+    {
+      title: 'Grado Demo',
+      institution: 'Universidad Demo',
+      graduationYear: 2020,
+      isCertification: false,
+    },
+  ],
   category: [
     {
       position: 1,
@@ -45,7 +53,19 @@ export const CV_FIXTURE: iCV = {
       skills: [],
     },
   ],
-  project: [{ content: 'Proyecto Demo', skills: [] }],
+  project: [
+    {
+      stateCode: 'demo',
+      stateName: 'Demo',
+      statePosition: 1,
+      icon: null,
+      title: 'Proyecto Demo',
+      description: 'Proyecto de ejemplo para pruebas.',
+      websiteUrl: null,
+      repositoryUrl: null,
+      skills: [],
+    },
+  ],
   learning: [{ content: 'Aprendizaje de ejemplo', skills: [] }],
   additional: [{ text: 'Español', description: 'Nativo' }],
 };
