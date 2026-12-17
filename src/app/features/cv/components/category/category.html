@@ -3,7 +3,7 @@
   <ul class="category-list">
     @for (category of categories(); track category.position + category.name) {
       <li class="item-row-category category-item">
-        <dt class="text-content-heavy">{{ category.name }}</dt>
+        <dt class="font-semibold">{{ category.name }}</dt>
         <dd class="text-content">
           <app-skill-list
             [skills]="category.skills"

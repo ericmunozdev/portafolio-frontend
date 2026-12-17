@@ -3,7 +3,7 @@
     @for (contact of sortedContacts(); track contact.typeName + contact.value) {
       <li>
         <div class="item-row-meta">
-          <div class="text-content-heavy">{{ contact.displayName }}</div>
+          <div class="font-semibold">{{ contact.displayName }}</div>
           <div class="text-content">
             <a
               [href]="getLink(contact)"

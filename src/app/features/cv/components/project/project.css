@@ -47,7 +47,7 @@
   }
   .project-subcontent-title {
     grid-row: 1;
-    @apply text-base font-semibold;
+    @apply font-semibold;
   }
   .project-subcontent-description {
     grid-row: 2;

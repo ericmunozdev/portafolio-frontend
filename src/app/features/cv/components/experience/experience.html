@@ -13,7 +13,7 @@
                 [attr.aria-expanded]="experience.showExperiencie"
                 (click)="toggleExperience(experience)"
               >
-                <span class="font-semibold text-content-heavy">{{ experience.company }}</span>
+                <span class="font-semibold">{{ experience.company }}</span>
                 <span class="text-content">&nbsp;{{ experience.role }}</span>
                 <span
                   class="link-internal"
@@ -25,7 +25,7 @@
             </div>
           } @else {
             <div>
-              <div class="font-semibold text-content-heavy">{{ experience.company }}</div>
+              <div class="font-semibold">{{ experience.company }}</div>
               <div class="text-content">{{ experience.role }}</div>
             </div>
           }
