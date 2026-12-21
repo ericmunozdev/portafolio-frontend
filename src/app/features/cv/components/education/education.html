@@ -4,7 +4,9 @@
     @for (education of educations(); track $index) {
       <li class="item-row-timeline">
         <div class="education-year">{{ education.graduationYear }}</div>
-        <div class="text-content" [class.font-semibold]="education.isHighlighted">{{ education.title }} – {{ education.institution }}</div>
+        <div class="text-content" [class.font-semibold]="education.isHighlighted">
+          {{ education.title }} – {{ education.institution }}
+        </div>
       </li>
     }
   </ul>

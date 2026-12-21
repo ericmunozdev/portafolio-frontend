@@ -6,7 +6,7 @@
     @apply mx-auto flex w-full max-w-5xl gap-1 overflow-x-auto px-5 py-2.5 lg:px-10;
   }
   .layout-nav-link {
-    @apply rounded-md px-3 py-2.5 text-sm font-semibold whitespace-nowrap text-content hover:bg-surface-muted hover:text-content-heavy;
+    @apply rounded-md border-b-1 border-transparent px-3 py-2.5 text-sm font-semibold whitespace-nowrap text-content hover:border-accent hover:bg-surface-muted hover:text-accent-strong;
   }
   .layout-main {
     @apply mx-auto min-h-dvh w-full max-w-5xl px-5 py-5 lg:px-10;
