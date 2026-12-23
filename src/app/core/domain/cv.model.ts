@@ -45,6 +45,7 @@ export interface iExperience {
   startDate: string;
   endDate: string;
   responsibility: string;
+  metric: string | null;
   isCollapse: boolean;
   skills: iSkill[];
 }

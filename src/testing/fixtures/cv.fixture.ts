@@ -50,6 +50,7 @@ export const CV_FIXTURE: iCV = {
       startDate: '2020-01',
       endDate: '2022-01',
       responsibility: 'Tareas de ejemplo',
+      metric: null,
       isCollapse: false,
       skills: [],
     },

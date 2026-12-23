@@ -7,10 +7,12 @@ import {
 } from '@app/core/domain/cv.enum';
 import { iCategory, iExperience } from '@app/core/domain/cv.model';
 import { SkillList } from '@app/features/cv/shared/skill-list/skill-list';
+import { marked } from 'marked';
 
 interface iExperienceView extends iExperience {
   showExperiencie: boolean;
   showTechnologies: boolean;
+  metricHtml: string | null;
 }
 
 @Component({
@@ -33,6 +35,7 @@ export class Experience {
       ...experience,
       showExperiencie: !experience.isCollapse,
       showTechnologies: false,
+      metricHtml: this.getHtmlFromMd(experience.metric),
     })),
   );
 
@@ -50,5 +53,16 @@ export class Experience {
         item === experience ? { ...item, showTechnologies: !item.showTechnologies } : item,
       ),
     );
+  }
+
+  private getHtmlFromMd(text: string | null): string | null {
+    const markdown = text?.trim();
+
+    if (!markdown) {
+      return null;
+    }
+
+    // Angular sanitiza este HTML al enlazarlo con [innerHTML] en la plantilla.
+    return marked.parse(markdown, { async: false });
   }
 }

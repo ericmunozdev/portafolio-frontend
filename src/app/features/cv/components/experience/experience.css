@@ -10,4 +10,22 @@
   .experience-body {
     @apply relative space-y-2 border-l-2 border-edge-soft pl-5 before:absolute before:top-1.5 before:-left-1.5 before:size-2.5 before:rounded-full before:border-2 before:border-accent before:bg-surface before:content-[''];
   }
+  .metric {
+    @apply w-fit max-w-full border-l-2 border-accent bg-orange-50 px-3 py-2 text-sm;
+  }
+  .metric ::ng-deep > * + * {
+    @apply mt-5;
+  }
+  .metric ::ng-deep > p:first-child > strong:first-child {
+    @apply mr-1 font-semibold text-accent-strong;
+  }
+  .metric ::ng-deep :is(ul, ol) {
+    @apply pl-5;
+  }
+  .metric ::ng-deep ul {
+    @apply list-disc;
+  }
+  .metric ::ng-deep ol {
+    @apply list-decimal;
+  }
 }

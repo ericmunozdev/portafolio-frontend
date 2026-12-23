@@ -32,6 +32,11 @@
 
           @if (experience.showExperiencie) {
             <p>{{ experience.responsibility }}</p>
+
+            @if (experience.metricHtml) {
+              <div class="metric" [innerHTML]="experience.metricHtml"></div>
+            }
+
             <button
               type="button"
               class="link-internal-underline"
